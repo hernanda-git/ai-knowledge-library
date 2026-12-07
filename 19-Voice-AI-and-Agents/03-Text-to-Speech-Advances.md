@@ -134,11 +134,7 @@ audio = generate(
 
 ### 3.2.2 OpenAI TTS
 
-OpenAI's TTS API offers high-quality speech with competitive pricing and low latency.
-
-**Available Models:**
-- **tts-1:** Optimized for real-time streaming. Quality: good, but occasional artifacts.
-- **tts-1-hd:** Higher quality, better prosody. Slightly higher latency.
+**Legacy OpenAI Speech API example.** The models below illustrate older integrations. OpenAI [schedules `tts-1` and `tts-1-hd` to shut down January 6, 2027](https://developers.openai.com/api/docs/deprecations), and lists `gpt-realtime-2.1-mini` as the replacement. Check the target endpoint and supported voices, audio formats, and streaming behavior using the [current audio guide](https://developers.openai.com/api/docs/guides/audio) before updating a client.
 
 **Voices:**
 7 preset voices (alloy, echo, fable, nova, onyx, shimmer, coral). Each designed for specific use cases:

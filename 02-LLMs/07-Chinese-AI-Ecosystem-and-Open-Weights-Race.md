@@ -1,6 +1,8 @@
 # Chinese AI Ecosystem and the Open-Weights Model Race (2024–2026)
 
 > A canonical reference on the Chinese AI lab ecosystem, the open-weights model race, the technical innovations pioneered by Chinese labs (Multi-Head Latent Attention, DeepSeekMoE, GRPO, agentic long-horizon training), the benchmark landscape (Artificial Analysis, LMArena, SWE-bench), and the strategic implications for the global AI industry. Written for AI engineers, researchers, founders, and policy analysts.
+>
+> **Historical context:** This deep dive describes the ecosystem as of June 2026. For later releases, current access, and checkpoint-specific licenses, see the [December 2026 Frontier Model Snapshot](./11-Frontier-Model-Snapshot-2026-12.md).
 
 ---
 
@@ -50,9 +52,7 @@ As of June 2026, the **most-discussed topic on Hacker News, X/Twitter, r/LocalLL
 | 9 | Qwen3-Coder: Agentic coding in the world | 765 | 2026 |
 | 10 | Qwen3-TTS family is now open sourced: Voice design, clone, and generation | 744 | 2026 |
 
-The combined signal is **unprecedented**. The previous library docs that touch Chinese models (`02-Model-Families.md`, `17-Research-Frontiers-2026/03-LLM-Architectures-2026.md`) cover DeepSeek and Qwen at the 2024-2025 vintage but are out of date for the 2026 generation (GLM-5.x, Qwen3.6, DeepSeek v4). A dedicated reference is overdue.
-
-This document is the canonical deep-dive. It covers the labs, the models, the architectures, the benchmarks, the deployment patterns, and the strategic implications.
+The June 2026 release activity warranted a closer look at the labs, model architectures, benchmarks, and deployment patterns. The comparisons below describe that period.
 
 ---
 
@@ -1362,4 +1362,4 @@ For most enterprise use cases:
 
 ---
 
-*Last updated: June 18, 2026. Maintained by the AI Knowledge Library Auto-Enricher. This document is the canonical reference for the Chinese AI ecosystem and the open-weights model race. The library contains 25+ other documents that cross-reference this one; see §22 for the full cross-reference list.*
+*Historical deep dive originally updated June 18, 2026. See §22 for related documents.*

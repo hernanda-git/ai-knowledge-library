@@ -10,13 +10,12 @@ export default function Home() {
       {/* Hero */}
       <div className="hero">
         <div className="t">AI Library of Alexandria</div>
-        <h1>Complete AI Study — <span className="hl">{totalDocs} Documents</span></h1>
-        <p>A unified, cross-referenced knowledge base covering the entire AI stack — from mathematical foundations and deep learning through LLMs, agents, RAG, enterprise deployment, multimodal AI, safety, interpretability, and the future roadmap. Auto-enriched every 12 hours.</p>
+        <h1>AI Knowledge Library Portal</h1>
+        <p>Selected articles from the core categories. <a href="https://github.com/hernanda-git/ai-knowledge-library/blob/main/INDEX.md">Browse the complete document index</a>.</p>
         <div className="stats">
           <div className="stat"><div className="n" style={{ color: "#818cf8" }}>{totalDocs}</div><div className="l">Documents</div></div>
           <div className="stat"><div className="n" style={{ color: "#22c55e" }}>{totalLines.toLocaleString()}</div><div className="l">Total Lines</div></div>
           <div className="stat"><div className="n" style={{ color: "#f59e0b" }}>{categories.length}</div><div className="l">Categories</div></div>
-          <div className="stat"><div className="n" style={{ color: "#06b6d4" }}>46</div><div className="l">AI Topics</div></div>
         </div>
       </div>
 
@@ -38,7 +37,7 @@ export default function Home() {
         <p>Choose your learning path based on your role:</p>
         <div className="kp"><div className="ki" style={{ background: "rgba(99,102,241,0.15)" }}>🧠</div><div className="kt"><strong>ML Engineer:</strong> Math → ML Foundations → Deep Learning → Training Methodologies → LLM Models. <Link href="/foundations" style={{ color: "var(--accent-light)" }}>Start →</Link></div></div>
         <div className="kp"><div className="ki" style={{ background: "rgba(34,197,94,0.1)" }}>🔧</div><div className="kt"><strong>LLM Engineer:</strong> Transformer Architecture → Model Families → Tokenization → Quantization → Prompt Engineering → Evaluation. <Link href="/llms" style={{ color: "var(--accent-light)" }}>Start →</Link></div></div>
-        <div className="kp"><div className="ki" style={{ background: "rgba(168,85,247,0.1)" }}>🤖</div><div className="kt"><strong>Agent Developer:</strong> Agent Architectures → MCP/ACP → Multi-Agent Systems → Agentic Frameworks → Tool Comparisons → SOUL/SKILL. <Link href="/agents" style={{ color: "var(--accent-light)" }}>Start →</Link></div></div>
+        <div className="kp"><div className="ki" style={{ background: "rgba(168,85,247,0.1)" }}>🤖</div><div className="kt"><strong>Agent Developer:</strong> Agent Architectures → MCP, A2A, and ACP → Multi-Agent Systems → Agentic Frameworks → Agent Skills. <Link href="/agents" style={{ color: "var(--accent-light)" }}>Start →</Link></div></div>
         <div className="kp"><div className="ki" style={{ background: "rgba(6,182,212,0.1)" }}>📚</div><div className="kt"><strong>RAG Specialist:</strong> RAG Architectures → Advanced RAG → Vector Databases. <Link href="/rag" style={{ color: "var(--accent-light)" }}>Start →</Link></div></div>
         <div className="kp"><div className="ki" style={{ background: "rgba(245,158,11,0.1)" }}>🏭</div><div className="kt"><strong>Enterprise Architect:</strong> Enterprise Deployment → Fine-Tuning → AI Infrastructure → Evaluation. <Link href="/enterprise" style={{ color: "var(--accent-light)" }}>Start →</Link></div></div>
         <div className="kp"><div className="ki" style={{ background: "rgba(234,179,8,0.1)" }}>🚀</div><div className="kt"><strong>AI Researcher:</strong> Diffusion Models → Multimodal AI → Interpretability → Safety → Emerging Research → Papers. <Link href="/advanced" style={{ color: "var(--accent-light)" }}>Start →</Link></div></div>
@@ -61,18 +60,13 @@ export default function Home() {
                 </tr>
               ))}
               <tr style={{ fontWeight: 700, color: "var(--tx1)" }}>
-                <td><strong>Total</strong></td><td><strong>{totalDocs}</strong></td><td><strong>{totalLines.toLocaleString()}</strong></td><td><strong>2.1 MB</strong></td>
+                <td><strong>Total</strong></td><td><strong>{totalDocs}</strong></td><td><strong>{totalLines.toLocaleString()}</strong></td><td />
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div className="ft">
-        <p><strong>AI Library of Alexandria</strong> — Complete AI Study Reference</p>
-        <p>C:\Workspace\AiBaseKnowledge\ · {totalDocs} Documents · {totalLines.toLocaleString()} Lines</p>
-        <p style={{ marginTop: 4, fontSize: 11 }}>June 2026 · Auto-enriching every 12 hours</p>
-      </div>
     </div>
   );
 }

@@ -700,9 +700,11 @@ Agents communicate indirectly through shared tools and their outputs.
 - Parallel execution possible
 - Interoperable with non-agent systems
 
-### Structured ACP (Agent Communication Protocol)
+### Structured Agent Messaging
 
-ACP defines formal message formats, ontologies, and interaction protocols for agent communication.
+For cross-framework or cross-organization delegation, use [A2A 1.0](04-Protocols-MCP-ACP.md#part-ii-agent2agent-a2a) when the target owns an independent task lifecycle. Agent Cards describe capabilities; the receiving service still authorizes tasks, and the orchestrator owns routing, retries and coordination. In-process teams may be better served by native handoffs or ordinary function calls.
+
+The example below illustrates **historical FIPA ACL concepts**, not A2A or either ACP. IBM/BeeAI's [Agent Communication Protocol](04-Protocols-MCP-ACP.md#historical-beeai-agent-communication-protocol) was archived in 2025; Agent Client Protocol is a separate editor-to-coding-agent protocol.
 
 **Characteristics:**
 - **Standardized Format**: Messages follow a defined schema (e.g., FIPA ACL, JSON-RPC).
@@ -2619,8 +2621,8 @@ Use this checklist when designing and implementing multi-agent systems.
 
 ### Communication
 
-- [ ] Select communication patterns (direct, broadcast, blackboard, tool-mediated, ACP)
-- [ ] Define message formats and protocols
+- [ ] Select communication patterns (direct, broadcast, blackboard, tool-mediated)
+- [ ] Choose the boundary and version; use A2A for independent agent delegation, not for every internal handoff
 - [ ] Plan for synchronous vs asynchronous communication
 - [ ] Set up message persistence and logging
 - [ ] Handle message delivery failures and retries

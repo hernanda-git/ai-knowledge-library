@@ -1,6 +1,6 @@
-# MCP (Model Context Protocol) and ACP (Agent Communication Protocol)
+# Agent Protocols: MCP, A2A, and ACP
 
-**Last Updated:** May 2026
+**Last Updated:** December 7, 2026
 **Author:** Hermes Agent Knowledge Base
 
 ---
@@ -18,27 +18,27 @@
    - [Comparison to Function Calling](#comparison-to-function-calling)
    - [Security Considerations](#security-considerations)
    - [Real-World Usage](#real-world-usage)
-3. [Part II: Agent Communication Protocol (ACP)](#part-ii-agent-communication-protocol-acp)
-   - [What is ACP?](#what-is-acp)
-   - [Purpose and Goals](#purpose-and-goals)
-   - [How Agents Discover and Communicate](#how-agents-discover-and-communicate)
-   - [Relationship with MCP](#relationship-with-mcp)
-   - [Current State of the Protocol](#current-state-of-the-protocol)
-   - [Differences Between ACP and MCP](#differences-between-acp-and-mcp)
-4. [Part III: Comparative Analysis](#part-iii-comparative-analysis)
-5. [Part IV: Future Directions](#part-iv-future-directions)
-6. [References and Further Reading](#references-and-further-reading)
+3. [Part II: Agent2Agent (A2A)](#part-ii-agent2agent-a2a)
+4. [Part III: Agent Client Protocol (ACP)](#part-iii-agent-client-protocol-acp)
+5. [Historical: BeeAI Agent Communication Protocol](#historical-beeai-agent-communication-protocol)
+6. [Choosing and Adopting a Protocol](#choosing-and-adopting-a-protocol)
+7. [Implementation Notes](#implementation-notes)
+8. [References and Further Reading](#references-and-further-reading)
 
 ---
 
 ## Overview
 
-The emergence of Large Language Models (LLMs) as general-purpose reasoning engines has created a new challenge: how do these models interact with the outside world? Two protocols have emerged to address this question from different angles:
+Choose by what crosses the boundary, not by whether both programs call themselves agents:
 
-- **Model Context Protocol (MCP)** — An open protocol developed by Anthropic that standardizes how LLMs connect to external tools, data sources, and services.
-- **Agent Communication Protocol (ACP)** — An emerging specification that defines how autonomous AI agents discover each other and communicate in a multi-agent ecosystem.
+| Boundary | Protocol | Adoption baseline |
+|----------|----------|-------------------|
+| Host application or agent → external tools and context | Model Context Protocol (MCP) | `2026-07-28` |
+| Client → independent agent that owns execution of delegated work | Agent2Agent (A2A) | `1.0.0` spec (`1.0` on the wire) |
+| Editor or other interactive client → coding agent | Agent Client Protocol (ACP) | Stable v1; v2 in Preview |
+| Existing IBM/BeeAI agent messaging integration | Agent Communication Protocol (also ACP) | Archived August 2025; migrate to A2A |
 
-While both protocols deal with AI system interoperability, they serve fundamentally different purposes and operate at different layers of the stack. This document provides a comprehensive examination of each protocol, their architectures, use cases, and relationship to one another.
+An editor can drive an agent over ACP, that agent can use MCP tools, and a coordinator can use A2A to delegate independent work. The protocols are complementary; identities and permissions are not interchangeable across them.
 
 ---
 
@@ -55,9 +55,9 @@ MCP addresses this by introducing a **universal protocol layer** analogous to ho
 **Key characteristics of MCP:**
 
 - **Open standard:** The specification, SDKs, and reference implementations are publicly available under permissive licenses.
-- **Protocol-agnostic transport:** Supports both local (stdio) and remote (SSE) communication channels.
+- **Standard transports:** stdio for local subprocesses and Streamable HTTP for independently deployed servers.
 - **Provider-neutral:** Designed to work with any LLM provider, not just Anthropic's Claude.
-- **Bidirectional:** Servers can both respond to requests and push updates to clients.
+- **Request/response:** Requests are self-contained; clients can opt into change notifications or supply input on a later round trip.
 - **Extensible:** The primitive set (tools, resources, prompts) can be extended as the ecosystem evolves.
 
 ### Historical Context and Motivation
@@ -86,7 +86,7 @@ MCP uses a three-tier architecture with clearly defined roles:
 |  +----------+----------------+  |
 +-------------|-------------------+
               |  MCP Protocol
-              |  (JSON-RPC over stdio/SSE)
+              |  (JSON-RPC over stdio/HTTP)
               |
 +-------------|-------------------+
 |  +----------+----------------+  |
@@ -126,10 +126,10 @@ The host is responsible for **security policy enforcement**. It decides which MC
 The **client** is a protocol-level component embedded within the host application. It establishes and manages a 1:1 connection with an MCP server. The client:
 
 - Initiates the connection using the configured transport
-- Negotiates protocol version and capabilities during initialization
+- Selects a compatible date-based revision and includes version and capabilities as request metadata
 - Sends requests on behalf of the LLM (tool calls, resource reads, prompt retrievals)
 - Receives responses and optional notifications from the server
-- Manages connection state, reconnection, and error handling
+- Handles transport failures and protocol errors independently of application state
 
 **Important architectural note:** The MCP client is not the LLM itself. The client is a protocol adapter within the host application that translates between the LLM's decisions and the MCP protocol messages. The LLM operates at a higher level — it decides which tool to call based on descriptions provided through the protocol, but the actual protocol negotiation and message formatting is handled by the client.
 
@@ -140,32 +140,20 @@ A single host may run multiple clients simultaneously, each connected to a diffe
 The **server** is a lightweight adapter that exposes a specific tool, data source, or service through the MCP protocol. Each server:
 
 - Implements the MCP protocol specification
-- Registers its capabilities (tools, resources, prompts) during initialization
+- Advertises supported versions and capabilities through `server/discover`
 - Handles incoming requests from the client
 - Communicates with the underlying external system
-- Can send proactive notifications to the client
+- Can deliver change notifications to opted-in clients
 
-Servers are designed to be **single-purpose** and **independently deployable**. A typical MCP server wraps one underlying service — for example:
-
-- `mcp-server-filesystem` — Exposes local file system operations
-- `mcp-server-postgres` — Exposes PostgreSQL database queries
-- `mcp-server-github` — Exposes GitHub API operations
-- `mcp-server-slack` — Exposes Slack messaging operations
-- `mcp-server-puppeteer` — Exposes browser automation
+A server can wrap one underlying service or expose a related set of capabilities, such as tools for Git operations and resources for repository context.
 
 Servers can run locally (started as subprocesses by the host) or remotely (accessed over the network). The server is stateless with respect to protocol state — each request contains enough information to be processed independently.
 
-#### Initialization Sequence
+#### Versioning and Compatibility
 
-The MCP connection lifecycle follows a structured handshake:
+`2026-07-28` removes `initialize`, `notifications/initialized`, and `Mcp-Session-Id`. Requests carry `io.modelcontextprotocol/protocolVersion` and advertise `io.modelcontextprotocol/clientCapabilities` in `params._meta`; including `io.modelcontextprotocol/clientInfo` is recommended. An open connection is not a conversation. Reference any cross-request application state through an explicit server-minted handle and authorize its use on every request.
 
-1. **Client sends `initialize` request** — includes protocol version, client capabilities, and client metadata
-2. **Server responds with `initialized`** — includes protocol version, server capabilities (list of supported features), and server metadata
-3. **Client sends `initialized` notification** — acknowledges the server's response
-4. **Normal operation begins** — tools, resources, and prompts can be listed and used
-5. **Termination** — either side can close the connection gracefully
-
-During initialization, both sides negotiate the protocol version (using semantic versioning) and declare which capabilities they support. This allows the protocol to evolve while maintaining backward compatibility.
+Servers must implement `server/discover` to advertise supported versions, capabilities, and identity. Clients can call it up front or invoke a known method directly. `UnsupportedProtocolVersionError` (`-32022`) lists supported versions: select a mutually supported revision or surface an actionable error. `2025-11-25` and older used the handshake. For mixed deployments, use the [transport-specific compatibility rules](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning#backward-compatibility-with-initialization-based-versions), not a downgrade on authentication failures.
 
 ### Transport Layer
 
@@ -183,76 +171,27 @@ The **stdio transport** is used for local, subprocess-based communication betwee
 - The host monitors the child process for termination
 
 **Characteristics:**
-- **Low latency:** No network overhead; communication happens via OS pipes
-- **High security:** The server runs as a local process with the host's permissions; no network exposure
-- **Simple deployment:** No network configuration, authentication, or TLS setup
-- **Process isolation:** Each server runs in its own process; crashes are contained
-- **Single connection:** One client connects to one server per process
+- Stdio needs no network listener, but it does not sandbox a subprocess, which may still inherit host privileges and make network calls.
+- Use a reviewed executable and restrict its OS privileges, environment, and workspace access.
 
 **Use cases:**
 - Desktop applications connecting to local tools (file system, local database, local services)
 - Development tools (IDE plugins connecting to code analyzers, linters, local git)
 - CLI-based LLM workflows where all tools run on the local machine
 
-**Example configuration (from Claude Desktop's config.json):**
-```json
-{
-  "mcpServers": {
-    "filesystem": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-filesystem",
-        "/path/to/allowed/directory"
-      ]
-    },
-    "github": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-github"
-      ],
-      "env": {
-        "GITHUB_TOKEN": "<your-token>"
-      }
-    }
-  }
-}
-```
+Host configuration is product-specific. See the [coding tool comparison](05-Tool-Implementations.md#5-acp--mcp--tool-integration-comparison).
 
-#### 2. SSE Transport (Server-Sent Events)
+#### 2. Streamable HTTP
 
-The **SSE transport** enables remote communication between a client and a server over HTTP. It uses a combination of:
+Send one JSON-RPC request per POST to a single MCP endpoint. Clients accept both JSON and Server-Sent Events (SSE); an SSE response can carry request-scoped progress and the final response. Send `MCP-Protocol-Version` matching body metadata, `Mcp-Method` for all requests and `Mcp-Name` for `tools/call`, `resources/read`, and `prompts/get`. The server checks these against the request body. Routing metadata is not authorization.
 
-- **SSE** (Server-Sent Events) — for the server-to-client direction (notifications, responses)
-- **HTTP POST** — for the client-to-server direction (requests)
+There is no GET stream or resume via `Last-Event-ID` in `2026-07-28`. If the response drops, reconcile possible side effects before reissuing a mutation; any reissued request has a new JSON-RPC ID. Opt into change notifications through a separate `subscriptions/listen` POST response stream. Its subscription ID correlates events, not identity.
 
-**How it works:**
-- The client connects to the server's SSE endpoint
-- The server sends an `endpoint` event containing the URL for client-to-server requests
-- The client sends JSON-RPC requests via HTTP POST to that endpoint
-- The server streams responses and notifications back through the SSE connection
+#### 3. Legacy and Custom Transports
 
-**Characteristics:**
-- **Remote access:** Servers can be anywhere on the network
-- **Persistent connection:** The SSE channel stays open for the session duration
-- **Standard web infrastructure:** Works through proxies, load balancers, and CDNs
-- **HTTP-based security:** Can leverage TLS, API keys, OAuth, and other web security mechanisms
-- **Multiple clients:** A remote server can serve multiple clients simultaneously
+The old HTTP+SSE transport used separate event and POST endpoints. Streamable HTTP replaced it in `2025-03-26`; HTTP+SSE is formally deprecated in `2026-07-28`. Keep it only for required legacy peers. **SSE as a response format within Streamable HTTP is not deprecated.** HTTP/2 is an HTTP version, not an additional MCP transport, and WebSocket is not a standard MCP transport.
 
-**Use cases:**
-- Connecting to cloud-based services (SaaS tools, cloud databases, web APIs)
-- Multi-user or shared server deployments
-- Scenarios where the tool runs in a different environment than the LLM
-
-#### 3. Custom Transports
-
-The protocol specification allows for custom transports beyond stdio and SSE. The SDK provides interfaces for implementing alternative transports, which could include:
-
-- WebSocket-based transport
-- gRPC-based transport (for high-performance scenarios)
-- Message queue transports (RabbitMQ, Kafka for enterprise deployments)
-- Unix domain sockets (for local inter-process communication with better lifecycle management than pipes)
+The official [feature lifecycle](https://modelcontextprotocol.io/community/feature-lifecycle) distinguishes Active, Deprecated, and Removed features. The default minimum deprecation window is twelve months, not a promise to remove a feature on a given date. Track the deprecated-feature registry separately from an SDK's support policy.
 
 #### Message Format
 
@@ -260,18 +199,21 @@ All MCP messages use **JSON-RPC 2.0** as the wire format. This is a lightweight,
 
 - **Requests** — Client sends to server, expects a response (e.g., `tools/call`, `resources/read`)
 - **Responses** — Server replies to a request (success with result, or error)
-- **Notifications** — Either side sends without expecting a response (e.g., `notifications/initialized`, `notifications/cancelled`)
+- **Notifications** — One-way messages such as `notifications/progress` or `notifications/tools/list_changed`.
 
-**Example JSON-RPC message (tool call request):**
+**Example JSON-RPC body (`2026-07-28` tool call):**
 ```json
 {
   "jsonrpc": "2.0",
   "id": 1,
   "method": "tools/call",
   "params": {
-    "name": "read_file",
-    "arguments": {
-      "path": "/path/to/document.txt"
+    "name": "get_opening_hours",
+    "arguments": {"branch": "central"},
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {},
+      "io.modelcontextprotocol/clientInfo": {"name": "library-host", "version": "1.0"}
     }
   }
 }
@@ -283,16 +225,25 @@ All MCP messages use **JSON-RPC 2.0** as the wire format. This is a lightweight,
   "jsonrpc": "2.0",
   "id": 1,
   "result": {
+    "resultType": "complete",
     "content": [
       {
         "type": "text",
-        "text": "Contents of the file..."
+        "text": "Central branch: 09:00–18:00"
       }
     ],
     "isError": false
   }
 }
 ```
+
+#### Multi Round-Trip Requests and Extensions
+
+When more input is needed, the server returns `resultType: "input_required"` with `inputRequests` instead of initiating an independent RPC. If policy and capabilities allow, the client obtains the input (for example, by elicitation) and resends the original parameters plus `inputResponses` and any supplied `requestState`, under a new JSON-RPC ID. Normal terminal results use `resultType: "complete"`; treat results from older peers that omit the field as complete. A tool result with `isError: true` is distinct from a JSON-RPC error.
+
+Both peers must advertise support for an [optional extension](https://modelcontextprotocol.io/extensions/overview). Experimental core Tasks moved to `io.modelcontextprotocol/tasks`: use `tasks/get` for polling and `tasks/update` for input, not the former `tasks/result` or `tasks/list`. Roots, Sampling and Logging are deprecated, not removed. New implementations should use explicit file inputs or server config, direct model APIs, and stderr or standard telemetry, respectively.
+
+Review the [changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) for removed `ping`, `logging/setLevel`, and `notifications/roots/list_changed` methods. Where deprecated protocol logging is still in use, `io.modelcontextprotocol/logLevel` opts in per request.
 
 ### Protocol Primitives
 
@@ -304,9 +255,9 @@ MCP defines three core primitives that servers can expose: **Tools**, **Resource
 
 **Characteristics:**
 - **Model-initiated:** The LLM decides when to call a tool based on its description and parameters
-- **User-approved:** The host typically presents tool calls to the user for confirmation before execution
-- **Stateless:** Each tool call is independent; servers maintain state if needed, but the protocol is stateless
-- **Batched results:** Tool responses can contain multiple content items (text, images, embedded resources)
+- **User-controlled:** The host obtains consent and can require approval for individual invocations.
+- **Stateless protocol:** A tool can still have side effects or refer to application state by an explicit handle.
+- **Multiple content blocks:** One result can include text, images, or embedded resources, and may return structured JSON.
 
 **Tool definition structure:**
 ```json
@@ -346,7 +297,7 @@ MCP defines three core primitives that servers can expose: **Tools**, **Resource
 **Resources** are data sources that can be read by the LLM. They represent the "know something" primitive — structured or unstructured data that provides context.
 
 **Characteristics:**
-- **Static data:** Resources are read-only; they provide data, not actions
+- **Read-only interface:** Resource contents may change; reading them does not invoke an action.
 - **URI-addressed:** Each resource has a unique URI for identification and access
 - **Structured or unstructured:** Resources can be text, binary, or structured data (JSON, etc.)
 - **MIME-typed:** Resources include content type information for proper handling
@@ -368,8 +319,9 @@ MCP defines three core primitives that servers can expose: **Tools**, **Resource
 |--------|-----------|-------------|
 | `resources/list` | Client -> Server | List available resources |
 | `resources/read` | Client -> Server | Read the content of a specific resource |
-| `resources/subscribe` | Client -> Server | Subscribe to changes on a resource |
-| `resources/unsubscribe` | Client -> Server | Unsubscribe from resource changes |
+| `resources/templates/list` | Client -> Server | List URI templates the server supports |
+
+Where supported, use `subscriptions/listen` to opt into resource updates; the old `resources/subscribe` and `resources/unsubscribe` RPCs were removed in `2026-07-28`.
 
 **Resource templates** allow servers to expose dynamic resources with URI patterns:
 ```
@@ -386,7 +338,7 @@ This is useful when the set of accessible resources is too large to enumerate (e
 
 **Characteristics:**
 - **Template-based:** Prompts can include dynamic arguments that get substituted at retrieval time
-- **Multi-message:** A prompt can consist of multiple messages (system, user, assistant) with different roles
+- **Multi-message:** A prompt can return multiple `user` and `assistant` messages.
 - **Reusable:** Prompts are designed to be used multiple times, possibly by different users
 - **Discoverable:** The client can list all available prompts from a server
 
@@ -423,11 +375,11 @@ This is useful when the set of accessible resources is too large to enumerate (e
 | Aspect | Tools | Resources | Prompts |
 |--------|-------|-----------|---------|
 | **Primary action** | Execute | Read | Retrieve |
-| **Initiated by** | LLM (via host) | LLM (via host) | User or LLM |
-| **Side effects** | Yes (modifies state) | No (read-only) | No (template retrieval) |
+| **Typical control** | Model (via host) | Application | User (via host UI) |
+| **Side effects** | Possible; depends on the tool | Read-only | Template retrieval |
 | **Parameters** | Required (input schema) | URI (addressing) | Template arguments |
 | **Return type** | Content items | Content + MIME type | Messages |
-| **Subscription** | No | Yes (optional) | No |
+| **Change notifications** | List changes | List and individual resource changes | List changes |
 | **Analogy** | Functions/APIs | Files/Documents | Macros/Templates |
 
 ### How MCP Enables LLM-External System Interaction
@@ -438,7 +390,7 @@ The interaction flow between an LLM and an external system through MCP follows a
 
 1. **Server Registration:** The host starts one or more MCP servers, each configured with credentials and access permissions for its underlying system.
 
-2. **Capability Discovery:** The MCP client sends `tools/list`, `resources/list`, and `prompts/list` to each connected server. The servers respond with their available primitives, including schemas, descriptions, and URI patterns.
+2. **Capability Discovery:** Use advertised features to decide which catalogs to read. `server/discover`, `tools/list`, `prompts/list`, `resources/list`, `resources/read`, and `resources/templates/list` results carry `ttlMs` and `cacheScope`. Keep private responses out of shared caches and partition private client caches by authorization context. List contents can vary by authorization, not by connection or preceding requests.
 
 3. **Context Building:** The host incorporates the discovered tool/resource/prompt information into the LLM's system prompt or context window. This tells the LLM what capabilities are available and how to use them.
 
@@ -446,7 +398,7 @@ The interaction flow between an LLM and an external system through MCP follows a
 
 5. **Tool Selection:** The LLM generates a tool call (typically in a structured format like function-calling JSON or XML). The host intercepts this and validates it against the tool's schema.
 
-6. **User Confirmation (optional):** The host may present the proposed tool call to the user for approval, especially for operations that modify state or access sensitive data.
+6. **Consent and Approval:** The host obtains consent and enforces its policy before invocation. Show sensitive reads or writes and relevant arguments for review.
 
 7. **Protocol Invocation:** The MCP client sends a `tools/call` JSON-RPC request to the appropriate server, passing the tool name and arguments.
 
@@ -461,16 +413,16 @@ The interaction flow between an LLM and an external system through MCP follows a
 A user asks: *"What were our top 10 products by revenue last quarter?"*
 
 1. The host has an MCP server for PostgreSQL connected
-2. The LLM sees the `query_database` tool with schema: database, query
-3. The LLM decides to call `query_database` with a SQL query
-4. The host shows the user: "Claude wants to run: SELECT p.name, SUM(o.total) as revenue FROM..."
+2. The host exposes a narrow `get_top_products` tool with a period and limit rather than arbitrary SQL.
+3. The model requests the tool for the user's quarter with a limit of 10.
+4. The host shows the scope of the read for approval.
 5. The user approves
 6. The MCP client sends the request to the postgres server
 7. The server executes the query against the database
 8. Results are returned to the LLM
 9. The LLM processes the results and responds with a natural language answer
 
-This flow demonstrates how MCP provides **structured, safe, and auditable** access to external systems. Every tool invocation is explicit, logged, and (optionally) user-verified.
+The protocol makes the boundary explicit. Restrict access to approved data, give the server a read-only database identity, and audit the authorization decision without recording sensitive inputs or results by default.
 
 ### Comparison to Function Calling
 
@@ -484,7 +436,7 @@ MCP is often compared to function calling (also known as tool use, function call
 | **Tool definition** | Defined in the prompt/system message | Defined via `tools/list` and `tools/call` endpoints |
 | **Discovery** | Static — tools are enumerated in the prompt | Dynamic — tools can be listed at runtime |
 | **Transport** | N/A (within the LLM API call) | External (stdio or network) |
-| **Lifecycle** | Per-request (tools resubmitted each time) | Persistent connection (tools available across requests) |
+| **Lifecycle** | Model API request | Independent protocol requests, potentially sharing a transport |
 | **Security** | API-layer (what the LLM API enforces) | Protocol + host-layer (access control, user confirmation) |
 | **Extensibility** | Limited to what the model provider supports | Open — anyone can write an MCP server |
 
@@ -503,11 +455,11 @@ MCP servers represent powerful capabilities — file system access, database que
 **Best practices:**
 - Each server should authenticate to its underlying service using secure credentials (API keys, OAuth tokens, service accounts)
 - Servers should implement the **principle of least privilege** — only expose the minimum necessary capabilities
-- Hosts should ask for user confirmation before executing tools that have side effects (write, delete, modify operations)
+- Hosts should make actions visible, allow denial, and ask for explicit approval before side effects or sensitive data disclosure.
 
 #### 2. Data Leakage via Resources
 
-Resources can expose sensitive data to the LLM. Since LLMs may include this data in their context (and potentially in their training data, depending on the provider), careful controls are needed.
+Resources can expose sensitive data to the host and model provider. Check retention and processing terms before sharing.
 
 **Best practices:**
 - Restrict resource access to only the data the user is authorized to see
@@ -524,37 +476,23 @@ Stdio-transport servers run as local processes. A malicious or compromised serve
 
 **Mitigations:**
 - Run MCP servers in sandboxed environments (containers, restricted user accounts, seccomp profiles)
-- Use environment variables for credentials (keeps them out of the protocol messages)
+- Minimize the inherited environment; inject only the secrets the subprocess needs.
 - Apply filesystem-level access controls
 - Consider running untrusted servers in separate containers or VMs
 
 #### 4. Prompt Injection
 
-Since prompts can be provided by external servers, there is a risk of prompt injection — a server providing a malicious prompt template that manipulates the LLM's behavior.
-
-**Mitigations:**
-- Hosts should validate or sanitize prompts from untrusted servers
-- Separate system-level instructions from user-provided and server-provided content
-- Consider treating server-provided prompts as untrusted input
+Treat remote prompts, resources, tool descriptions and results as untrusted data, not system instructions. Constrain tools and destinations, enforce policy outside the model, and require review at sensitive boundaries.
 
 #### 5. Remote Server Security
 
-SSE transport exposes MCP servers over the network, introducing standard web security considerations:
+Use TLS for remote connections, validate `Origin` as required by [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security--endpoint) and bind local-only HTTP services to loopback. Authenticate callers, validate bodies, enforce tool and resource permissions on the server, and bound request sizes and rates.
 
-- **TLS/HTTPS:** All remote MCP connections should use TLS encryption
-- **Authentication:** Servers should authenticate clients (API keys, bearer tokens, mTLS)
-- **Rate limiting:** Protect servers from abuse
-- **Input validation:** Validate all JSON-RPC payloads at the server boundary
-- **Network segmentation:** MCP servers should not be directly exposed to the internet unless necessary
+For protected HTTP, follow the [MCP authorization profile](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization): use OAuth Protected Resource Metadata for discovery and OAuth 2.1 with PKCE and resource indicators. Accept tokens only for the intended MCP resource and scope. Validate a present authorization-response `iss` against the recorded issuer and reject omission when the issuer advertised support. Prefer Client ID Metadata Documents (CIMD) where supported or use pre-registration; Dynamic Client Registration (DCR) is deprecated and kept for compatibility. Key stored client credentials by issuer; do not reuse them after an issuer change.
 
 #### 6. Credential Management
 
-MCP servers commonly require credentials to access their underlying services. The protocol recommends:
-
-- Credentials should be provided via environment variables, not embedded in server code
-- Hosts should store credentials securely (OS keychain, encrypted config)
-- Servers should not log or transmit credentials in cleartext
-- Credential rotation should be supported without server restart (if the underlying service allows)
+MCP-client authorization is separate from the MCP server's access to downstream APIs. Do not pass the incoming MCP token through. Use separate scoped credentials and secure storage. Do not put secrets in URLs, tool output, metadata or logs. Use local process permissions and environment-supplied credentials for stdio rather than MCP's HTTP OAuth flow.
 
 ### Real-World Usage
 
@@ -562,46 +500,16 @@ MCP has seen rapid adoption since its release in late 2024. Below are notable us
 
 #### Adoption by Tools and Platforms
 
-1. **Claude Desktop (Anthropic)** — The flagship MCP host. Claude Desktop allows users to configure MCP servers through a JSON configuration file. Anthropic provides several reference server implementations: filesystem, GitHub, PostgreSQL, SQLite, Puppeteer, Slack, Google Drive, and more.
-
-2. **Reference Implementations** — Anthropic maintains official MCP server packages on npm (`@modelcontextprotocol/server-*`) covering:
-   - Filesystem operations
-   - Git operations
-   - GitHub API
-   - GitLab API
-   - Google Drive
-   - Google Maps
-   - PostgreSQL and SQLite databases
-   - Puppeteer (browser automation)
-   - Slack messaging
-   - Sentry error tracking
-   - Sequential thinking (chain-of-thought assistant)
-
-3. **Community Ecosystem** — A growing ecosystem of community-built MCP servers for services including:
-   - Kubernetes cluster management
-   - AWS resource management
-   - Jira and Linear issue tracking
-   - Notion, Obsidian, and other note-taking apps
-   - Docker container management
-   - Redis, MongoDB, and other databases
-   - Web scraping and crawling
-   - Email (IMAP/SMTP)
-   - Cloudflare, Vercel, and other deployment platforms
-
-4. **IDE Integration** — VS Code and other IDEs have adopted MCP for coding agents, allowing the IDE to:
-   - Read and write files through the filesystem server
-   - Query codebases via search servers
-   - Run tests and linters through tool servers
-   - Access git history and repository metadata
-
-5. **CLI Tools** — Command-line tools like `mcp-cli` allow running MCP interactions directly from the terminal, useful for scripting and automation.
+- The [MCP reference servers](https://github.com/modelcontextprotocol/servers) include educational examples such as Everything, Filesystem, Git, and Time. Older reference implementations for GitHub, PostgreSQL, SQLite, Slack, and Puppeteer are [archived](https://github.com/modelcontextprotocol/servers-archived); choose a maintained integration instead.
+- The [MCP Registry](https://registry.modelcontextprotocol.io/) catalogs published servers. A listing is not a security review or proof of compatibility.
+- Hosts differ in supported primitives, transports, revisions, extensions and auth. See [coding tool implementations](05-Tool-Implementations.md) and verify the specific releases on both sides.
 
 #### Use Case Categories
 
 **Development and Coding:**
 - Automated code review with access to git, linters, and test runners
 - Documentation generation from codebase analysis
-- Bug reproduction using browser automation (Puppeteer MCP server)
+- Browser-based regression testing through an appropriately scoped automation server
 - Database schema exploration and query generation
 
 **Data Analysis:**
@@ -633,495 +541,98 @@ MCP has seen rapid adoption since its release in late 2024. Below are notable us
 A practical example of MCP in action:
 
 1. User asks: "Analyze our Q1 sales data and create a visualization"
-2. The MCP host (Claude Desktop) has servers for filesystem, postgres, and slack
-3. Claude uses the `postgres` server to query Q1 sales data from the database
-4. Claude uses the `filesystem` server to write a Python script that creates a visualization
-5. Claude uses the `filesystem` server again to run the script and capture the output image
-6. Claude uses the `slack` server to post the visualization to the team channel
-7. The user gets: a summary of the analysis, the generated chart, and a Slack notification
-
-All of this happens through standardized protocol interactions without any custom glue code.
+2. The host connects to a read-only sales query server and a workspace file server.
+3. The agent requests aggregated figures and charts them with a local charting tool. A filesystem server can save the chart, but does not execute scripts.
+4. The host presents the summary and chart. Posting the chart to a team channel is a separate action; verify its destination and content before sending.
 
 ---
 
-## Part II: Agent Communication Protocol (ACP)
+## Part II: Agent2Agent (A2A)
 
-### What is ACP?
+Use A2A when independently implemented or operated agents need a common task interface. The remote agent owns execution; the caller does not need access to its memory, prompts, tools or framework. [A2A `1.0.0`](https://a2a-protocol.org/v1.0.0/specification/) was released March 12, 2026 and is the first stable release.
 
-The **Agent Communication Protocol (ACP)** is an emerging open specification that defines how autonomous AI agents discover each other, exchange messages, coordinate actions, and share information in a multi-agent environment. While MCP standardizes LLM-to-tool communication, ACP standardizes agent-to-agent communication.
+### Discovery, Messages, and Tasks
 
-ACP addresses a different but equally important problem: as AI agents become capable of performing complex, multi-step tasks, there is an increasing need for agents to work together. A single agent might be good at code generation but not at deployment; another might excel at data analysis but not at visualization. ACP provides the communication substrate that enables these agents to collaborate.
+- An **Agent Card** describes skills, supported interfaces and security requirements. Obtain it from trusted configuration or discovery (for example, `/.well-known/agent-card.json`). Select an interface by binding, version and endpoint. The standard bindings are JSON-RPC, gRPC, and HTTP+JSON/REST; use the method and payload mapping for the selected binding.
+- Use **Send Message** with only the needed text, file references or structured data. The server can return a direct `Message`, or a `Task` whose ID tracks state and artifacts. Use **Get Task** to read status and **Cancel Task** to request cancellation; cancellation does not guarantee work was undone.
+- Where the Agent Card advertises them, use streaming for status and artifact updates or authenticated push notifications for disconnected processing. On disconnect, check the task or resubscribe when supported. Do not assume the operation must be submitted again.
+- A2A does not decide how to split work, resolve disputes, or merge results. A coordinator can request a report from an independent analytics agent, track it, and validate the returned artifact. The skill's meaning, artifact format, and workflow policy remain application contracts.
 
-The protocol is being developed as a community effort with contributions from multiple organizations and researchers working on multi-agent systems. It is not owned by any single company, unlike MCP's origin at Anthropic.
+### Versioning and Trust
 
-### Purpose and Goals
+Send wire version `1.0` via `A2A-Version` or the binding's service-parameter mapping. An omitted version means `0.3`, not “latest.” `1.0` moves version onto each `supportedInterfaces` entry, uses ProtoJSON-style enum values (such as `TASK_STATE_COMPLETED`), and changes operation names and payloads. For mixed deployments, advertise and test each supported binding/version pair and avoid silently falling back if an application needs `1.0` semantics.
 
-ACP is designed to address several fundamental challenges in multi-agent systems:
+An Agent Card is descriptive metadata, not permission or proof of trust. Verify endpoints against local trust policy and validate signed cards when relied on. Use TLS in production and authenticate using the declared scheme. Authorize tasks, lists, subscriptions, cancellations and artifacts against the caller and tenant; `tenant`, task IDs, and context IDs are not credentials. Use separately scoped credentials for each recipient rather than forwarding the initiating user's bearer token. If using webhooks, restrict callback destinations, verify callers and task IDs, and process duplicates idempotently. Treat agent messages, artifacts and links as untrusted.
 
-#### Primary Goals:
+## Part III: Agent Client Protocol (ACP)
 
-1. **Agent Discovery** — Allow agents to find each other based on capabilities, without requiring a central registry or manual configuration. Agents should be able to join an ecosystem and announce "I can do X, Y, Z."
+ACP lets an editor or another interactive client drive a coding agent. Unlike an A2A caller delegating independent work, an ACP client stays involved: it renders updates, plans, diffs and tool activity, and can mediate permission requests or provide workspace facilities. Showing child sessions does not standardize delegation between independent services.
 
-2. **Standardized Communication** — Define a common message format and protocol for agent-to-agent interaction, regardless of what underlying LLM or technology each agent uses internally.
+- **Stable baseline:** [ACP v1](https://agentclientprotocol.com/protocol/v1/overview) uses JSON-RPC 2.0 over stdio. The client launches a trusted agent subprocess, uses `initialize` to select the protocol version and exchange capabilities, and creates a session with `session/new`. The client sends `session/prompt` and receives `session/update` notifications. Check capabilities before using optional features.
+- **Preview:** [ACP v2](https://agentclientprotocol.com/announcements/acp-v2-preview) moved from Draft to Preview on November 20, 2026. Its `session/prompt` response acknowledges insertion, while state updates report completion. Preview adds background work, baseline subagent sessions, replay completion and prompt retry semantics. Keep v1 support, test v2 as opt-in, and do not assume wire stability. [Streamable HTTP and WebSocket for ACP](https://agentclientprotocol.com/rfds/streamable-http-websocket-transport) are separate proposal work and are not part of v2 Preview.
+- **Authentication and execution:** Agents can advertise `authMethods` during initialization, including agent-managed or terminal login. This is not custom remote transport authentication and does not grant filesystem, terminal or MCP access. Enforce client-side workspace permissions and run agents with restricted OS privileges: ACP is not a sandbox, permission requests are advisory for agent-executed actions, and `agentInfo` is self-reported.
+- **MCP integration:** A client can supply MCP server configurations at session setup. Allow only approved commands, endpoints and credentials, and check the MCP wire version independently of the ACP version. [MCP-over-ACP](https://agentclientprotocol.com/rfds/mcp-over-acp) is separate proposal work, not baseline v1 behavior.
 
-3. **Task Delegation** — Enable one agent to request another agent's services. "Agent A, who is good at code generation, can ask Agent B, who is good at security auditing, to review the generated code."
+## Historical: BeeAI Agent Communication Protocol
 
-4. **State Sharing** — Allow agents to share context, intermediate results, and state information so that collaboration is coherent and agents don't need to rediscover information.
+IBM's BeeAI project used **Agent Communication Protocol (ACP)** for a distinct REST/OpenAPI protocol. Agent Manifests described discoverable agents; runs exchanged multimodal messages with synchronous, asynchronous or streaming output. Await could pause a run for input, and sessions could preserve interaction history. The archive includes a Python SDK, TypeScript client and the original OpenAPI schema.
 
-5. **Error Handling** — Define how agents communicate failures, timeouts, and unexpected conditions to each other.
+The project [joined A2A under the Linux Foundation](https://github.com/i-am-bee/acp) in August 2025, and the BeeAI ACP repository was archived that month. Treat its examples as migration or historical material, not a competing active standard or an older version of Agent Client Protocol. This is not a wire upgrade: map manifests to Agent Cards, runs to A2A task or message flows, and reassess tenant and authorization boundaries.
 
-6. **Interoperability** — Ensure that agents built with different frameworks, LLMs, or architectures can communicate productively.
+## Choosing and Adopting a Protocol
 
-#### Design Principles:
+| Requirement | Start with |
+|-------------|------------|
+| Reuse a ticket search tool or serve read-only data to multiple hosts | MCP |
+| Delegate to an independent specialist and track the result | A2A |
+| Show a coding agent's progress and mediate user approval in an editor | Agent Client Protocol v1 |
+| Sequence workers sharing one runtime and policy | Native orchestration or function calls; a wire protocol is optional |
+| Replace a legacy BeeAI REST integration | Map the contract onto A2A and isolate the legacy interface during cutover |
 
-- **Decentralized:** No central authority or registry required; agents can form ad-hoc networks
-- **Extensible:** The message types and interaction patterns can grow with the ecosystem
-- **Language-agnostic:** Works with any programming language or AI framework
-- **Security-aware:** Includes mechanisms for authentication, authorization, and trust
-- **Graceful degradation:** Communication failures shouldn't crash the system
+Pin SDK releases and record each peer's actual wire revision, binding or transport, capabilities and auth mode. Pilot with a read-only operation; test denied access, version and capability mismatches, interruption, cancellation and retry. Before enabling writes, test human approval and outcome reconciliation. Log correlation IDs, versions and policy decisions rather than secrets or full payloads by default. A stable specification or registry listing does not establish conformance, safety or adoption coverage.
 
-### How Agents Discover and Communicate
-
-ACP defines a multi-layered approach to agent interaction:
-
-#### Agent Discovery
-
-ACP supports several discovery mechanisms, ranging from simple to sophisticated:
-
-**1. Static Configuration (Direct Connection):**
-Agents are configured with the addresses of other agents they should communicate with. This is the simplest approach, suitable for small, controlled deployments.
-
-```
-Agent A -> configured to know about Agent B at agent-b.example.com:8080
-Agent B -> configured to know about Agent A at agent-a.example.com:8080
-```
-
-**2. Capability Registry (Centralized Discovery):**
-A discovery service maintains a registry where agents register their capabilities and connection endpoints. Other agents query the registry to find agents with specific skills.
-
-```
-Agent A registers: {"capabilities": ["code_generation", "python"], "endpoint": "..."}
-Agent B queries: "Find agents with code_review capability"
-Registry returns: [Agent C (code_review), Agent D (security_review)]
-```
-
-**3. Peer-to-Peer Discovery (Decentralized):**
-Agents use gossip protocols or distributed hash tables to discover each other without a central point of failure. This is more complex but more resilient and scalable.
-
-**4. DNS-Based Discovery:**
-Using DNS SRV records or well-known endpoints to discover agent services, similar to how service mesh architectures work.
-
-#### Communication Patterns
-
-ACP defines several fundamental communication patterns:
-
-**1. Request-Response (Synchronous):**
-An agent sends a request and waits for a response. Used for queries, calculations, or any interaction that expects an immediate answer.
-
-```
-Agent A -> Agent B: "Analyze this code for security vulnerabilities"
-Agent B -> Agent A: "Found 2 vulnerabilities: SQL injection at line 42, XSS at line 78"
-```
-
-**2. Task Delegation (Asynchronous):**
-An agent delegates a task and receives a task ID. The delegating agent can check back later or receive a callback/notification when the task completes.
-
-```
-Agent A -> Agent B: {"action": "delegate", "task": "audit_code", "payload": {...}, "callback": "agent-a/callback"}
-Agent B -> Agent A: {"task_id": "task-123", "status": "accepted"}
-... later ...
-Agent B -> Agent A: {"task_id": "task-123", "status": "completed", "result": {...}}
-```
-
-**3. Broadcast/Multicast:**
-An agent sends a message to multiple agents simultaneously. Used for announcements, questions ("Does anyone know X?"), or coordination signals.
-
-```
-Agent A -> All: "Starting deployment of version 2.1.0, pausing all dependent operations"
-Agent B, Agent C, Agent D -> Agent A: "Acknowledged"
-```
-
-**4. Publish-Subscribe:**
-Agents subscribe to specific topics or event types and receive notifications when relevant events occur. This is useful for ongoing monitoring and alerting scenarios.
-
-```
-Agent A subscribes to: "security_events", "deployment_status"
-Agent B publishes: {"topic": "security_events", "severity": "high", "description": "..."}
-Agent A receives the notification and takes action
-```
-
-**5. Negotiation Protocol:**
-Agents engage in multi-turn conversations to agree on plans, resolve conflicts, or coordinate complex workflows.
-
-```
-Agent A: "I propose we split the task: I'll generate the code, you test it, she deploys it."
-Agent B: "I can test, but I need a test plan first."
-Agent C: "I'll handle deployment, but only after tests pass with 90%+ coverage."
-Agent A: "Agreed. Let's proceed with this plan."
-```
-
-#### Message Format
-
-ACP uses a structured message format (typically JSON) with common fields:
-
-```json
-{
-  "protocol": "acp/1.0",
-  "message_id": "msg-abc-123",
-  "sender_id": "agent-code-gen-01",
-  "receiver_id": "agent-security-audit-02",
-  "timestamp": "2026-05-31T10:30:00Z",
-  "message_type": "request",
-  "interaction_id": "interaction-456",
-  "payload": {
-    "action": "security_audit",
-    "parameters": {
-      "code": "def login(username, password): ...",
-      "language": "python",
-      "depth": "thorough"
-    }
-  },
-  "metadata": {
-    "ttl": 300,
-    "priority": "normal",
-    "signature": "base64signature..."
-  }
-}
-```
-
-Key fields:
-- **protocol:** Version of ACP being used
-- **message_id:** Unique identifier for this message (for deduplication)
-- **sender_id/receiver_id:** Agent identities
-- **interaction_id:** Correlates messages in a multi-turn interaction
-- **message_type:** request, response, notification, broadcast, etc.
-- **payload:** The actual content, structured by the interaction type
-- **metadata:** Routing, security, and lifecycle information
-
-### Relationship with MCP
-
-ACP and MCP are complementary protocols that operate at different layers of an AI system architecture. They are not competitors — they solve different problems.
-
-#### Architectural Layering
-
-```
-+----------------------------------------------------+
-|                  USER INTERFACE                     |
-+----------------------------------------------------+
-|              AGENT COMMUNICATION LAYER              |
-|                   (ACP Layer)                       |
-|  Multi-agent coordination, task delegation,         |
-|  knowledge sharing between agents                   |
-+----------------------------------------------------+
-|              TOOL INTEGRATION LAYER                 |
-|                   (MCP Layer)                       |
-|  Tool discovery, resource access, prompt templates  |
-+----------------------------------------------------+
-|                    AI MODELS                        |
-|  (LLMs, vision models, specialized models)          |
-+----------------------------------------------------+
-|                 INFRASTRUCTURE                      |
-|  (Compute, storage, networking)                     |
-+----------------------------------------------------+
-```
-
-In this architecture:
-- **MCP** handles the vertical integration: how an AI agent talks to databases, APIs, files, and other external tools.
-- **ACP** handles the horizontal integration: how multiple AI agents talk to each other.
-
-#### How They Can Work Together
-
-A realistic multi-agent system might use both protocols:
-
-1. A **coordinator agent** (operating over ACP) receives a complex user request
-2. It decomposes the task and uses ACP to delegate subtasks to specialized agents:
-   - A **code generator agent**
-   - A **data analysis agent**
-   - A **deployment agent**
-3. Each specialized agent uses MCP internally to interact with the tools needed for its subtask:
-   - The code generator uses MCP to access the filesystem and git repositories
-   - The data analyst uses MCP to query databases and run analysis scripts
-   - The deployment agent uses MCP to interact with cloud APIs and CI/CD systems
-4. The agents coordinate through ACP, sharing intermediate results and status updates
-5. The coordinator agent synthesizes the final result for the user
-
-This two-protocol approach provides clean separation of concerns:
-- **MCP** answers: "How does an agent use tools?"
-- **ACP** answers: "How do agents work together?"
-
-### Current State of the Protocol
-
-As of May 2026, ACP is in an earlier stage of development compared to MCP. Here is the current status:
-
-#### Development Status
-
-- **Specification:** Early draft stages. The protocol concepts are being formalized by a community of researchers and practitioners working on multi-agent systems.
-- **Adoption:** Limited to experimental and research deployments. No major production systems have publicly adopted ACP as a standard.
-- **Implementations:** A few proof-of-concept implementations exist, primarily in Python and TypeScript, but there is no canonical reference implementation comparable to Anthropic's MCP SDK.
-- **Standardization:** There is no single governing body. Multiple groups are working on similar ideas; convergence toward a unified standard is an ongoing process.
-
-#### Key Challenges
-
-1. **Lack of a dominant implementation:** Unlike MCP, which was launched by Anthropic with a concrete SDK and reference servers, ACP lacks a single driving organization. This makes standardization slower.
-
-2. **Agent identity and trust:** How do agents prove their identity? How do they establish trust before delegating tasks? This is an open research problem involving cryptographic identity, reputation systems, and capability verification.
-
-3. **Semantic understanding:** For agents to collaborate effectively, they need to understand not just the message format but the semantics of each other's capabilities. This requires shared ontologies or dynamic capability negotiation.
-
-4. **Error resilience:** What happens when an agent goes offline mid-task? How are tasks reassigned? The protocol needs robust failure semantics.
-
-5. **Security at scale:** As agent networks grow, ensuring secure communication, preventing impersonation, and managing permissions becomes complex.
-
-6. **Performance overhead:** Multi-agent communication adds latency. For time-sensitive tasks, the overhead of protocol negotiation, serialization, and routing must be minimized.
-
-#### Ongoing Work
-
-Several research and development efforts are exploring the ACP design space:
-
-- **Protocol design:** Defining the core message types, interaction patterns, and state management semantics.
-- **Capability description languages:** Creating standard ways for agents to describe what they can do, analogous to OpenAPI for APIs.
-- **Discovery mechanisms:** Evaluating different approaches from simple registries to fully decentralized discovery.
-- **Security frameworks:** Developing authentication, authorization, and trust models appropriate for agent networks.
-- **Integration with existing standards:** Exploring how ACP can work with other protocols (MCP, gRPC, HTTP, WebSocket, message queues).
-
-### Differences Between ACP and MCP
-
-| Dimension | Model Context Protocol (MCP) | Agent Communication Protocol (ACP) |
-|-----------|------------------------------|------------------------------------|
-| **Primary purpose** | Connect LLMs to tools and data | Connect agents to other agents |
-| **Origin** | Anthropic (open-sourced) | Community-driven (multiple orgs) |
-| **Maturity** | Released, SDK available, growing ecosystem | Early stage, experimental |
-| **Architecture** | Host-Client-Server (three-tier) | Peer-to-peer (agent network) |
-| **Transport** | stdio (local), SSE (remote) | HTTP, WebSocket, message queues (to be defined) |
-| **Primitives** | Tools, Resources, Prompts | Messages, Tasks, Capabilities (evolving) |
-| **Initiation** | LLM-driven (via function calling) | Agent-driven (autonomous delegation) |
-| **Discovery** | Server discovery by host (config) | Agent discovery by capability |
-| **State model** | Stateless (per-request) | Stateful (conversations, task tracking) |
-| **Security model** | Host-enforced + server permissions | Distributed trust, identity, attestation |
-| **Complexity** | Lower (tool calls are simple operations) | Higher (negotiation, delegation, coordination) |
-| **Adoption** | Growing rapidly in production | Experimental/research phase |
-| **Reference impl.** | Yes (TypeScript SDK, Python SDK) | No canonical implementation yet |
-| **Problem analogy** | "USB for LLM tools" | "TCP/IP for AI agents" |
-
-#### Can They Be Used Together?
-
-**Yes, and this is the expected pattern.** In a mature multi-agent system:
-
-1. ACP handles **inter-agent communication** — the protocol layer where agents discover each other, negotiate task divisions, and share results.
-2. MCP handles **agent-to-tool communication** — the protocol layer where each individual agent accesses the external systems it needs to do its work.
-
-An agent's stack might look like:
-
-```
-+---------------------------+
-|    Agent Logic (LLM)      |
-+---------------------------+
-| ACP Client Module         |  <-> Other agents
-| MCP Client Module         |  <-> Tools/Services
-+---------------------------+
-```
-
-This layered approach allows each protocol to focus on its specific domain while enabling powerful multi-agent systems that can also interact with the world.
-
----
-
-## Part III: Comparative Analysis
-
-### When to Use Which Protocol
-
-| Scenario | Use MCP | Use ACP | Use Both |
-|----------|---------|---------|----------|
-| Single agent needs database access | Yes | No | No |
-| Single agent needs to read/write files | Yes | No | No |
-| Multiple agents collaborating on a task | No | Yes | Yes |
-| Agent needs to query an external API | Yes | No | No |
-| Agent network with specialized roles | No | Yes | Yes |
-| Building a coding assistant | Yes | No | No |
-| Building a multi-agent coding team | Yes | Yes | Yes |
-| Connecting LLM to a CRM system | Yes | No | No |
-| Coordinating across 10+ agents | No | Yes | Yes |
-| Rapid prototyping of tool access | Yes | No | No |
-
-### Maturity and Risk Assessment
-
-**MCP:**
-- **Maturity:** High (production-ready SDK, clear specification, growing ecosystem)
-- **Risk:** Low (backed by Anthropic, open source, active community)
-- **Investment readiness:** Ready for production use today
-- **Learning curve:** Moderate (understand JSON-RPC, the three primitives, and transport options)
-
-**ACP:**
-- **Maturity:** Low (early specification, limited implementations)
-- **Risk:** High (no standard implementation, potential for fragmentation)
-- **Investment readiness:** Experimental only; expect breaking changes
-- **Learning curve:** Steep (multiple design dimensions still being explored)
-
-### Ecosystem Comparison
-
-| Metric | MCP | ACP |
-|--------|-----|-----|
-| Official servers | ~20+ reference implementations | None |
-| Community servers | 200+ (and growing rapidly) | A few experimental |
-| SDK languages | TypeScript, Python (official) | Python, TypeScript (experimental) |
-| Integration platforms | Claude Desktop, VS Code, CLI | None mainstream |
-| Documentation | Comprehensive, with tutorials | Limited, academic |
-| Conference presence | Multiple talks at AI/developer conferences | Research workshops |
-
----
-
-## Part IV: Future Directions
-
-### MCP Evolution
-
-1. **Broader Model Support:** While MCP works with any LLM via function calling, deeper integration with more model providers' native tool formats will reduce friction.
-
-2. **Enhanced Security Model:** Expect more sophisticated authorization frameworks, including role-based access control (RBAC) for MCP servers and fine-grained permission scopes.
-
-3. **Streaming Responses:** Ability for tools to stream partial results back to the LLM (useful for long-running operations, progress updates, and real-time data).
-
-4. **Transactional Operations:** Support for multi-step atomic operations across multiple servers (e.g., "read from DB, write to file, post to Slack" as a single transaction).
-
-5. **Caching and Optimization:** Standardized caching mechanisms for resources and tool results to reduce latency and save API calls.
-
-6. **Multi-Server Coordination:** Better primitives for MCP servers to coordinate with each other, potentially via the host as an intermediary.
-
-7. **Mobile and Edge Support:** Adaptations of the stdio transport for mobile environments and the SSE transport for edge computing scenarios.
-
-### ACP Evolution
-
-1. **Standardization:** The most critical path for ACP is convergence around a single specification. This may happen organically through community consensus or through adoption by a major AI platform.
-
-2. **Reference Implementation:** A robust, well-documented reference implementation in one or two languages is essential for adoption.
-
-3. **Integration with MCP:** As both protocols mature, expect tighter integration — perhaps ACP messages carrying MCP-style tool descriptions, or MCP servers being wrapped as ACP-capable agents.
-
-4. **Identity and Trust Frameworks:** Development of practical, cryptographically sound approaches to agent identity and trust, potentially leveraging existing standards like DID (Decentralized Identifiers) and Verifiable Credentials.
-
-5. **Capability Ontologies:** Standardized vocabularies for describing agent capabilities, making discovery more meaningful and automated.
-
-6. **Testing and Verification Tools:** Frameworks for testing multi-agent interactions, simulating failures, and verifying protocol compliance.
-
-7. **Enterprise Features:** Audit logging, compliance tracking, SLA management, and billing integration for agent-to-agent interactions.
-
-### Convergence Possibilities
-
-The long-term trajectory suggests a convergence where:
-
-1. **MCP becomes the standard tool-access layer** for virtually all LLM applications, analogous to how HTTP/SSL became the standard for web communication.
-
-2. **ACP builds on MCP's patterns** but extends them to the multi-agent domain, possibly reusing MCP's primitive definitions for agent capability descriptions.
-
-3. **A unified ecosystem emerges** where tools are discoverable via MCP, agents are discoverable via ACP, and they share common patterns for security, identity, and message serialization.
-
-4. **Protocol gateways** may emerge that translate between MCP and ACP, allowing single tools to be accessed by both individual LLMs (via MCP) and agent collectives (via ACP).
-
----
-
-## Part V: Implementation Notes
+## Implementation Notes
 
 ### Getting Started with MCP
 
-**Minimum setup to use MCP (as a user):**
-1. Install Claude Desktop (or another MCP-compatible host)
-2. Configure MCP servers in the host's configuration file
-3. Start interacting with tools through natural language
+This read-only tool uses the official [Python SDK v2 API](https://py.sdk.modelcontextprotocol.io/get-started/). Choose a release that supports the `2026-07-28` wire revision; SDK and wire versions are different.
 
-**Minimum setup to create an MCP server:**
-1. Choose an SDK (TypeScript or Python)
-2. Import the MCP SDK and create a server instance
-3. Define tools using the `tool()` decorator or `addTool()` method
-4. Implement the handler functions that execute the tool operations
-5. Run the server with stdio or SSE transport
-
-**Example (Python, minimal server):**
 ```python
-from mcp.server import Server, NotificationOptions
-from mcp.server.models import InitializationOptions
+# server.py
+from mcp.server import MCPServer
 
-app = Server("my-server")
+mcp = MCPServer("Unit conversion")
 
-@app.list_tools()
-async def list_tools():
-    return [
-        {
-            "name": "greet",
-            "description": "Greet a person by name",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "name": {"type": "string", "description": "Name to greet"}
-                },
-                "required": ["name"]
-            }
-        }
-    ]
 
-@app.call_tool()
-async def call_tool(name: str, arguments: dict):
-    if name == "greet":
-        return {"content": [{"type": "text", "text": f"Hello, {arguments['name']}!"}]}
-    raise ValueError(f"Unknown tool: {name}")
+@mcp.tool()
+def kilometers_to_miles(kilometers: float) -> float:
+    """Convert kilometers to miles."""
+    return kilometers / 1.609344
+
 
 if __name__ == "__main__":
-    from mcp.server.stdio import stdio_server
-    import anyio
-    anyio.run(stdio_server(app))
+    mcp.run(transport="streamable-http")
 ```
 
-### Getting Started with ACP
+Install the v2 SDK with `python -m pip install "mcp>=2,<3"` in a virtual environment, then run `python server.py`. The default endpoint is `http://127.0.0.1:8000/mcp`. Use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) or the [companion Python client](03-Agentic-Frameworks.md#model-context-protocol-mcp). Keep unauthenticated development endpoints on loopback. Older Python SDK `FastMCP` and `ClientSession.initialize()` examples are historical SDK or handshake-era examples, not the v2 API or modern wire lifecycle.
 
-Since ACP is still in an experimental phase, the best approach is:
+### Getting Started with A2A or Agent Client Protocol
 
-1. **Follow the community discussions:** Watch for developments on GitHub and AI research forums
-2. **Experiment with early implementations:** Try proof-of-concept agent coordination systems
-3. **Contribute to the specification:** The protocol is still being shaped; community input is valuable
-4. **Build on MCP first:** For practical needs today, build MCP servers for your tools; the multi-agent layer can be added later as ACP matures
-
----
+For A2A, pick a binding and test one trusted Agent Card and a read-only task from an independent client. See the [A2A migration guide](https://a2a-protocol.org/v1.0.0/whats-new-v1/) if you have `0.3` peers. For ACP, test a verified v1 editor–agent pair for session setup, cancellation, workspace access and approval denial. The [ACP testing guide](https://agentclientprotocol.com/libraries/testing) covers the conformance kit and opt-in v2 checks.
 
 ## References and Further Reading
 
-### MCP Resources
-
-- **Official Specification:** https://spec.modelcontextprotocol.io/
-- **GitHub Repository:** https://github.com/modelcontextprotocol
-- **Python SDK:** https://github.com/modelcontextprotocol/python-sdk
-- **TypeScript SDK:** https://github.com/modelcontextprotocol/typescript-sdk
-- **Anthropic Blog Post (Nov 2024):** Introducing the Model Context Protocol
-- **MCP Servers Directory:** https://github.com/modelcontextprotocol/servers
-
-### ACP Resources
-
-- **Community Discussions:** Various GitHub repositories and forums (search "Agent Communication Protocol")
-- **Academic Papers:** Multi-agent communication protocols in AI research (AAAI, NeurIPS, ICML workshops)
-- **Related Standards:**
-  - FIPA ACL (Foundation for Intelligent Physical Agents - Agent Communication Language) — an early academic standard
-  - OWL-S / Semantic Web Services — ontology-based service descriptions
-  - DID / Verifiable Credentials — W3C standards relevant to agent identity
-
-### General AI System Architecture
-
-- **Function Calling in LLMs:** OpenAI, Anthropic, Google, and other provider documentation
-- **Multi-Agent Systems:** Research from AutoGPT, BabyAGI, Microsoft AutoGen, LangChain, CrewAI
-- **Tool-Augmented LLMs:** Papers on Toolformer, Gorilla, and related research
-
----
+- MCP: [2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28), [release announcement](https://blog.modelcontextprotocol.io/posts/2026-07-28/), [changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog), [deprecated features](https://modelcontextprotocol.io/specification/2026-07-28/deprecated).
+- A2A: [official specification and current release](https://a2a-protocol.org/latest/specification/), [v1.0.0 release notes](https://github.com/a2aproject/A2A/releases/tag/v1.0.0), [security guidance](https://a2a-protocol.org/v1.0.0/specification/#13-security-considerations).
+- Agent Client Protocol: [related protocols](https://agentclientprotocol.com/get-started/related-protocols), [v1 security](https://agentclientprotocol.com/protocol/v1/security), [v1 authentication](https://agentclientprotocol.com/protocol/v1/authentication), [v2 Preview](https://agentclientprotocol.com/announcements/acp-v2-preview).
+- Historical BeeAI ACP: [archived project and OpenAPI schema](https://github.com/i-am-bee/acp).
 
 ## Cross-References
 
-| Reference | Description |
-|-----------|-------------|
-| [04-AI-Agents-and-Orchestrators.md](04-AI-Agents-and-Orchestrators.md) | How agents and orchestrators use MCP/ACP for communication |
-| [05-OpenCode-ClaudeCode-and-Hermes-Agent.md](05-OpenCode-ClaudeCode-and-Hermes-Agent.md) | Real implementations of MCP in coding agents |
-| [07-Glossary.md](07-Glossary.md) | Definitions for MCP Host/Client/Server, ACP, Tool, Resource, etc. |
-| [08-AI-Roadmap.md](08-AI-Roadmap.md) | Protocol convergence and standardisation trends |
-
----
-
-*This document is part of the AiBaseKnowledge library. It was compiled from publicly available specifications, documentation, and community resources as of May 2026. Given the rapid evolution of both MCP and ACP, readers should verify specific details against the latest official documentation.*
-
----
-**See also:**
-- [07 — AI Coding Agent Sustainability: Managing Hidden Costs, Code Quality Decay, and Developer Burnout](33-AI-Native-Software-Development/07-AI-Coding-Agent-Sustainability.md)
-- [48 — MCP Cloud Infrastructure & Agent-as-a-Service: The Production Layer of Agentic AI](48-MCP-Cloud-Infrastructure-Agent-as-a-Service/01-Overview.md)
-- [03 — Agent-Native Orchestration: LangGraph, Conductor, Mistral Workflows, Mcp-Agent](31-AI-Workflow-Orchestration-and-Durable-Execution/03-Agent-Native-Orchestration.md)
+- [Agent architectures](01-Agent-Architectures.md)
+- [Multi-agent communication and orchestration](02-Multi-Agent-Systems.md#communication-patterns)
+- [MCP and ACP in coding tools](05-Tool-Implementations.md)
+- [Protocol adoption checklist for teams](../13-Top-Demand/03-MCP-ACP-Protocols.md)
+- [Agent authentication and identity](../18-Agent-Security-and-Trust/05-Agent-Authentication-and-Identity.md)
+- [MCP cloud infrastructure](../48-MCP-Cloud-Infrastructure-Agent-as-a-Service/01-Overview.md)
+- [Agent-native orchestration](../31-AI-Workflow-Orchestration-and-Durable-Execution/03-Agent-Native-Orchestration.md)

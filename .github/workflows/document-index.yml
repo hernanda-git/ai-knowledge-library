@@ -1,0 +1,15 @@
+name: Document index
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/generate-index.py --check

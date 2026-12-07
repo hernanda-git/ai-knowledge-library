@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "AI Library of Alexandria",
-  description: "A unified, cross-referenced AI knowledge base — 46 documents covering the full AI stack.",
+  description: "A reading portal for selected AI Knowledge Library articles.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,6 +1,6 @@
 # AI Model Routing and Smart Selection: A Practitioner's Guide
 
-> As the AI model landscape fragments into dozens of providers, model families, and price tiers, the ability to dynamically route requests to the optimal model has become a critical engineering discipline. This document provides a comprehensive guide to AI model routing — the practice of intelligently directing AI requests to the right model based on task requirements, cost constraints, quality targets, and latency budgets. From simple fallback chains to ML-powered routers, model routing can reduce AI costs by 40–70% while maintaining or improving output quality.
+> Model routing directs requests based on task requirements, quality targets, cost, and latency. This guide explains the patterns. Its worked examples originate in July 2026; treat model strings, prices, and benchmark figures in those examples as historical illustrations, not deployable defaults. See the [December 2026 Frontier Model Snapshot](./11-Frontier-Model-Snapshot-2026-12.md) and [provider access guide](./06-AI-Model-Providers-Free-Tiers.md) for current selection inputs.
 
 ---
 
@@ -111,71 +111,24 @@ The inference provider landscape has fragmented:
 
 ## 3. The Model Landscape: Understanding the Options
 
-### 3.1 Model Tiers (2026)
+### 3.1 Candidate routes
 
-| Tier | Models | Cost (per 1M tokens) | Best For |
-|------|--------|---------------------|----------|
-| **Frontier** | Claude Fable, GPT-5.5 High, Gemini 3 Ultra | $15–$30 | Complex reasoning, research |
-| **Flagship** | GPT-5.5 Medium, Claude Opus, Gemini 3 Pro | $5–$15 | General production use |
-| **Balanced** | Claude Sonnet, GPT-5.5 Low, Gemini 3 Flash | $1–$5 | High-volume production |
-| **Fast** | Claude Haiku, GPT-4.1 Mini, Gemini 2.0 Flash | $0.10–$1 | Real-time, high-throughput |
-| **Economy** | DeepSeek V3, Llama 3.3 70B, Qwen 2.5 72B | $0.01–$0.10 | Cost-sensitive batch processing |
-| **Edge** | Phi-4, Gemma 2 9B, Llama 3.2 8B | $0.001–$0.01 | On-device, air-gapped |
+Define routes by what your workload needs, not by universal price bands or a vendor’s branding. A single model at different reasoning settings can be more useful than several model families. A local model can cost less per request under sustained load and more when idle.
 
-### 3.2 Model Selection Matrix
+| Route | Use when | What to measure |
+|---|---|---|
+| Fast | The task is short, well-scoped, and latency-sensitive. | Accuracy on routine requests; median and tail latency. |
+| General | The task has varied inputs or requires moderate reasoning or tool use. | Task completion, tool reliability, and total cost. |
+| Escalation | The general route fails a quality check or the request is unusually demanding. | Improvement on the difficult subset; additional latency and cost. |
+| Local | Data locality, offline use, or hosting control is required. | Quality at your chosen quantization; memory and throughput at target concurrency. |
 
-```
-                    Quality
-                      ▲
-                      │
-         Frontier     │     ★ Claude Fable
-                      │  ★ GPT-5.5 High
-                      │     ★ Gemini 3 Ultra
-                      │
-         Flagship     │  ★ GPT-5.5 Med    ★ Claude Opus
-                      │     ★ Gemini 3 Pro
-                      │
-         Balanced     │  ★ Claude Sonnet   ★ Gemini 3 Flash
-                      │     ★ GPT-5.5 Low
-                      │
-         Fast         │  ★ Claude Haiku    ★ Gemini 2.0 Flash
-                      │     ★ GPT-4.1 Mini  ★ Groq Llama
-                      │
-         Economy      │  ★ DeepSeek V3     ★ Llama 3.3 70B
-                      │     ★ Qwen 2.5 72B
-                      │
-                      └──────────────────────────────────► Cost
-                      $0.01                              $30
-```
+### 3.2 Model selection matrix
 
-### 3.3 Task-Model Affinity
+For each candidate, record the provider and model revision, protocol, approved data classes, required modalities and tools, active quotas, measured task success, tail latency, and cost per successful task. Eliminate candidates that fail hard requirements before comparing the remaining routes. A long context window is not evidence that an endpoint retrieves the right detail from a long document.
 
-Different models have different "affinities" for specific tasks. Understanding these affinities is the foundation of effective routing:
+### 3.3 Task-model affinity
 
-**Code Generation**:
-- **Best**: Claude Fable (strong reasoning, code quality)
-- **Fast alternative**: DeepSeek Coder V3 (excellent code, 10x cheaper)
-- **Edge option**: CodeGemma 2 9B (surprisingly good for simple code)
-
-**Creative Writing**:
-- **Best**: GPT-5.5 High (nuanced, creative)
-- **Fast alternative**: Claude Sonnet (good creativity, 5x cheaper)
-- **Avoid**: DeepSeek V3 (tends toward formulaic output)
-
-**Factual Extraction**:
-- **Best**: Gemini 3 Pro (strong factual grounding, long context)
-- **Fast alternative**: GPT-5.5 Medium (good extraction, lower cost)
-- **Budget option**: Llama 3.3 70B (with RAG, comparable quality)
-
-**Summarization**:
-- **Best**: Claude Haiku (fast, accurate summaries)
-- **Budget option**: DeepSeek V3 (excellent summarization quality)
-- **Long documents**: Gemini 3 Pro (1M token context)
-
-**Translation**:
-- **Best**: Gemini 3 Pro (multilingual strength)
-- **Budget option**: DeepSeek V3 (strong multilingual)
-- **Specific languages**: Specialized fine-tunes often outperform general models
+Measure the workload directly. For coding, score accepted changes and their tests rather than code length. For extraction, check schema validity and field accuracy. For summarization, measure coverage and unsupported statements. For translation, test the target language pairs and distinguish text translation from live speech translation. Escalate only when the more expensive route improves a result you can measure.
 
 ---
 

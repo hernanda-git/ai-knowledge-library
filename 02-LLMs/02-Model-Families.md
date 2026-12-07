@@ -1,10 +1,12 @@
 # Model Families — Comprehensive Reference
 
-> This document provides a deep technical reference on every major Large Language Model family, their architectures, training methodologies, key innovations, and comparative analysis. Written for AI engineers and researchers.
+> Historical and technical reference for major model families. For a dated view of recent releases, current access, and exact licenses for selected downloadable checkpoints, start with the [December 2026 Frontier Model Snapshot](./11-Frontier-Model-Snapshot-2026-12.md). The older specs, benchmark comparisons, and launch prices below describe specific generations, not a live catalog.
 
 ---
 
 ## Table of Contents
+
+- [December 2026 Frontier Model Snapshot](./11-Frontier-Model-Snapshot-2026-12.md)
 
 1. [GPT Family (OpenAI)](#gpt-family-openai)
 2. [Llama Family (Meta)](#llama-family-meta)
@@ -309,25 +311,9 @@ o3 dramatically advanced the reasoning paradigm from o1.
 
 ---
 
-### GPT-4.1 (April 2025) — The Latest Frontier
+### GPT-4.1 (April 2025) — Long Context and Instruction Following
 
-GPT-4.1 is OpenAI's most recent GPT-branded model, representing a refinement of the entire GPT lineage.
-
-**Key features:**
-- 1M token context window (matching Gemini 1.5)
-- Improved factual accuracy with reduced hallucination (estimated 40% reduction vs GPT-4)
-- Better multilingual performance, especially on lower-resource languages
-- Improved instruction adherence for complex, multi-step tasks
-- MMLU: 92.5% (estimated)
-- Native tool use with structured outputs
-- Pricing: input $2/M, output $8/M (1/10 the price of GPT-4)
-- Three variants: GPT-4.1 (full), GPT-4.1-mini, GPT-4.1-nano
-
-**Architecture (speculative):**
-- Likely a refined MoE architecture with improved routing
-- KV-cache compression for handling 1M context
-- Speculative decoding for faster inference
-- Potential integration of reasoning capabilities into the base model
+OpenAI [introduced GPT-4.1, GPT-4.1 mini, and GPT-4.1 nano in the API](https://openai.com/index/gpt-4-1/) on April 14, 2025. The launch emphasized better coding and instruction following than GPT-4o and a context window of up to 1 million tokens across the three models. The GPT-4.1 API model supports text and image input and text output.
 
 ---
 
@@ -708,37 +694,9 @@ Claude 3 introduced a **three-tier** model family: Haiku (fast/cheap), Sonnet (b
 
 ---
 
-### Claude 4 (April 2025) — Opus, Sonnet, Haiku
+### Claude 4 (May 2025) — Opus and Sonnet
 
-Claude 4 represents the latest generation, with significant improvements in reasoning, coding, and tool use.
-
-**Claude 4 Opus (flagship):**
-- MMLU: 89.3%
-- MATH: 86.5%
-- HumanEval: 93.7%
-- Context: 200K tokens (standard)
-- Extended thinking mode (similar to o-series, but implemented differently)
-- Superior multilingual performance
-- **Computer use:** can control a computer interface (GUI automation)
-- Tool use with thousands of parallel tool calls
-- Pricing: $15/$75 per M tokens
-
-**Claude 4 Sonnet (balanced):**
-- MMLU: 88.5%
-- 2× faster than Opus
-- Coding: 90.1% HumanEval
-- $3/$15 per M tokens
-
-**Claude 4 Haiku (fastest):**
-- MMLU: 85.2%
-- 300ms average latency
-- $0.80/$4 per M tokens
-
-**Extended thinking (Claude 4 Opus):**
-- The model can choose to enter an "extended thinking" mode for hard problems
-- Unlike o1's hidden thinking tokens, Claude's thinking is transparent — the reasoning is shown to the user
-- This allows verification of the model's reasoning process
-- The mode is optional and controlled by the API
+Anthropic [introduced Claude Opus 4 and Claude Sonnet 4](https://www.anthropic.com/news/claude-4) on May 22, 2025. Both supported an immediate response mode and extended thinking for harder tasks, including tool use during thinking. At launch, Anthropic presented Opus as the more capable option for sustained work and Sonnet as a balance of performance and efficiency. [Claude Haiku 4.5](https://www.anthropic.com/news/claude-haiku-4-5) followed in October 2025 as a smaller, faster model.
 
 ---
 
@@ -850,9 +808,9 @@ Gemini 1.5 was a paradigm shift in **context length**, introducing the first pro
 
 ---
 
-### Gemini 2.5 Pro/Flash (March 2025)
+### Gemini 2.5 Pro/Flash (March–April 2025)
 
-Gemini 2.5 represents the current state-of-the-art from Google DeepMind.
+Google introduced [Gemini 2.5 Pro](https://deepmind.google/blog/gemini-2-5-our-most-intelligent-ai-model) in March 2025 as a reasoning model, then began rolling out [Gemini 2.5 Flash](https://deepmind.google/blog/introducing-gemini-2-5-flash) in April.
 
 **Gemini 2.5 Pro:**
 - **Thinking mode:** like o-series and Claude 4's extended thinking
@@ -966,8 +924,8 @@ DeepSeek-V3 scaled the V2 architecture to 671B total parameters with 37B active,
 
 **Training efficiency:**
 - Trained on 14.8T tokens using 2,048 NVIDIA H800 GPUs
-- Total training cost: ~$5.576M (significantly less than comparable models)
-- 278K GPU-hours (H800-equivalent)
+- The [technical report](https://arxiv.org/html/2412.19437#S1.T1) estimated $5.576M for the official training run at an assumed accelerator rental rate, excluding prior research and ablation experiments.
+- 2.788M H800 GPU-hours across pre-training, context extension, and post-training
 - **Key to cost efficiency:**
   1. MLA reduces KV cache memory, allowing larger batch sizes
   2. Fine-grained MoE with load balancing reduces communication overhead
@@ -1138,7 +1096,7 @@ Mixtral 8x7B was the first **open-source MoE** model that matched or exceeded GP
 
 ### Mistral Large (February 2024, updated November 2024)
 
-Mistral Large is Mistral AI's flagship closed model, available via API.
+The original Mistral Large was a hosted flagship. [Mistral Large 2](https://docs.mistral.ai/resources/release-notes/2024-07-24-mistral-large-2-release) launched in July 2024 with downloadable weights under the **Mistral Research License**, not Apache 2.0. Commercial use of those weights required a separate license.
 
 **Mistral Large 1 (2402):**
 - Proprietary architecture, estimated ~200B+ parameters
@@ -1318,7 +1276,7 @@ QwQ (Qwen with Questions) is Alibaba's reasoning model, similar to o1/R1.
 - 2T training tokens
 - MMLU: 73.7%
 - HumanEval: 70.1%
-- **Open-source** (MIT license)
+- Downloadable weights under the [Databricks Open Model License](https://huggingface.co/databricks/dbrx-instruct), not MIT
 - Trained on 3,072 H100 GPUs
 - Key differentiator: DBRX is designed for enterprise customization (fine-tuning, RAG)
 
@@ -1350,7 +1308,7 @@ QwQ (Qwen with Questions) is Alibaba's reasoning model, similar to o1/R1.
 - Available via X Premium subscription
 
 **Grok 3 (February 2025):**
-- Latest generation, significantly improved
+- Followed Grok 2 with stronger reasoning emphasis
 - Claimed to outperform DeepSeek-R1 and GPT-4o
 - Extended reasoning capabilities
 - 100K+ context window
@@ -1699,7 +1657,7 @@ BERT (Bidirectional Encoder Representations from Transformers) revolutionized NL
 
 ### ModernBERT (2024)
 
-**Latest evolution of BERT:**
+**A 2024 modernization of BERT:**
 - **Goal:** Bring BERT architecture up to modern standards
 - **Key improvements:**
   1. **Rotary Position Embeddings (RoPE)** instead of absolute positions
@@ -2166,17 +2124,19 @@ Layer Input
 
 ### Model Family Comparison Table
 
-| Model Family | Latest Model | Parameters | Active Params | Context Length | Architecture | Modality | Open Weight | License |
+Selected historical releases, mainly from 2024–2025. For recent models and exact deployment status, see the [December 2026 snapshot](./11-Frontier-Model-Snapshot-2026-12.md).
+
+| Model Family | Example Release | Parameters | Active Params | Context Length | Architecture | Inputs | Downloadable Weights | License |
 |-------------|-------------|-----------|--------------|---------------|-------------|----------|------------|---------|
-| GPT | GPT-4.1 | ~1.8T* | ~200B* | 1M | MoE Decoder | Text, Image, Audio | ❌ | Proprietary |
-| Llama | Llama 4 Maverick | 401B | 48B | 1M | MoE Decoder | Text, Image | ✅ | Custom |
-| Claude | Claude 4 Opus | ~300B* | N/A | 200K | Dense Decoder* | Text, Image | ❌ | Proprietary |
-| Gemini | Gemini 2.5 Pro | ~1.5T* | ~200B* | 2M | MoE Decoder | Text, Image, Audio, Video | ❌ | Proprietary |
-| DeepSeek | DeepSeek-V3 | 671B | 37B | 128K | MoE Decoder | Text | ✅ | Custom |
-| Mistral | Mistral Large 2 | ~200B* | N/A | 128K | Dense Decoder* | Text | ❌ | Proprietary |
-| Qwen | Qwen2.5-72B | 72B | 72B | 128K | Dense Decoder | Text, Image, Audio | ✅ | Apache 2.0 |
-| Command | Command R+ | 104B | 104B | 128K | Dense Decoder | Text | ✅ | Custom (CC NC) |
-| DBRX | DBRX | 132B | 36B | 32K | MoE Decoder | Text | ✅ | MIT |
+| GPT | GPT-4.1 | Not disclosed | Not disclosed | 1M | Not disclosed | Text, image | No | Proprietary |
+| Llama | Llama 4 Maverick | 400B | 17B | 1M | MoE Decoder | Text, image | Yes | Llama 4 Community License |
+| Claude | Claude Opus 4 | Not disclosed | Not disclosed | 200K | Not disclosed | Text, image | No | Proprietary |
+| Gemini | Gemini 2.5 Pro | Not disclosed | Not disclosed | 1M | MoE Decoder | Text, image, audio, video | No | Proprietary |
+| DeepSeek | DeepSeek-V3 | 671B | 37B | 128K | MoE Decoder | Text | Yes | [DeepSeek License Agreement for weights](https://github.com/deepseek-ai/DeepSeek-V3/blob/main/LICENSE-MODEL); code is MIT |
+| Mistral | Mistral Large 2 | 123B | 123B | 128K | Dense Decoder | Text | Yes | [Mistral Research License](https://docs.mistral.ai/resources/release-notes/2024-07-24-mistral-large-2-release) |
+| Qwen | Qwen2.5-72B | 72B | 72B | 128K | Dense Decoder | Text | Yes | [Qwen License](https://huggingface.co/Qwen/Qwen2.5-72B) |
+| Command | Command R+ | 104B | 104B | 128K | Dense Decoder | Text | Yes | CC BY-NC |
+| DBRX | DBRX | 132B | 36B | 32K | MoE Decoder | Text | Yes | [Databricks Open Model License](https://huggingface.co/databricks/dbrx-instruct) |
 | Grok | Grok 3 | ~300B* | ~100B* | 100K+ | MoE Decoder* | Text, Image | ❌ | Proprietary |
 | Yi | Yi 2 | 34B | 34B | 200K | Dense Decoder | Text | ✅ | Apache 2.0 |
 | Falcon | Falcon 2 | 11B | 11B | 8K | Dense Decoder | Text | ✅ | Apache 2.0 |
@@ -2214,6 +2174,8 @@ Layer Input
 *Not directly comparable due to different evaluation settings.
 
 ### Cost Comparison (API Pricing, per 1M tokens)
+
+Historical rates for these releases, not current quotes. Consult the [provider billing and pricing sources](./06-AI-Model-Providers-Free-Tiers.md#provider-access-and-pricing) for the serving platform you intend to use.
 
 | Model | Input (per 1M tokens) | Output (per 1M tokens) |
 |-------|----------------------|----------------------|
@@ -2302,9 +2264,9 @@ Layer Input
 | December 2024 | DeepSeek-V3, Gemini 2.0 Flash, QwQ, Phi-4 |
 | January 2025 | DeepSeek-R1 |
 | February 2025 | DeepSeek-Prover, Grok 3, Mistral Saba |
-| March 2025 | Gemini 2.5 Pro/Flash, Gemma 3 |
-| April 2025 | GPT-4.1, Claude 4, Llama 4 |
-| May 2025 | (Latest releases continue evolving) |
+| March 2025 | Gemini 2.5 Pro, Gemma 3 |
+| April 2025 | GPT-4.1, Gemini 2.5 Flash, Llama 4 |
+| May 2025 | Claude Opus 4 and Claude Sonnet 4 |
 
 ---
 
@@ -2315,34 +2277,28 @@ Layer Input
 - **Chain-of-thought at inference time** — the model "thinks" before answering
 - RL-based training for reasoning (GRPO, PPO with correctness rewards)
 - Distillation of reasoning abilities to smaller models
-- Transparent reasoning (Claude 4, Gemini) vs hidden (o-series)
+- Reasoning visibility varies by model and API; a visible summary is not a verified trace of how the model reached its answer.
 
 ### Multimodal Convergence
 
 - GPT-4o: single model for text, image, audio
 - Gemini 2.5: text + image + audio + video
 - Llama 4: open multimodal MoE
-- Trend: all frontier models are becoming natively multimodal
+- Verify supported inputs and outputs for the particular model; product-level voice and image features may use separate models.
 
 ### Efficiency Innovations
 
 - **Architecture:** MoE (most 2024+ frontier models), MLA (DeepSeek), fine-grained experts
 - **Training:** FP8 training, efficient parallelism, data quality over quantity
 - **Inference:** KV-cache optimization, speculative decoding, quantization
-- **Cost:** DeepSeek-V3 trained for $5.5M — demonstrating 10× cost reduction vs GPT-4
 
 ### Open vs Closed
 
-- **Open:** Llama, Mistral, Qwen, DeepSeek, Gemma, Phi
-- **Closed:** GPT, Claude, Gemini
-- Trend: open models (Llama 3.1 405B, DeepSeek-V3) have matched or approached closed models
-- Commercial models retain advantages in: multimodality, context length, reliability
-
----
-
-|*This document provides comprehensive coverage of major LLM families. Each section represents deep technical understanding derived from academic papers, technical reports, architecture analyses, and community knowledge.*
+- Weight access and licensing attach to individual releases, not an entire vendor. For example, [OpenAI released gpt-oss weights under Apache 2.0](https://openai.com/index/introducing-gpt-oss/), but GPT-6.2 is a hosted model. Mistral, Qwen, and Google likewise publish some weights while hosting other models.
+- Compare both the published terms and the workload: downloadable does not mean an unrestricted license, and hosted does not tell you how a model performs on your task.
 
 ---
 
 **See also:**
-- [06-AI-Model-Providers-Free-Tiers.md](./06-AI-Model-Providers-Free-Tiers.md) — Complete directory of AI model API providers, their free tiers, pricing, and recommendations by use case.
+- [December 2026 Frontier Model Snapshot](./11-Frontier-Model-Snapshot-2026-12.md) — Recent model releases, access, and weight licenses.
+- [AI Model Providers and Free Tiers](./06-AI-Model-Providers-Free-Tiers.md) — How to verify plan eligibility, quotas, and costs before deployment.

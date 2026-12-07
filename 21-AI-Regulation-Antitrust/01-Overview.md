@@ -2,15 +2,15 @@
 
 ## 1. Introduction: The Regulatory Tipping Point
 
-Artificial intelligence entered 2026 as the most heavily regulated emergent technology in modern history. The convergence of three forces — frontier model capabilities, widespread enterprise deployment, and a cascade of legislative actions across every major economy — has transformed AI governance from a niche policy concern into a central axis of geopolitical competition, corporate strategy, and fundamental rights protection.
+This chapter maps AI regulation, competition and trade controls across jurisdictions. **Legal status reviewed 7 December 2026** for the principal changes below. This is an educational overview, not legal advice; check the controlling text for the product, activity, jurisdiction and role.
 
 ### 1.1 Why 2026 Is the Watershed Year
 
 Five factors distinguish 2026 from prior years in AI regulation:
 
-1. **Legal enforceability**: The EU AI Act's substantive provisions took full effect in August 2025, with enforcement actions beginning in Q1 2026. This marks the first time a comprehensive, binding AI regulatory framework with extraterritorial reach has been operational.
-2. **Antitrust awakening**: Competition authorities in the US, UK, EU, and China launched coordinated investigations into AI market concentration. The Amazon-Anthropic investigation (716-part inquiry), DOJ scrutiny of Microsoft-OpenAI, and CMA's probe into foundation model partnerships signal a paradigm shift.
-3. **Export control escalation**: Following the October 2023 and March 2024 BIS semiconductor rules, 2025-2026 saw controls extended to model weights, cloud computing services, and AI training infrastructure, creating a de facto bifurcation of the global AI supply chain.
+1. **Phased AI Act application:** The EU's enacted Digital Omnibus adjusted selected deadlines without suspending the Act generally. Article 50 and GPAI obligations have separate transitions from the two high-risk tracks.
+2. **Competition scrutiny:** The FTC and other competition authorities have studied cloud–model partnerships. A study, preliminary inquiry, merger jurisdiction decision and infringement finding have different legal consequences.
+3. **Export control changes:** US chip licensing and remote access policies evolved; confirm operative rules and dates rather than relying on last year's framework.
 4. **State-level activism**: In the absence of comprehensive US federal legislation, states — Colorado, California, New York, Texas, and others — enacted their own AI laws, creating a patchwork with significant compliance burdens.
 5. **International coordination attempts**: Despite geopolitical tensions, multilateral bodies (OECD, GPAI, UN, Council of Europe) produced binding instruments and non-binding principles that shape national legislation.
 
@@ -20,7 +20,7 @@ We conceptualize the global AI regulatory landscape around four interconnected p
 
 | Pillar | Focus | Key Instruments |
 |--------|-------|----------------|
-| **Risk-Based Regulation** | Categorize AI systems by risk level, impose proportionate obligations | EU AI Act, Canada AIDA, Brazil Bill 2338 |
+| **Risk-Based Regulation** | Identify higher-risk uses and proportionate obligations | Enacted EU AI Act; proposed approaches elsewhere, such as Brazil Bill 2338 |
 | **Competition/Antitrust** | Prevent market concentration, ensure contestability | Section 1/2 Sherman Act, EU TFEU Art. 101/102, CMA investigations |
 | **National Security/Trade** | Control dual-use AI capabilities, protect critical infrastructure | BIS Export Controls, CFIUS reviews, Wassenaar Arrangement |
 | **Fundamental Rights** | Protect privacy, non-discrimination, due process | GDPR, EU AI Act Title IV, state anti-bias laws |
@@ -29,80 +29,54 @@ We conceptualize the global AI regulatory landscape around four interconnected p
 
 ### 2.1 European Union: First Mover with Teeth
 
-The EU AI Act (Regulation 2024/1689), adopted June 13, 2024, entered into force August 1, 2024, with phased implementation through August 2027. It represents the world's first comprehensive horizontal AI regulation.
+The [EU AI Act, Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), entered into force on 1 August 2024. The enacted [Digital Omnibus, Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng), entered into force on **27 July 2026**. See the [consolidated text as at 27 July 2026](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng), [Commission implementation timeline](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act), and [Article 50 FAQ](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act).
 
-**Core architecture:**
-- Four-tier risk classification: Unacceptable (prohibited), High-risk (regulated), Limited-risk (transparency), Minimal-risk (unregulated)
-- Extra-territorial scope: Applies to providers and deployers established outside the EU if their AI system's output is used in the EU
-- Penalties: Up to €35 million or 7% of global annual turnover (whichever higher) for prohibited practices; up to €15 million or 3% for other violations
-- Governance: European AI Office (within European Commission), European Artificial Intelligence Board (national regulators), Scientific Panel of Independent Experts
+| Date | Applies to |
+|------|------------|
+| **2 February 2025** | Original Article 5 prohibitions and AI literacy; amended Article 4 requires providers and deployers to take measures to support literacy. |
+| **2 August 2025** | GPAI model-provider duties for newly marketed models; separate governance and implementation provisions. |
+| **2 August 2026** | General application, including Article 50 provider interaction notices and applicable machine-readable markings, and deployer notices/disclosures. Article 101 GPAI fine powers apply. |
+| **2 December 2026** | Article 50(2) marking/detection transition ends **only** for providers of qualifying systems placed on the market before 2 August 2026; separately, new Article 5 prohibitions concerning non-consensual intimate material and child sexual abuse material apply. |
+| **2 August 2027** | Compliance deadline for GPAI models placed on the market before 2 August 2025; national AI regulatory sandboxes operational. |
+| **2 December 2027** | High-risk system rules in Chapter III Sections 1–3 (except Article 6(5)) for **Annex III listed intended uses**. |
+| **2 August 2028** | Those sections for **Annex I regulated product** high-risk systems, subject to Article 2(2) and applicable product law. |
 
-**Implementation timeline (accelerated):**
-- February 2, 2025: Prohibited practices provisions took effect
-- August 2, 2025: GPAI transparency obligations, codes of practice
-- August 2, 2026: Annex III high-risk systems (standards-dependent)
-- August 2, 2027: Annex II high-risk systems (as notified standards)
-
-**Key developments in 2025-2026:**
-- First enforcement action against a foundation model provider (March 2026)
-- Publication of harmonized standards by CEN/CENELEC (JTC 21)
-- First codes of practice for General Purpose AI adopted
-- Member state designation of national competent authorities
+Article 2 includes providers placing systems or GPAI models on the Union market regardless of establishment, EU deployers and providers/deployers outside the Union whose system outputs are used there. Check importer, distributor, product manufacturer and representative roles too. Article 50 can apply to an otherwise high-risk system; GPAI model duties are a separate layer. See the [EU deep dive](02-EU-AI-Act-Deep-Dive.md) for transitions, conditions and an evidence checklist.
 
 ### 2.2 United States: Sectoral Patchwork with Federal Aspirations
 
 The US approach remains fundamentally sectoral, with federal agencies regulating AI within existing statutory authorities.
 
-**Federal executive action:**
-- Executive Order 14110 (October 30, 2023): Safe, Secure, and Trustworthy AI
-- OMB Memorandum M-24-10: Agency AI use requirements
-- 2025 follow-on EO expanding federal procurement rules
-- AI.gov and National AI Initiative Office coordination
+- EO 14110 was revoked in January 2025. [EO 14179](https://www.federalregister.gov/executive-order/14179) and OMB M-25-21/M-25-22 concern executive policy, agency use and government acquisition. [EO 14409](https://www.federalregister.gov/executive-order/14409) directs work on a voluntary frontier-model framework, not a general premarket licensing obligation.
+- The [TAKE IT DOWN Act](https://www.govinfo.gov/app/details/PLAW-119publ12) is enacted; the [FTC has enforced its covered-platform removal duties](https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act) since May 2026. By contrast, the [March 2026 national AI framework](https://www.whitehouse.gov/releases/2026/03/president-donald-j-trump-unveils-national-ai-legislative-framework/) contains legislative recommendations. EO 14365 directs federal challenges and reviews but does not itself repeal state laws.
+- **Colorado:** [SB 26-189](https://leg.colorado.gov/bills/SB26-189) replaces the original consequential-decision regime with ADMT developer and deployer duties effective **1 January 2027**. The distinct [Chatbot Safety Act](https://leg.colorado.gov/bills/HB26-1263) takes effect the same day.
+- **California:** [SB 53](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53) regulates covered frontier developers; SB 1047 was vetoed in 2024. Separately, covered ADMT significant-decision compliance under [California privacy regulations](https://cppa.ca.gov/announcements/2025/20250923.html) starts **1 January 2027**; [SB 947](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB947) workplace duties become operative **1 July 2027**.
+- **New York:** The state [RAISE Act as amended](https://www.nysenate.gov/legislation/bills/2025/S8828) takes effect **1 January 2027**. [New York City's Local Law 144](https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page) separately governs covered automated hiring and promotion decisions.
+- **Texas:** [HB 149](https://capitol.texas.gov/billlookup/BillSummary.aspx?Bill=HB149&LegSess=89R), effective **1 January 2026**, includes targeted prohibitions and disclosure requirements, not general high-risk licensing.
 
-**Federal legislative prospects (2025-2026):**
-- Bipartisan Framework for AI Act (discussion draft)
-- SAFE Innovation Act (border security AI)
-- Algorithmic Accountability Act (reintroduced)
-- Federal AI Risk Management Act (NIST standards-based)
-
-**State-level activism (the dominant regulatory force in 2026):**
-- **Colorado AI Act** (SB 24-205): Enacted May 2024, effective 2026. First US state comprehensive AI law. Requires risk assessments for high-risk AI systems, consumer notice, opportunity to correct. Covers algorithmic discrimination in employment, housing, education, healthcare, financial services.
-- **California SB 1047** (Safe and Secure Innovation for Frontier AI Models Act): Passed September 2024, effective 2026. Requires safety testing for frontier models (training compute >10^26 FLOPs), whistleblower protections, emergency shutdown capability, annual third-party audits. Created CalCompute public cloud.
-- **New York** Executive Order 30 (state agency AI use), NY AI Law (employment discrimination, passed 2025)
-- **Texas** AI Safety Act (2025), focusing on high-risk systems in critical infrastructure
-- **Illinois** AI Transparency Act (2025), hiring AI disclosure
-- **Maryland** AI Bias Testing Law (employment AI, 2026 effective date)
+See the [US landscape](03-US-AI-Regulation-Landscape.md) for role-specific checks.
 
 ### 2.3 China: State-Led, Security-First, Rapidly Evolving
 
-China's AI governance model is distinct: top-down, party-state directed, focused on social stability, content control, and technological sovereignty.
+The operative framework layers service-specific rules and data laws:
 
-**Regulatory framework (cumulative by 2026):**
-- **Algorithm Regulation Provisions** (2022): Recommendation algorithm registration, transparency requirements
-- **Deep Synthesis Provisions** (2023): AI-generated content labeling (水印), content moderation, training data compliance
-- **Generative AI Interim Measures** (2023): Mandatory safety reviews, training data compliance with socialist core values, content filters, user age verification
-- **Draft AI Law** (2024): Comprehensive framework, expected finalization 2025-2026
-- **Personal Information Protection Law (PIPL)** (2021): Cross-border data transfer restrictions affecting AI training
-- **Data Security Law** (2021): Data classification, national security reviews
-- **Cybersecurity Law** (2017, amended): Content controls, critical information infrastructure protections
+- [Algorithmic Recommendation Provisions](https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm) (2022) and [Deep Synthesis Provisions](https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm) (2023) regulate covered internet information services and distinguish provider and other roles.
+- [Generative AI Interim Measures](https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm) (2023) cover services offered to the public in mainland China. Article 17 requires safety assessment and filing where services have public opinion attributes or social mobilisation capacity. CAC implementation distinguishes direct service filings from local registration for applications that call an already-filed model.
+- [AI-generated and synthetic content labelling measures](https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm), effective **1 September 2025**, address overt labels, implicit metadata and separate platform duties.
+- [Human-like interactive AI measures](https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html), in force **15 July 2026**, cover public-facing services involving sustained emotional interaction. Ordinary assistants without such interaction are not covered by this specific instrument.
+- CAC launched a [unified filing system](https://www.cac.gov.cn/2026-11/09/c_1795978604463007.htm) on **9 November 2026**. The late-2026 [legislative discussion](http://www.npc.gov.cn/npc/c2/c30834/202608/t20260819_456669.html) about a comprehensive AI law is not an enacted replacement for these instruments.
 
-**Key characteristics:**
-- Algorithm registration with Cyberspace Administration of China (CAC)
-- Mandatory safety assessment for generative AI before public release
-- "Socialist core values" compliance in training data and outputs
-- National AI safety review board (2025 creation)
-- Export controls on AI chips reciprocating US restrictions
-- Push for domestic AI ecosystem (Kunlun, Huawei Ascend, Cambricon chips)
+See the [China governance chapter](04-China-AI-Governance.md) for applicable filing, data transfers, content marking and evidence.
 
 ### 2.4 Other Major Jurisdictions
 
 **United Kingdom:** Pro-innovation, light-touch approach. 2023 AI Safety Summit (Bletchley Park). AI Safety Institute established. 2025 AI Regulation Bill (sector-led, principles-based). No single AI regulator; existing regulators (ICO, CMA, Ofcom) enforce AI in their domains.
 
-**Canada:** Artificial Intelligence and Data Act (AIDA), part of Bill C-27. Risk-based, similar to EU tiered approach. Proposed AI and Data Commissioner. Passed House of Commons December 2024, Senate review ongoing.
+**Canada:** [Bill C-27 of the 44th Parliament](https://www.parl.ca/legisinfo/en/bill/44-1/c-27), which included the proposed Artificial Intelligence and Data Act, did not complete House committee consideration and was not enacted.
 
-**Japan:** Soft law approach. AI Guidelines for Business (2024). AI Strategy Council (2025). Focus on economic growth and societal benefit. No comprehensive AI law as of 2026, but active in G7 Hiroshima Process and non-binding principles.
+**Japan:** The [AI promotion law](https://www8.cao.go.jp/cstp/ai/ai_act/ai_act.html) was fully in force from **1 September 2025**. It centres on promotion, government strategy and responsible use, rather than the EU's conformity regime.
 
-**South Korea:** AI Act (passed December 2024, effective 2026). Similar EU-style tiered risk approach. Requirements for high-risk AI, transparency, human oversight. AI Safety Institute (2025).
+**South Korea:** The [AI Basic Act](https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&mId=4&mPid=2&nttSeqNo=1214&sCode=eng) entered into force **22 January 2026**. Check implementation details and the regulator's announced grace period separately from entry into force.
 
 **Brazil:** Bill No. 2338/2023 (comprehensive AI regulation). Risk-based classification, algorithmic impact assessments, transparency, accountability. Similar to EU AI Act with stronger consumer protections. Parliamentary debate ongoing.
 
@@ -116,48 +90,25 @@ China's AI governance model is distinct: top-down, party-state directed, focused
 
 The structure of AI markets exhibits several features that trigger antitrust scrutiny:
 
-1. **Hyper-concentration**: The foundation model market is dominated by a handful of firms. As of 2026, the top 3 model providers (OpenAI, Google/DeepMind, Anthropic) command >85% of the frontier model market.
+1. **Concentration:** A small number of providers compete in some infrastructure and model segments. Define the relevant market and date the underlying evidence before claiming a market share or monopoly.
 2. **Vertical integration**: Big tech firms control multiple layers: cloud infrastructure (AWS, Azure, GCP), training hardware (NVIDIA GPUs, Google TPUs), model development, and application distribution.
 3. **Strategic investments**: Major cloud providers have invested billions in AI startups — Microsoft in OpenAI ($13B+), Amazon in Anthropic ($8B), Google in Anthropic ($2B+) — creating complex inter-corporate relationships that may reduce competitive independence.
-4. **GPU bottleneck**: NVIDIA controls >80% of the AI training GPU market (H100, B200). Supply allocation decisions effectively determine who can compete in frontier AI.
+4. **Compute inputs:** Consider chip availability, software portability and switching costs when assessing entry or foreclosure.
 5. **Data access moats**: Large-scale training data, user feedback data, and proprietary datasets create barriers to entry.
 6. **Talent concentration**: The AI research talent market is extremely tight, with top firms hoarding PhD researchers.
 
-### 3.2 Major Investigations and Cases (2025-2026)
+### 3.2 What the Public Records Establish
 
-**Anthropic S-1 Filing and Amazon Investigation:**
-- Anthropic's confidential S-1 filing (late 2025) revealed its governance structure and Amazon relationship
-- Amazon's $8B total investment includes AWS credits convertible to equity at Amazon's discretion
-- 716-part regulatory inquiry (led by UK CMA with EU and DOJ cooperation) into Amazon-Anthropic relationship
-- Concerns: Amazon may use Anthropic models exclusively for AWS, limiting competition; AWS credits create vendor lock-in; board seats and information rights give Amazon control without formal acquisition
-- Potential remedies: Divestiture of Amazon's stake, "open access" requirements for AWS, firewalls between Amazon retail and AI services
+- The FTC's [January 2025 Section 6(b) staff report](https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-issues-staff-report-ai-partnerships-investments-study) examined Microsoft–OpenAI, Amazon–Anthropic and Google–Anthropic. It identified potential competition concerns involving access to compute, switching costs and sensitive information. A market study does not establish an antitrust violation.
+- The UK CMA assessed partnerships separately. Its [Amazon–Anthropic](https://www.gov.uk/cma-cases/amazon-slash-anthropic-partnership-merger-inquiry) and [Microsoft–OpenAI](https://www.gov.uk/cma-cases/microsoft-slash-openai-partnership-merger-inquiry) merger decisions address whether the arrangements qualified for review on the facts assessed; they are not blanket approvals of future changes or determinations under other laws.
 
-**Microsoft-OpenAI Investigation:**
-- DOJ and FTC joint investigation into Microsoft's $13B+ investment in OpenAI
-- Issues: Did Microsoft effectively acquire OpenAI through convertible debt? Board observer rights after OpenAI's November 2023 governance crisis? Azure exclusive cloud provider lock-in?
-- UK CMA: Initial merger assessment found Microsoft-OpenAI partnership does not qualify as a merger (Section 33 Enterprise Act), but ongoing monitoring
-
-**Google-Antitrust:**
-- DOJ v. Google (monopoly maintenance in search): AI overviews, Gemini integration in search may constitute exclusionary conduct
-- EU Digital Markets Act: Google's AI services (Gemini, AI Overviews) as core platform services
-- Google's $2B investment in Anthropic under scrutiny
-
-**NVIDIA Antitrust:**
-- DOJ investigation into NVIDIA's GPU sales practices (alleged bundling, discriminatory access, allocation favoring certain customers)
-- French Autorité de la Concurrence raided NVIDIA offices (2024)
-- EU informal investigation into NVIDIA supply allocation
-- Claims of tying CUDA software to GPU hardware to lock in developers
-
-**OpenAI Restructuring:**
-- OpenAI's transition from non-profit to for-profit (2024-2026)
-- Regulatory review of whether the non-profit mission can be enforced post-restructuring
-- Antitrust concerns about OpenAI's exclusive distribution deals (Apple partnership, enterprise agreements)
+See [AI antitrust and competition](05-AI-Antitrust-and-Competition.md) for the legal theories.
 
 ### 3.3 The "Compute as a Bottleneck" Problem
 
-A unique feature of AI antitrust is that the key input — compute — is controlled by a single company (NVIDIA) whose allocation decisions determine competitive outcomes. This has spawned new legal theories:
+Compute can be a bottleneck when alternatives are limited by availability, interoperability or switching costs. Competition authorities may consider several theories depending on the facts:
 
-- **Essential facilities doctrine applied to compute**: If GPU access is essential for competition in AI markets and not reasonably duplicable, NVIDIA may have a duty to deal on non-discriminatory terms
+- **Access to essential inputs**: A duty to deal, if applicable at all, depends on the jurisdiction, market and particular facts; a capacity bottleneck alone does not establish it.
 - **Input foreclosure**: Cloud providers who integrate AI services may deny competitors access to compute or grant preferential access to affiliated model developers
 - **Cross-subsidization**: Cloud profits subsidize AI model development, enabling predatory pricing in downstream AI markets
 
@@ -167,22 +118,9 @@ A unique feature of AI antitrust is that the key input — compute — is contro
 
 AI export controls have become the primary instrument of US technology security policy toward China:
 
-**Semiconductor controls:**
-- October 7, 2022: Initial BIS rule restricting advanced chips to China
-- October 17, 2023: Expanded rule lowering performance thresholds, adding chip-to-chip connectivity limits (bandwidth controls)
-- March 29, 2024: Further refinement, closing loopholes (e.g., chips designed for China specifically below thresholds)
-- May 2025: Additional restrictions on AI memory bandwidth, packaging technologies
-- December 2025: Performance density thresholds extended to fintech ASICs
+The October 2022 and October 2023 BIS measures are historical milestones, not a live classification table. The [January 2026 chip licensing revision](https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china) established conditional case-by-case review for specified semiconductor exports; it did not remove licensing requirements.
 
-**Model weight controls:**
-- January 2025: BIS proposed rule requiring export licenses for model weights of dual-use foundation models
-- June 2025: Final rule effective; threshold based on model performance benchmarks
-- August 2025: International partnership on weight controls (US, Japan, Netherlands, South Korea)
-
-**Cloud computing controls:**
-- 2024: Proposed regulation making US cloud providers responsible for foreign access to AI training compute
-- 2025 "Know Your Customer" cloud rules: Providers must verify identity of training customers, report foreign-of-concern training runs
-- 2026: Enforcement actions against cloud providers for Chinese entities accessing restricted compute
+The [Remote Access Rule](https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm), effective **19 November 2026**, formally rescinded the January 2025 AI Diffusion Rule after BIS [announced non-enforcement in May 2025](https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens). It introduced separate end-use and destination controls for advanced semiconductors. Use the [export controls chapter](07-AI-Export-Controls-and-National-Security.md) and the EAR to assess the equipment, parties, geography, purpose and any applicable transition.
 
 ### 4.2 Allied Coordination
 
@@ -219,7 +157,7 @@ Despite this proliferation of frameworks, significant gaps remain:
 
 ## 6. Document Map
 
-This collection of eight documents provides comprehensive coverage of AI regulation and antitrust as they stand in mid-2026. Below is the map of documents and their relationship:
+This collection covers regulation and competition at different levels of detail. The jurisdiction chapters distinguish binding requirements and effective dates from consultations, guidance and historical snapshots.
 
 ```
 01-Overview (this document)
@@ -260,15 +198,11 @@ This collection of eight documents provides comprehensive coverage of AI regulat
 
 ## 8. Looking Ahead: 2027-2028
 
-Anticipated developments:
-- EU AI Act full application (August 2027)
-- Potential US federal AI law (depends on 2026 midterm elections and 2028 presidential cycle)
-- China's comprehensive AI Law effective
-- Third AI Safety Summit (location TBD, likely Asian host)
-- First major AI-related enforcement penalties from multiple jurisdictions
-- Development of international compute governance framework
-- AI liability directive (EU) and potential remedies for AI-caused harm
-- Evolution of open-source model regulation (shadow the encryption policy debate)
+Monitor:
+- EU implementation of **Annex III on 2 December 2027** and **Annex I on 2 August 2028**, with sectoral exceptions and legacy transitions.
+- US state effective dates, final implementing rules and judgments affecting particular provisions; distinguish them from federal legislative proposals.
+- China service-specific implementation, filing updates and formal legislative action.
+- Cited standards and final guidance, and the relationship between EU product liability and national implementing law.
 
 ---
 

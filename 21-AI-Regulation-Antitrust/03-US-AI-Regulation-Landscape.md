@@ -1,28 +1,30 @@
 # 03 — US AI Regulation: Executive Action, State Laws, and the Sectoral Patchwork
 
+**Legal status checked 7 December 2026.** This is a selected map of federal, state and local measures, not legal advice or a substitute for checking the statute, final rule, effective date and litigation for a particular use.
+
 ## 1. Introduction: The American Approach to AI Governance
 
 The United States has not enacted comprehensive federal AI legislation comparable to the EU AI Act. Instead, AI governance in the US proceeds along three parallel tracks: (1) executive branch action leveraging existing statutory authority, (2) state-level legislative activism filling the federal vacuum, and (3) sectoral regulation by federal agencies within their existing mandates.
 
 This approach reflects deliberate policy choices rooted in American political economy: skepticism of centralized bureaucratic control, preference for market-led innovation, separation of powers between federal and state governments, and a regulatory culture that emphasizes ex-post enforcement over ex-ante licensing.
 
-As of mid-2026, this framework is showing signs of strain. The patchwork of state laws creates significant compliance burdens for multistate operators. Federal agencies' existing legal authorities are stretched thin when applied to novel AI challenges. And the absence of national standards leaves US AI governance fragmented compared to the EU and China.
+Apply these tracks cumulatively. A consumer platform, federal contractor, employer and frontier developer may have different obligations even when they use the same model.
 
 ### 1.1 The Three-Track System
 
 ```
 Track 1: Executive Branch Action
-├── Executive Order 14110 (Oct 2023)
-├── OMB Memoranda (agency AI governance)
+├── Executive orders (including 14179, 14365 and 14409)
+├── OMB memoranda (federal agency use and acquisition)
 ├── National AI Initiative Act (statutory, 2020)
-└── 2025-2026 EO expansions
+└── Targeted statutes (e.g. TAKE IT DOWN Act) and agency implementation
 
 Track 2: State Legislation
-├── Colorado AI Act (SB 24-205)
-├── California SB 1047
-├── New York AI Laws
-├── Texas AI Safety Act
-└── 15+ other states with pending/completed AI laws
+├── Colorado ADMT Act (SB 26-189) and Chatbot Safety Act (HB 26-1263)
+├── California SB 53, privacy ADMT rules, and workplace ADS rules
+├── New York State RAISE Act and separate New York City Local Law 144
+├── Texas Responsible Artificial Intelligence Governance Act (HB 149)
+└── Other state and local rules by use case
 
 Track 3: Sectoral Federal Regulation
 ├── FTC (consumer protection, competition)
@@ -42,206 +44,63 @@ Track 3: Sectoral Federal Regulation
 
 ## 2. Executive Action: Setting Federal AI Policy
 
-### 2.1 Executive Order 14110 (October 30, 2023)
+### 2.1 Executive Order 14110 (Historical)
 
-"Safe, Secure, and Trustworthy Development and Use of Artificial Intelligence"
+The October 2023 order set Biden administration priorities for AI safety, testing, civil rights and federal agency use. It was revoked by [EO 14148](https://www.federalregister.gov/executive-order/14148) on 20 January 2025. Do not treat its reporting provisions or superseded M-24-10 as current obligations. Individual statutes, rules or programs must be checked on their own authority.
 
-This landmark executive order established Biden administration AI policy across eight priority areas:
+### 2.2 Current Executive and Agency Actions
 
-**2.1.1 Safety and Security Standards**
-- Required developers of dual-use foundation models (threshold: training compute >10^26 FLOPs, or models with biological/cyber capabilities) to share safety test results with the US government
-- Directed NIST to develop standards for AI safety testing (red-teaming, adversarial testing)
-- Required cloud providers to report foreign access to AI training compute
-- Initiated development of AI watermarking and content provenance standards (C2PA, DHS Center for Homeland Security)
-- Established the AI Safety and Security Board at DHS
+| Instrument | Status and effect |
+|------------|-------------------|
+| [EO 14179](https://www.federalregister.gov/executive-order/14179) (23 January 2025) | Executive direction to review prior policies and develop an AI action plan. |
+| [OMB M-25-21](https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf) and [M-25-22](https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf) (April 2025) | Federal agency governance, minimum risk management for high-impact agency AI, and AI acquisition; not blanket obligations on all vendors. Check the actual procurement or contract clauses. |
+| [EO 14365](https://www.federalregister.gov/executive-order/14365) (11 December 2025) | Directs challenges to certain state laws, agency review and preparation of a proposed federal framework. It does not itself repeal state statutes or establish a private-sector compliance safe harbour. |
+| [EO 14409](https://www.federalregister.gov/executive-order/14409) (2 June 2026) | Directs federal defensive security work and design of a voluntary frontier-model collaboration framework; expressly does not authorise mandatory federal licensing or preclearance under §3. |
+| [EO 14434](https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/) (29 September 2026) | Directs the executive branch to use “Super Intelligence” terminology where legally permitted and request proposed legislative language; it does not amend existing statutory definitions. |
+| [DOJ corporate compliance guidance](https://www.justice.gov/opa/pr/department-justice-super-intelligence-task-force-issues-guidance-corporate-compliance) (3 December 2026) | Describes how prosecutors evaluate corporate compliance programs at companies that develop, deploy or use what DOJ calls super intelligence. It is prosecutorial guidance, not a new statute, licensing obligation or safe harbour. |
 
-**2.1.2 Privacy Protection**
-- Congress recommendations for privacy legislation
-- Evaluation of how agencies collect and use commercially available information (including AI training data)
-- Federal privacy-preserving AI research (differential privacy, federated learning)
+### 2.3 Targeted Federal Law: TAKE IT DOWN Act
 
-**2.1.3 Equity and Civil Rights**
-- DOJ guidance on AI discrimination (housing, employment, criminal justice)
-- Federal agency assessment of AI bias in benefit programs
-- Training for federal civil rights offices on AI impacts
-
-**2.1.4 Consumer Protection, Healthcare, Education**
-- HHS AI task force (healthcare AI safety, bias)
-- VA AI strategy for veterans' benefits
-- Education Department AI report (algorithmic fairness, student privacy)
-- FTC consumer protection guidance (AI in commerce)
-
-**2.1.5 Support for Workers**
-- Report on AI's labor market impacts
-- Principles for AI in the workplace (worker surveillance, job displacement)
-- Federal contractor AI transparency
-
-**2.1.6 Innovation**
-- National AI Research Resource (NAIRR) pilot — government-funded compute access for researchers
-- AI talent surge (streamlined hiring for AI expertise)
-- Expansion of AI research grant programs (NSF, NIH, DARPA)
-
-**2.1.7 Federal Agency AI Use**
-- OMB Memorandum M-24-10: Agency AI use requirements
-- Chief AI Officers in every agency
-- AI governance boards for risk management
-- Inventory of AI use cases published publicly
-
-**2.1.8 International Leadership**
-- Bilateral AI agreements (with UK, Japan, South Korea)
-- Multilateral engagement (G7, OECD, UN)
-- AI export controls coordination
-
-### 2.2 Post-Biden Developments (2025-2026)
-
-The 2025-2026 period saw significant evolution of the EO framework:
-
-- **January 2025 EO expansion**: Extended reporting requirements to AI models exceeding 10^25 FLOPs (lowering threshold); added AI-generated content labeling requirements for federal procurement
-- **June 2025 EO on AI and National Security**: Mandated DHS AI infrastructure protection; expanded CFIUS AI reviews; established AI National Security Council
-- **January 2026 EO on AI Safety**: Required federal agencies to only deploy AI systems that have passed NIST-validated safety testing; established independent AI Incident Reporting Database
-- **March 2026 agency rulemaking**: DHS final rule on AI in immigration decisions; DOJ final rule on Title VII AI discrimination
-
-### 2.3 Limitations of Executive Action
-
-Executive orders cannot appropriate funds, create permanent statutory agencies, or establish binding standards that survive administration changes. Key vulnerabilities:
-- **Reversibility**: A new administration could rescind EOs on Day 1
-- **Funding constraints**: NAIRR, AI Safety Institute, and other programs depend on annual appropriations
-- **No private right of action**: Individuals harmed by AI cannot sue under EO provisions alone
-- **Limited extraterritorial effect**: Federal AI rules apply to federal agencies and contractors, not to private sector broadly
+[Public Law 119-12](https://www.govinfo.gov/app/details/PLAW-119publ12) was signed on 19 May 2025. It addresses certain nonconsensual intimate visual depictions, including qualifying digital forgeries. From **19 May 2026**, covered platforms must operate a notice-and-removal process and remove covered content within 48 hours of a valid request, with reasonable efforts to identify and remove known identical copies. The [FTC enforces the platform obligations](https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act); this is not a general AI labelling law.
 
 ## 3. State-Level AI Legislation: The Federalism Patchwork
 
 With federal comprehensive legislation stalled, states have become the primary laboratories of AI regulation.
 
-### 3.1 Colorado AI Act (SB 24-205)
+### 3.1 Colorado: Consequential Decisions and Chatbot Safety
 
-**Enacted**: May 17, 2024
-**Effective**: February 1, 2026 (delayed from original date)
-**First major US comprehensive AI law**
+**[SB 26-189](https://leg.colorado.gov/bills/SB26-189)** was signed in May 2026. It repeals and reenacts the provisions adopted in 2024 as SB 24-205, with the replacement law taking effect **1 January 2027**. Do not use the original deadlines or impact-assessment checklist as the current framework.
 
-**Scope**: Applies to developers and deployers of "high-risk AI systems" making consequential decisions in:
-- Employment (hiring, promotion, termination, compensation)
-- Education (admissions, evaluation, disciplinary)
-- Housing (rental decisions, eviction)
-- Healthcare (treatment decisions, insurance determinations)
-- Financial services (credit, lending, insurance underwriting)
-- Essential government services (benefits, law enforcement)
+- **Coverage:** ADMT that processes personal data and materially influences a consequential decision in defined areas such as employment, education, housing, lending, insurance, health care, or government services and benefits. Check exclusions and the specific use.
+- **Developer:** Supply technical documentation to deployers on intended uses, training data categories, limitations, appropriate use and human review; notify them of material updates.
+- **Deployer:** Provide clear notice at the point of interaction, and a plain-language description of the ADMT's role within 30 days of a covered adverse outcome. Support access to and correction of factual personal data and meaningful human review and reconsideration following covered adverse decisions.
+- **Both roles:** Keep records needed to show compliance for at least three years. The attorney general enforces the law, which does not create a new private right of action.
 
-**Key requirements:**
+**[HB 26-1263](https://leg.colorado.gov/bills/HB26-1263)**, signed 1 July 2026 and effective **1 January 2027**, separately covers certain conversational AI services. Assess operator duties for AI disclosure, age estimation and safeguards for minors, crisis response, and annual reporting. The [Colorado Attorney General's rulemaking page](https://coag.gov/ai/) records adoption of implementing rules on 19 November 2026 and describes the remaining publication step. Verify the official published version and its effective date before relying on those details.
 
-1. **Risk management framework**: Deployers must implement a risk management program (may follow NIST AI RMF or equivalent)
-2. **Impact assessments**: Must conduct annual AI impact assessments addressing:
-   - Purpose, intended use, and benefits
-   - Data governance and privacy protections
-   - Bias testing and mitigation measures
-   - Transparency and human oversight
-   - Risk analysis (probability and severity of algorithmic discrimination)
-   - Mitigation measures implemented
-3. **Consumer notice**: Individuals must receive notice when a high-risk AI system makes a consequential decision, including:
-   - Purpose of the AI system
-   - Contact information for deployer
-   - Right to opt out (where feasible)
-   - Right to correct inaccurate data
-   - Right to appeal (challenge adverse decisions)
-4. **Transparency**: Public disclosure of AI systems used for consequential decisions
+### 3.2 California: Frontier Models, Privacy and Employment
 
-**Enforcement**: 
-- Colorado AG has exclusive enforcement authority (no private right of action)
-- Penalties: Injunctive relief, civil penalties up to $10,000 per violation
-- 90-day cure period before penalties apply
+- **Frontier models:** [SB 1047](https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202320240SB1047) was vetoed in 2024. [SB 53, the Transparency in Frontier Artificial Intelligence Act](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53), was signed 29 September 2025 and took effect **1 January 2026**. Its definition uses more than 10²⁶ integer or floating-point operations for a frontier model, including specified later training or modifications. The large-developer category also requires more than $500 million in prior-year collective annual gross revenue with affiliates.
+- **Separate duties under SB 53:** Covered frontier developers publish release transparency reports and report defined critical safety incidents. The standard incident clock is 15 days after discovery to the Office of Emergency Services; imminent risk of death or serious injury triggers a 24-hour report to the appropriate authority. Large frontier developers also implement and publish a frontier AI framework, provide additional disclosure and report summaries of internal-use catastrophic risk assessments. The law provides whistleblower protections. A model card can carry required disclosures, but is not itself sufficient.
+- **Privacy:** [CPPA final CCPA regulations](https://cppa.ca.gov/announcements/2025/20250923.html) took effect **1 January 2026**, with compliance for covered businesses using ADMT for significant decisions starting **1 January 2027**. Risk assessment and cybersecurity audit schedules are separate.
+- **Employment:** California's [civil rights automated-decision-system regulations](https://calcivilrights.ca.gov/civilrightscouncil/rulemaking-actions/) apply from **1 October 2025**. Enacted [SB 947](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB947) becomes operative **1 July 2027**: it restricts employers' use of automated decision systems and requires human corroboration, post-use notice and access to a description of the employee's own data in qualifying disciplinary or termination decisions. It is separate from both state privacy rules and frontier-model law.
 
-**Significance**: First state comprehensive AI law; model for other states; establishes core framework (risk assessments + transparency + consumer rights)
+### 3.3 New York State and New York City
 
-### 3.2 California SB 1047 (Safe and Secure Innovation for Frontier AI Models Act)
+- **New York State RAISE Act:** The 2025 law was replaced by the [chapter amendment S8828](https://www.nysenate.gov/legislation/bills/2025/S8828), signed 27 March 2026, with the revised regime effective **1 January 2027**. Use the amended frontier-developer definitions, disclosure and critical safety incident provisions; do not rely on the original bill text or treat it as a workplace audit law.
+- **New York City Local Law 144:** The [city's AEDT rule](https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page) limits use by covered employers and employment agencies unless the tool has a bias audit within the prior year, required information is made public, and required notices are given in advance. City enforcement began 5 July 2023. This is not a statewide audit rule.
 
-**Passed**: September 4, 2024
-**Effective**: January 1, 2026 (with phased implementation)
+### 3.4 Texas: Responsible Artificial Intelligence Governance Act
 
-**Scope**: Developers of "covered models" — AI models trained using >10^26 FLOPs of compute (or models that exceed this threshold through fine-tuning/merging). Also covers "covered model derivatives" (fine-tuned versions).
+[HB 149](https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm) took effect **1 January 2026**. It includes specific government and health care provider disclosures and targeted prohibitions with distinct scope and intent requirements. The attorney general enforces the law; it also establishes a regulatory sandbox. It is not a general licence or premarket testing law for high-risk infrastructure.
 
-**Key requirements:**
+### 3.5 Illinois: Employment AI
 
-1. **Pre-deployment safety testing**: Before initial training of a covered model, developer must:
-   - Implement a safety and security protocol
-   - Conduct capability evaluations (red-teaming, adversarial testing)
-   - Assess "critical harms" including CBRN weapons, cyberattacks, mass casualties, massive property destruction
-2. **Shutdown capability**: Developer must ensure the model can be fully shut down
-3. **Emergency response**: Must report safety incidents to CA AG within 72 hours
-4. **Annual third-party audits**: Independent auditors must assess safety protocol compliance
-5. **Whistleblower protections**: Legal protections for employees who report AI safety violations
-6. **Public transparency**: Summary safety reports publicly accessible
+[Public Act 103-0804](https://www.ilga.gov/legislation/PublicActs/View/103-0804) amended the Illinois Human Rights Act effective **1 January 2026**. It addresses discriminatory use of AI for specified employment purposes, use of ZIP codes as proxies for protected classes, and notice. Review separate video-interview duties under the Artificial Intelligence Video Interview Act when using that format.
 
-**CalCompute** (Section 107):
-- Public cloud computing cluster for AI research
-- 50,000+ GPU equivalent capacity
-- Access for California researchers, startups, nonprofits
-- Prioritizes safety research, fairness, and transparency
+### 3.6 State Preemption and Litigation
 
-**Enforcement:**
-- California Attorney General enforcement
-- Civil penalties: $10M - $50M per violation for first offense; higher for subsequent
-- Injunctive relief (can halt training or deployment)
-- Whistleblower retaliation: treble damages + attorney fees
-- Private right of action for whistleblower retaliation only
-
-**Implementation timeline:**
-- January 1, 2026: Core provisions effective
-- January 1, 2027: CalCompute operational
-- January 1, 2027: Third-party audit requirements effective
-
-### 3.3 New York AI Regulation
-
-**Executive Order 30 (October 2024)**:
-- NY state agency AI use governance
-- AI policy for state procurement
-- Algorithmic fairness assessment for state-used AI
-
-**NY AI Employment Law (2025)**:
-- Automated employment decision tools must undergo bias audit before use
-- Results of bias audit must be published
-- Notice to candidates/employees when AI used in hiring
-- Independent auditor requirement for bias audits
-- NYC Local Law 144 expanded statewide
-
-**NY Biometric Privacy Act (2025, pending)**:
-- Consent requirements for biometric data collection
-- Private right of action ($1,000 - $5,000 per violation)
-- Similar to Illinois BIPA
-
-### 3.4 Texas AI Safety Act (2025)
-
-- High-risk AI in critical infrastructure (grid, water, telecom, healthcare)
-- Mandatory safety testing before deployment
-- State licensing system for high-risk AI operators
-- Penalties up to $10,000 per day
-
-### 3.5 Other Notable State Laws
-
-| State | Law | Key Provisions | Effective |
-|-------|-----|---------------|-----------|
-| **Illinois** | AI Transparency Act | AI-generated content labeling; prohibition on deceptive AI in political ads | 2025 |
-| **Illinois** | Artificial Intelligence Video Interview Act | Notice + consent for AI hiring interviews | Updated 2025 |
-| **Maryland** | AI Bias Testing Law | Employment AI bias testing; adverse impact analysis | 2026 |
-| **Connecticut** | CT AI Act (SB 1103) | Risk assessments for high-risk AI; consumer rights | 2026 |
-| **Washington** | WA AI Transparency Act | AI in government; deepfake labeling | 2025 |
-| **Massachusetts** | MA AI Leadership Act | State AI commission; procurement rules | 2025 |
-| **Vermont** | VT AI Consumer Protection Act | AI in insurance pricing; disclosure requirements | 2026 |
-| **Hawaii** | HI AI Ethics Act | State AI use framework; procurement standards | 2025 |
-
-### 3.6 State Preemption Debate
-
-A critical question: Can federal law preempt state AI regulation? The current legal framework:
-
-- **No automatic preemption**: States have broad police powers to regulate health, safety, and welfare
-- **Conflict preemption**: If federal law directly conflicts with state law, federal law prevails
-- **Field preemption**: If Congress occupies the entire regulatory field, states are preempted
-
-As of 2026, no federal comprehensive AI law exists to preempt state laws. However, sector-specific federal laws already preempt certain state AI regulation:
-- **Banking**: National Bank Act preempts state lending AI regulation for national banks
-- **Insurance**: McCarran-Ferguson Act leaves insurance regulation to states (so state AI rules for insurance are actually *preserved*)
-- **Employment**: Federal employment laws (Title VII, ADA, ADEA) do not preempt state law — they set floor, not ceiling
-
-**Proposed federal AI preemption** (in draft legislative frameworks): Some proposals preempt state AI laws that "directly and materially conflict" with federal standards, while preserving state unfair competition and consumer protection authority. This is hotly contested.
+EO 14365 directs the federal executive to examine and challenge some laws, but enforceability depends on the specific state provision, existing federal law and any applicable judgment or injunction. In April 2026 the [DOJ announced intervention](https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination) in the challenge to Colorado's original law. Do not infer a decision about SB 26-189 from that announcement. Record any controlling court order and check whom it binds.
 
 ## 4. Federal Agency Sectoral Regulation
 
@@ -249,24 +108,7 @@ As of 2026, no federal comprehensive AI law exists to preempt state laws. Howeve
 
 The FTC is the most active federal enforcer on AI, using Section 5 (unfair/deceptive practices) authority:
 
-**FTC AI Enforcement Actions (2023-2026):**
-- **DoNotPay**: Settled charges that AI-powered "robot lawyer" misrepresented legal capabilities ($193,000 penalty)
-- **Rite Aid**: Biased facial recognition in stores; FTC order requiring 5-year AI compliance monitoring, deletion of improperly collected biometric data
-- **Amazon "Alexa"**: Children's privacy (COPPA) — AI voice recordings kept indefinitely; $25M penalty
-- **X (Twitter)**: Deceptive AI claims in advertising targeting; FTC consent order compliance
-- **OpenAI**: Investigation into ChatGPT's ability to generate false/misleading information about individuals
-- **Automated hiring AI providers**: Multiple investigations into deceptive AI hiring claims
-
-**FTC Guidance (2023-2026):**
-- "Keep Your AI Claims in Check" (Feb 2023): Advertising/enforcement guidance
-- "AI and the FTC" (ongoing blog series)
-- "Combatting Voice Cloning Fraud" (2024): Telemarketing AI restrictions
-- Staff report on AI in commerce (2025)
-
-**FTC Rulemaking:**
-- Proposed rule on commercial surveillance (2024, includes AI data practices)
-- Trade regulation rule on AI-generated impersonation (2025)
-- COPPA amendments for AI children's products (2025)
+Examples of enforcement under existing law include the FTC's [DoNotPay final order](https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-over-deceptive-ai-lawyer-claims) over unsupported claims and the [Rite Aid facial recognition case](https://www.ftc.gov/news-events/news/press-releases/2023/12/rite-aid-banned-using-ai-facial-recognition-after-ftc-says-retailer-deployed-technology-without) over inadequate safeguards. Separately, the final government and business impersonation rule is not the same as a proposal to expand that rule to impersonation of individuals.
 
 **FTC Competition Authority:**
 - Section 5 (unfair methods of competition) used for AI market investigations
@@ -276,26 +118,9 @@ The FTC is the most active federal enforcer on AI, using Section 5 (unfair/decep
 
 NIST is the primary federal standards body for AI trustworthiness:
 
-**AI Risk Management Framework (AI RMF 1.0, January 2023):**
-- **Govern**: Establish AI governance structures, risk culture
-- **Map**: Contextualize AI risks in specific use cases
-- **Measure**: Quantitative and qualitative AI risk assessment
-- **Manage**: Prioritize, respond to, and treat AI risks
+[AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework) is voluntary guidance organised into Govern, Map, Measure and Manage. Its [Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1) adapts that structure to generative systems. A contract or regulation may reference NIST material; the framework alone is not a binding general standard.
 
-**AI Safety Institute (AISI, established by EO 14110):**
-- Research on AI safety testing methodology
-- Model evaluation standards (red-teaming, capability testing)
-- International coordination on safety standards
-- Pre-deployment testing of frontier models (voluntary, then mandatory under 2026 EO)
-
-**Major NIST AI Publications:**
-- AI RMF Generative AI Profile (July 2024)
-- AI RMF Playbook (living document)
-- AI Accountability Framework
-- Synthetic Content Authentication Standards
-- Adversarial Machine Learning: Prevention and Detection (February 2024)
-- AI Bias Testing Standards (September 2025)
-- AI Safety Evaluation Guidelines (January 2026)
+NIST's [Center for Advancing Innovation and Standards for Super Intelligence (CAISSI)](https://www.nist.gov/caissi) works with industry on voluntary standards, agreements and evaluations. Earlier materials refer to the AI Safety Institute or the Center for AI Standards and Innovation. Do not confuse a NIST evaluation or voluntary agreement with a regulatory approval.
 
 ### 4.3 Equal Employment Opportunity Commission (EEOC)
 
@@ -306,55 +131,21 @@ AI in employment decisions is a major enforcement priority:
 - "The Use of Artificial Intelligence in Employment Selection" (May 2023)
 - Technical assistance on algorithmic fairness under Title VII (ongoing)
 
-**Key Enforcement Theory:**
-- Employers using AI for hiring, promotion, or termination are liable for disparate impact discrimination under Title VII (Civil Rights Act of 1964)
-- "Fourth industrial revolution" initiative targeting AI hiring discrimination
-- Investigating third-party AI vendors as "employment agencies" under Title VII
-- Focus areas: resume screening, video interview analysis, personality tests, worker surveillance
-
-**Pending cases (2026):**
-- EEOC v. [Hiring AI Platform] — alleged age discrimination in resume filtering
-- EEOC v. [Large Employer] — alleged race discrimination in AI-powered performance evaluation
-- Multiple investigations into AI-driven worker surveillance tools (ADA reasonable accommodation claims)
+Employers should review how Title VII, the ADA and other employment laws apply to the particular decision and tool, including disparate impact and reasonable accommodation. A vendor audit does not transfer the employer's responsibility. As a historical example, the EEOC [settled an age-discrimination suit against iTutorGroup](https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit) in 2023 involving automated applicant screening.
 
 ### 4.4 Food and Drug Administration (FDA)
 
 Regulation of AI in medical devices and healthcare:
 
-**FDA AI/ML Framework:**
-- "Artificial Intelligence/Machine Learning (AI/ML)-Based Software as a Medical Device (SaMD) Action Plan" (January 2021, updated 2024)
-- "Clinical Decision Support Software" final guidance (September 2024)
-- "Marketing Submission Recommendations for a Predetermined Change Control Plan for AI/ML-Enabled Device Software Functions" (April 2025)
-
-**Key Provisions:**
-- AI/ML-based SaMD requires premarket approval (PMA) or premarket notification (510(k))
-- Predetermined Change Control Plans (PCCP): Pre-authorize iterative AI model updates without re-submission — revolutionary framework for continuously learning AI
-- Total Product Lifecycle (TPL) approach: Monitoring AI device performance post-market
-- Real-world performance monitoring requirements
-- Cybersecurity requirements for AI medical devices
-
-**Approved AI/ML Medical Devices (cumulative):**
-- ~1,000+ AI/ML-enabled devices cleared/approved by FDA as of 2026
-- Majority in radiology (77%), followed by cardiology (12%), neurology (3%)
-- Notable approvals: AI stroke detection (Viz.ai), AI mammography screening, AI sepsis prediction
-
-**Enforcement:**
-- FDA warning letters for unapproved AI-based clinical decision support
-- Pre-market review of AI bias and generalization across demographic groups
-- Post-market surveillance orders for AI devices with safety signals
+Check whether the specific software function constitutes a device and then the appropriate classification and submission route (such as 510(k), De Novo or PMA). The FDA's [January 2026 Clinical Decision Support Software guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software) addresses the statutory exclusion for certain decision support functions. Its [August 2025 guidance on Predetermined Change Control Plans](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial-intelligence) explains how specified modifications may be covered by an authorised plan; it is not unlimited permission to update regulated models. Document any separate clinical, cybersecurity, quality and post-market obligations. See the [sector chapter](06-AI-Regulation-by-Sector.md#2-healthcare-ai-regulation) for more context.
 
 ### 4.5 Securities and Exchange Commission (SEC)
 
 AI in financial markets and corporate disclosures:
 
 **SEC AI Regulation:**
-- **Proposed Rule (2023)**: "Predictive Data Analytics" — requirements for broker-dealers and investment advisers using AI for investor interaction
-  - Evaluate conflicts of interest in AI-driven recommendations
-  - Disclosure of AI use in investment advice
-  - Recordkeeping and testing of AI models
-- **Final Rule "AI Conflicts" (2025)**: Eliminates or neutralizes conflicts in AI-driven investment advice
-- **Regulation Best Execution**: AI trading algorithms must achieve best execution for clients
-- **Market Access Rule**: Risk controls for AI algorithmic trading
+- The SEC [withdrew its 2023 predictive data analytics proposal](https://www.federalregister.gov/documents/2025/06/17/2025-11110/withdrawal-of-proposed-regulatory-actions) in June 2025; there is no final rule from that proposal.
+- Existing securities duties such as applicable fiduciary, best-interest, disclosure and market-access requirements still apply. Identify the duty by activity and regulated entity.
 
 **SEC Enforcement:**
 - Enforcement actions against AI-washing (fake AI claims in securities filings) — multiple settled cases (2024-2026)
@@ -366,12 +157,7 @@ AI in financial markets and corporate disclosures:
 
 AI in lending, credit, and financial services:
 
-**CFPB AI Guidance and Enforcement:**
-- **Circular 2022-03**: Adverse action notification requirements apply to AI/credit decisions (ECOA, Regulation B)
-- **Circular 2023-03**: Unfair, deceptive, or abusive AI practices (UDAAP)
-- **Section 1033 Rulemaking**: Open banking, consumer data rights — implications for AI personalization
-- **Fair Credit Reporting Act**: AI credit scoring models must maintain reasonable procedures for accuracy
-- **Algorithmic auditing**: Expectations for model validation, bias testing, and fairness monitoring
+For creditors, [ECOA and Regulation B's adverse action notice rules](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/) remain the starting point, including specific reasons or the prescribed route to request them. The CFPB [withdrew outstanding guidance including prior adverse-action circulars](https://www.govinfo.gov/content/pkg/FR-2025-05-12/html/2025-08286.htm) in May 2025. Withdrawal of guidance does not repeal the underlying statute or regulation. Separately assess FCRA duties where consumer reports are involved.
 
 **Key enforcement areas:**
 - AI-based credit discrimination (alleged race discrimination in AI credit scoring)
@@ -423,36 +209,20 @@ Autonomous vehicle regulation:
 
 ## 5. Federal Comprehensive AI Legislation: Prospects
 
-### 5.1 Key Bills Under Consideration
+### 5.1 Proposals Are Not Operative Requirements
 
-| Bill | Status | Key Provisions |
-|------|--------|----------------|
-| Bipartisan Framework for AI Act | Discussion draft (2024-2025) | Risk-based (NIST-aligned), preemption limited, sectoral agency enforcement, safe harbor for research |
-| SAFE Innovation for Frontier AI Act | Introduced 2024, stalled | Safety testing for frontier models, AISI statutory authority, mandatory incident reporting |
-| Algorithmic Accountability Act | Reintroduced 2024 | Impact assessments, bias testing, FTC enforcement, private right of action |
-| CREATE AI Act (NAIRR statutory) | Pending | National AI Research Resource, $2.5B authorization |
-| AI Transparency and Disclosure Act | Introduced 2025 | AI labeling, deepfake disclosure, political ad AI disclosure |
-| National AI Commission Act | Passed House (2025) | Establish blue-ribbon commission on comprehensive AI regulation |
-
-### 5.2 Political Dynamics
-
-- **Friction points**: Content moderation liability (Section 230); facial recognition; worker surveillance; antitrust; preemption scope
-- **Industry positions**: Tech industry prefers federal preemption of state laws (to reduce patchwork compliance); civil society prefers stronger baseline protections
-- **Election cycle**: 2026 midterms, 2028 presidential election — comprehensive AI legislation unlikely before 2029 unless a major AI incident creates legislative urgency
+The White House released [national AI legislative recommendations](https://www.whitehouse.gov/releases/2026/03/president-donald-j-trump-unveils-national-ai-legislative-framework/) on 20 March 2026, including a proposed federal framework with preemption. Treat these recommendations as a policy proposal, not an enacted federal standard. For any introduced bill, verify its session, current action, enacted text (if any) and commencement before adding controls to a compliance register.
 
 ## 6. Comparative Analysis: US vs. EU vs. China
 
 | Dimension | US Approach | EU Approach | China Approach |
 |-----------|-------------|-------------|----------------|
 | **Philosophy** | Innovation-first, ex-post enforcement | Precautionary principle, ex-ante compliance | State control, social stability |
-| **Scope** | Sectoral patchwork | Horizontal regulation | Comprehensive + sectoral |
-| **Risk classification** | Agency-specific, NIST-informed | Four-tier statutory | Content-based, state security |
-| **Penalties** | Agency-specific (up to millions) | Up to 7%/€35M global | Variable (revocation, criminal) |
-| **Extraterritorial** | Limited | Broad (outputs used in EU) | Extensive (data localization) |
-| **Standards** | NIST AI RMF (voluntary) | Harmonized standards (mandatory via presumption) | National standards (GB) |
-| **Enforcement** | Fragmented (multiple agencies) | Centralized (AI Office) + national | Centralized (CAC, MIIT, SAMR) |
-| **Private right of action** | Limited (agency-dependent) | Limited (aimed at GDPR model) | None |
-| **Preemption** | No comprehensive preemption | Full EU-wide harmonization | National unity |
+| **Scope** | Federal sectoral and targeted laws plus state/local laws | Horizontal AI Act alongside other law | Service-specific measures and cross-cutting data laws |
+| **Classification** | Depends on statute, regulator and use | Article 5, two Article 6 routes, Article 50, and separate GPAI model duties | Depends on the service, role and statutory trigger |
+| **Territorial scope** | Instrument-specific | EU market/use and specified use of AI system outputs in the EU | Public-facing service and other instrument-specific tests |
+| **Standards** | NIST AI RMF voluntary unless otherwise made applicable | Cited harmonised standards can confer a presumption of conformity to the extent covered | Check each standard for mandatory or recommended status |
+| **Enforcement** | Federal, state and local authorities; private remedies vary | AI Office/Commission and national authorities by remit | CAC and other authorities by remit |
 
 ## 7. US AI Regulation Compliance Matrix
 
@@ -460,15 +230,15 @@ For organizations operating in the US, the following matrix maps regulatory obli
 
 | AI Use Case | Primary Federal Regulator | State Requirements | Key Obligations |
 |-------------|--------------------------|-------------------|-----------------|
-| Hiring AI | EEOC, DOJ | CO, CA, NY, IL, MD | Bias audit, adverse impact analysis, transparency |
-| Medical AI (SaMD) | FDA | None (preempted) | Pre-market approval/clearance, PCCP, post-market |
-| Credit AI (lending) | CFPB, OCC, Fed | CA, CO, NY | Adverse action reason, ECOA, model validation |
-| Insurance AI | State insurance depts | NAIC model, state laws | Fairness testing, rate filing, discrimination prohibition |
-| Content AI (GenAI) | FTC | CO, CA, WA, IL | Transparency, IP disclosure, consumer protection |
-| Education AI | ED, DOJ | CA, CO, WA | FERPA compliance, differential impact analysis |
+| Hiring AI | EEOC, DOJ | E.g. NYC Local Law 144; California and Illinois employment rules; covered Colorado ADMT from 2027 | Check notice, discrimination, reasonable accommodation and audit requirements independently |
+| Medical AI (SaMD) | FDA | Check professional practice, privacy and sectoral disclosure rules; no blanket preemption assumption | Device-specific premarket and post-market requirements where applicable |
+| Credit AI (lending) | CFPB, OCC, Fed | Check relevant state lending, discrimination and ADMT rules | ECOA/Reg. B, applicable FCRA and model validation duties |
+| Insurance AI | By line and entity | State insurance departments, enacted laws and adopted guidance | Check fairness testing, rate filing and discrimination rules by state |
+| Generative AI and platforms | FTC and other agencies by statute | E.g. California frontier disclosures, Colorado covered chatbot duties | Separate platform removal, developer reporting and consumer protection obligations |
+| Education AI | Education Department, DOJ | Check state/student privacy and covered consequential decision rules | Privacy, accessibility and nondiscrimination where applicable |
 | Autonomous Vehicles | NHTSA | Varies by state | Crash reporting, safety assessment, FMVSS |
 | Gov't benefits AI | Agency-specific | Various state | Fairness, civil rights, procedural due process |
-| Algorithmic trading | SEC, CFTC | None (preempted) | Risk controls, best execution, conflicts disclosure |
+| Algorithmic trading | SEC, CFTC | Check applicable state law and any actual preemption | Risk controls, best execution and conflicts disclosure where applicable |
 | Law enforcement AI | DOJ | Various | Due process, Brady compliance, bias testing |
 
 ## 8. NIST AI RMF Implementation Guide
@@ -509,35 +279,22 @@ For organizations operating in the US, the following matrix maps regulatory obli
 
 ## 9. Preparing for US AI Regulation: Practical Steps
 
-### 9.1 Federal Contractor Requirements (Immediate)
+### 9.1 Federal Agency Procurement
 
-If your organization contracts with the US federal government:
-- Chief AI Officer appointed
-- AI use case inventory published
-- NIST AI RMF implementation aligned with OMB M-24-10
-- AI incident reporting mechanism established
-- EO 14110/2025 expanded compliance (model reporting if applicable)
+- [ ] Identify the acquiring agency, applicable OMB memoranda and solicitation or contract clauses. Record evidence for testing, monitoring, data and IP rights, vendor portability and reporting as required by the acquisition.
+- [ ] Do not substitute agency governance roles or revoked EO 14110 reporting for contractual obligations.
 
-### 9.2 Colorado AI Act Compliance (Deadline: February 2026)
+### 9.2 Colorado ADMT and Chatbot Safety (1 January 2027)
 
-- [ ] Identify all high-risk AI systems making consequential decisions
-- [ ] Implement NIST AI RMF-based risk management program
-- [ ] Document annual impact assessments (first due February 2027)
-- [ ] Prepare consumer notice templates
-- [ ] Establish complaint/appeal mechanism for adverse decisions
-- [ ] Training for personnel on AI governance obligations
-- [ ] Review vendor/third-party AI provider compliance
+- [ ] Inventory ADMT involving personal data; document whether it materially influences a covered consequential decision and who is the developer or deployer.
+- [ ] Save developer documentation and material-update records; capture point-of-interaction notices and adverse outcome disclosures; test personal data correction and meaningful human review. Maintain three years of required records.
+- [ ] Assess conversational AI under the separate chatbot law. Keep evidence of applicable disclosure, age-related protections, crisis response and reporting. Check officially published implementing rules.
 
-### 9.3 California SB 1047 Compliance (If Covered)
+### 9.3 California Frontier Models and New York RAISE
 
-- [ ] Determine if model compute exceeds 10^26 FLOPs threshold
-- [ ] Prepare safety and security protocol
-- [ ] Conduct pre-training capability evaluations
-- [ ] Establish emergency shutdown capability
-- [ ] Set up 72-hour incident reporting process
-- [ ] Contract annual third-party auditor
-- [ ] Implement whistleblower protection policy
-- [ ] Prepare public safety summary reports
+- [ ] Apply each jurisdiction's definitions independently and document model compute, developer role, affiliates and financial threshold when relevant.
+- [ ] Keep release reports, safety frameworks, updates and assessments by model version. Record incident discovery and response times, statutory reporting thresholds and recipients separately for each state.
+- [ ] Check whether consumer-facing, worker-facing or privacy-related rules apply separately.
 
 ### 9.4 EEOC Compliance (Ongoing)
 

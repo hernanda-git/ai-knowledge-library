@@ -19,7 +19,7 @@ CATEGORIES = {
     "02-LLMs": {"id": "llms", "icon": "🧠", "title": "LLMs", "color": "#22c55e",
                 "description": "Transformer, Model Families, Tokenization, Quantization, NLP"},
     "03-Agents": {"id": "agents", "icon": "🤖", "title": "Agents", "color": "#a855f7",
-                  "description": "Agent Architectures, Multi-Agent, Frameworks, MCP/ACP, Tools"},
+                  "description": "Agent Architectures, Multi-Agent, Frameworks, MCP/A2A/ACP, Tools"},
     "04-RAG": {"id": "rag", "icon": "🔍", "title": "RAG", "color": "#06b6d4",
                "description": "RAG Architectures, Advanced RAG, Vector Databases"},
     "05-Enterprise": {"id": "enterprise", "icon": "🏭", "title": "Enterprise", "color": "#f59e0b",
@@ -189,6 +189,8 @@ lines.append("export const categories: TopicCategory[] = [")
 all_cat_items = list(CATEGORIES.items()) + list(STANDALONE.items())
 for folder_name, cat in sorted(all_cat_items):
     docs_in_cat = cat_groups.get(cat["id"], [])
+    if not docs_in_cat:
+        continue
     total_lines = sum(d["lines"] for d in docs_in_cat)
     lines.append(f'  {{ id: "{cat["id"]}", icon: "{cat["icon"]}", title: "{cat["title"]}", description: "{cat["description"]}", totalLines: {total_lines}, docCount: {len(docs_in_cat)}, color: "{cat["color"]}" }},')
 lines.append("];")

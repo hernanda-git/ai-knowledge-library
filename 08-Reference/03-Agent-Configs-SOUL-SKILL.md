@@ -1,5 +1,13 @@
 # SOUL.md and SKILL.md: Identity and Procedure Files for AI Agents
 
+## Portable Agent Skills
+
+Use the [Agent Skills specification](https://agentskills.io/specification) when a skill needs to work across compatible clients. A skill directory contains a `SKILL.md` file with YAML frontmatter and Markdown instructions. The required fields are `name` (matching the directory name) and `description` (what it does and when to load it). Use `scripts/`, `references/`, and `assets/` for supporting files; paths in the skill are relative to its root. `SOUL.md` is a project or host convention, not a field or file required by Agent Skills. The examples below include host-specific formats; don't assume those extensions are portable.
+
+The intended loading model is progressive: discover from the metadata, read the instructions on activation, then read supporting files only as needed. Validate with [`skills-ref`](https://github.com/agentskills/agentskills/tree/main/skills-ref) and test discovery and invocation in each target client. A skill can contain executable code; review it like a dependency. Do not treat a description or experimental `allowed-tools` metadata as authorization; the host and downstream service still enforce policy.
+
+The Linux Foundation's [October 2026 announcement](https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox) placed Agent Skills under the Agentic AI Foundation, alongside the existing AGENTS.md project. Use [AGENTS.md](https://agents.md/) for durable repository guidance and Agent Skills for reusable tasks that load on demand. Check each host's discovery and precedence rules rather than assuming every client interprets the files identically.
+
 ## Table of Contents
 1. [Introduction](#1-introduction)
 2. [SOUL.md — The Identity File](#2-soulmd--the-identity-file) — 2.1 Definition · 2.2 Origin · 2.3 Usage · 2.4 Structure · 2.5 Examples · 2.6 vs README · 2.7 How Agents Use It

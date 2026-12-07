@@ -5,6 +5,7 @@
 ## Table of Contents
 
 - [Why This Discipline Matters in 2026](#why-this-discipline-matters-in-2026)
+- [When to Split Inference Stages](#when-to-split-inference-stages)
 - [The GPU Execution Model](#the-gpu-execution-model)
 - [Where Performance Is Won and Lost](#where-performance-is-won-and-lost)
 - [The Optimization Stack](#the-optimization-stack)
@@ -17,7 +18,7 @@
 
 ## Why This Discipline Matters in 2026
 
-The economics of AI have shifted. Training a frontier model is a one-time (or few-times) cost; **serving** it runs 24/7 across millions of requests. By 2026, inference compute vastly outweighs training compute in aggregate cloud spend. A 20% kernel speedup on a fleet of thousands of GPUs translates directly into millions of dollars saved and lower user-facing latency.
+The serving cost of a model depends on traffic, hardware utilization, latency targets, and how often it is retrained. For a high-volume service the same operation can run for every request, so optimizing it can cut recurring costs. A faster kernel only lowers end-to-end latency or cost if it improves a bottleneck the workload actually hits.
 
 Three forces make kernel engineering central:
 
@@ -30,6 +31,12 @@ Three forces make kernel engineering central:
 | 2020–2022 | Training | Distributed training, data pipelines |
 | 2023–2024 | Model access | Prompt engineering, API integration |
 | 2025–2026 | **Inference serving** | **Kernel optimization, quantization, batching** |
+
+## When to Split Inference Stages
+
+The [vLLM September 2026 guide](https://vllm.ai/blog/2026-09-29-disaggregated-serving-guide) documents separate prefill and decode workers and the GPU-less render/derender tier. Prefill/decode separation can keep long prompts from delaying ongoing decode streams. It adds KV-cache transfer to the time-to-first-token path, so a faster inter-token tail can still leave users waiting longer for the first token.
+
+Compare a collocated baseline (including chunked prefill) with the split at the same hardware budget, prompt/output length distributions and concurrency. Measure p95/p99 time to first token and inter-token latency, KV transfer time, GPU utilization, and **goodput**: requests per second meeting both latency targets. Include cold and warm cache behavior, traffic bursts, and transfer failure/recompute in the run. Keep the simpler architecture unless it misses a target that the split meets at acceptable cost.
 
 This category complements `62-Edge-AI-and-On-Device-Inference/` (device-side efficiency) and `41-AI-Cost-Optimization-and-Enterprise-ROI/` (financial framing) by focusing on the **datacenter GPU kernel layer**.
 

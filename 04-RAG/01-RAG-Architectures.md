@@ -566,10 +566,17 @@ Evaluating RAG systems is more nuanced than evaluating either retrieval or gener
 | Dimension | What It Measures | Key Metrics |
 |---|---|---|
 | **Retrieval Quality** | Can the system find relevant documents? | Recall@k, Precision@k, MRR, NDCG, MAP |
-| **Generation Quality** | Is the generated text good? | BLEU, ROUGE, METEOR, Perplexity |
-| **Groundedness** | Does generation stay faithful to retrieved context? | Faithfulness, Answer Relevance, Context Precision |
+| **Answer correctness** | Does the response answer the question correctly? | Task-specific exact match, rubric, or expert review |
+| **Groundedness** | Do the cited passages support each material claim? | Claim support rate, citation precision and coverage |
+| **Abstention** | Does the system withhold an answer when authorized evidence is insufficient? | Unanswerable-case accuracy, unsupported answer rate |
 | **End-to-End Utility** | Does the whole system help the user? | User satisfaction, task completion rate |
 | **Efficiency** | How fast / cheap is the system? | Latency p50/p95, tokens processed, cost per query |
+
+### December 2026: Multi-hop evaluation
+
+[RAGCap-Bench](https://aclanthology.org/2026.aacl-long.245/) checks intermediate capabilities in agentic retrieval, where an incorrect answer alone does not reveal whether query planning, retrieval, or reasoning failed. [MLPerf End-to-End RAG](https://mlcommons.org/2026/08/endtoend-inference/) separately measures ingestion and iterative question answering. The initial performance workload is offline, so its throughput is not an interactive latency result.
+
+For an internal system, run two quality checks on the same held-out queries: one with gold passages provided and one with real retrieval. The gap helps isolate retrieval losses; inspect failures in both runs before assuming a single cause. Include multi-hop, conflicting, stale, unanswerable, and access-restricted cases. Pin the corpus snapshot, reranker, model, hop budget, and citation rubric. Report ingestion rate separately from serving p95 latency and cost per correctly grounded answer.
 
 ### 9.2 RAGAS Framework
 
@@ -1031,4 +1038,4 @@ ColPali (2024) treats entire document pages as images and retrieves them directl
 ---
 
 **Document version:** 2.0 — June 2026 | Expanded: added §13 Multi-Modal RAG — rationale, architecture diagram, CLIP-based retrieval code, ColPali comparison, fusion strategies, applications table, production considerations. Previously v1.0.
-**Last updated:** May 2026
+**Evaluation section reviewed:** December 2026. Other sections retain their original survey dates.

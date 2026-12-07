@@ -4,7 +4,7 @@
 
 Artificial intelligence markets present novel challenges for competition law. The traditional tools of antitrust analysis — market definition, market power assessment, barriers to entry — must adapt to an industry characterized by: winner-take-most dynamics, vertically integrated tech giants, strategic investments that blur the line between partnership and control, a critical input (compute) dominated by a single supplier, and rapid technological change that traditional competition analysis struggles to capture.
 
-As of mid-2026, competition authorities in the US (DOJ, FTC), UK (CMA), EU (DG COMP), and China (SAMR) have launched multiple investigations into AI market structure. This document provides comprehensive analysis of AI antitrust dynamics, ongoing investigations, legal theories, and potential remedies.
+The legal examples below distinguish agency studies, closed merger inquiries, enforcement complaints and binding decisions. Public case status checked for selected actions through 7 December 2026. This is not legal advice.
 
 ### 1.1 Why AI Markets Are Different
 
@@ -24,8 +24,8 @@ Understanding AI antitrust requires mapping the value chain:
 
 ```
 Layer 1: Compute/Hardware
-├── GPU/Accelerator Design: NVIDIA (~85% market share), AMD (~10%), Intel (~5%)
-├── Cloud Infrastructure: AWS (~32%), Azure (~23%), GCP (~11%), others
+├── GPU/Accelerator Design: NVIDIA, AMD, Intel, custom chip providers
+├── Cloud Infrastructure: hyperscalers and specialist providers
 ├── Chip Manufacturing: TSMC, Samsung, SMIC
 └── Memory/HBM: SK Hynix, Samsung, Micron
 
@@ -48,53 +48,21 @@ Layer 4: Applications
 └── Autonomous Systems: Waymo, Tesla FSD, Ghost Autonomy
 ```
 
-## 2. Market Concentration: The Facts
+## 2. How to Assess Market Concentration
 
-### 2.1 Foundation Model Market
+### 2.1 Foundation Models
 
-**Concentration metrics (2026):**
+Choose a market definition and measure that fit the legal question. Proprietary API revenue, direct consumer subscriptions, open-weight downloads and self-hosted usage are not interchangeable market-share measures. The [DOJ/FTC 2023 Merger Guidelines](https://www.justice.gov/atr/2023-merger-guidelines) describe the HHI and the agencies' concentration presumptions in merger review. An HHI needs defensible shares for the relevant market and cannot establish misconduct on its own.
 
-| Company | Frontier Models | Estimated Market Share (API Revenue) |
-|---------|----------------|--------------------------------------|
-| OpenAI | GPT-4o, o3, o3-mini | ~40-45% |
-| Google DeepMind | Gemini 2.5 Ultra/Pro/Flash | ~20-25% |
-| Anthropic | Claude 4, Claude 3.5 | ~15-20% |
-| Meta | Llama 4 (open weight) | ~5-8% (API), ~30%+ (open weight downloads) |
-| Others | DeepSeek, Mistral, Cohere, AI21 | ~5-10% |
+### 2.2 Accelerator Markets
 
-**HHI (Herfindahl-Hirschman Index)** for foundation model API market: ~2,500-3,000 (highly concentrated by DOJ/FTC guidelines — threshold >2,500)
+Training and inference workloads may have different alternatives. Evaluate chip availability, required software changes, interchangeability of on-premises and hosted hardware, supply constraints, and the time cost of switching. A headline share for all GPUs does not establish market power in a defensible product market.
 
-### 2.2 GPU Market
+### 2.3 Cloud and Talent
 
-**NVIDIA's dominance:**
-- ~85% share of AI training GPU market (2025 data)
-- ~95% share of large-scale AI training (models with >10^25 FLOPs)
-- B200 "Blackwell" architecture: $30,000-$70,000 per unit
-- Backlog: 6-18 months for large orders
-- CUDA ecosystem lock-in: Millions of developers trained on CUDA, massive software library
-
-**Competitors:**
-- AMD MI300X/MI400: ~8-10% market share; competitive hardware but software ecosystem gap
-- Intel Gaudi 3: ~2-3%; limited adoption
-- Google TPU v5/v6: Not sold externally; used only within Google Cloud
-- AWS Trainium 2/Inferentia: AWS internal; limited external availability
-- Chinese alternatives (Huawei Ascend, Cambricon): ~0-2% outside China; constrained by foundry access
-
-### 2.3 Cloud AI Market
-
-| Cloud Provider | AI Services | Estimated Market Share |
-|---------------|-------------|----------------------|
-| AWS | Amazon Bedrock, SageMaker, Trainium | ~30-35% |
-| Azure | OpenAI Service, Azure AI Studio | ~25-30% |
-| Google Cloud | Vertex AI, Gemini API, TPU | ~10-15% |
-| Others | Oracle, IBM, CoreWeave, Lambda | ~20-25% |
-
-### 2.4 Talent Market
-
-- Top AI researchers: ~90% employed by big tech (Google, Meta, Microsoft, Amazon, Apple, OpenAI, Anthropic)
-- Median AI PhD salary (2025): $300,000-$1,000,000+
+Distinguish infrastructure, managed model services, proprietary distribution and customer access to compute. Scrutinise cloud spending commitments where they may affect portability or competition. For talent, distinguish recruiting from contractual restrictions or transactions that may affect competition.
 - Acquisition-for-hire ("acqui-hire") common: Companies acquired primarily for AI talent
-- Non-compete restrictions (FTC ban effective September 2024, partially stayed) affect mobility
+- The [FTC Noncompete Rule](https://www.ftc.gov/legal-library/browse/rules/noncompete-rule) is not in effect or enforceable. Check applicable state rules and case-specific competition law.
 
 ## 3. Strategic Investments: The Control Question
 
@@ -102,87 +70,19 @@ The most contentious antitrust issue in AI is the web of strategic investments b
 
 ### 3.1 Microsoft-OpenAI
 
-**Investment structure:**
-- Total investment: ~$13B+ (various rounds, 2019-2024)
-- Structure: Mix of cash and Azure compute credits
-- Azure is OpenAI's exclusive cloud provider
-- Microsoft has significant revenue share from OpenAI (reported ~20-75% depending on revenue tier)
-- Board observer seat (relinquished November 2023 after governance crisis, regained via observer-less arrangements)
-- Microsoft provides infrastructure, distribution (Copilot integration), and enterprise channel
+The [UK CMA inquiry](https://www.gov.uk/cma-cases/microsoft-slash-openai-partnership-merger-inquiry) opened in December 2023. The CMA concluded in March 2025 that the partnership, in its then-current form, did not qualify for investigation under UK merger provisions. Assess later transactions or contract changes on their facts rather than treating the decision as blanket approval.
 
-**Regulatory scrutiny:**
-- **UK CMA (December 2023)**: Initial merger assessment found partnership does not qualify as a relevant merger situation under Section 33 Enterprise Act 2002. However, CMA continues to monitor for changes
-- **FTC (January 2024)**: Issued compulsory orders to Microsoft, OpenAI, and others seeking information on AI investments
-- **DOJ (2025-present)**: Joint investigation with FTC on whether Microsoft's investment constitutes de facto acquisition
-- **EU DG COMP**: Reviewing whether Microsoft-OpenAI falls under EU Merger Regulation jurisdiction or Article 102 TFEU
+### 3.2 Amazon–Anthropic
 
-**Key legal theory:**
-- Microsoft's investment may be an "executive merger" or "acquisition of control" even without formal shareholding
-- The contractual arrangements (exclusivity, revenue share, board access) give Microsoft de facto control over a key competitor
-- If not a merger, may constitute anticompetitive conduct through exclusive dealing or foreclosure
+The [UK CMA inquiry](https://www.gov.uk/cma-cases/amazon-slash-anthropic-partnership-merger-inquiry) closed after the CMA decided on 27 September 2024 that the partnership did not qualify for investigation under UK merger provisions. The decision is not an infringement finding. Cloud spend commitments, preferential distribution and access to sensitive information remain questions to investigate in reviewing agreements, not evidence in themselves of unlawful foreclosure.
 
-### 3.2 Amazon-Anthropic (The 716-Part Investigation)
+### 3.3 Alphabet–Anthropic
 
-**Investment structure:**
-- Total investment: ~$8B (announced various tranches, 2023-2025)
-- $4B initial investment (September 2023); $2.75B additional (March 2024); remainder through convertible notes
-- AWS is Anthropic's primary cloud provider
-- Anthropic models made available through Amazon Bedrock (AWS AI platform)
-- Amazon obtains rights to use Anthropic models for internal operations and to offer as AWS services
-- AWS credits structure: Part of investment is in compute credits, creating lock-in
-- Amazon has investment-linked warrant rights to acquire equity at a future date
+The [CMA's published decision](https://assets.publishing.service.gov.uk/media/676959bae6ff7c8a1fde9d33/Full_text_decision__.pdf) likewise found that this partnership did not qualify for UK merger investigation in November 2024. Test governance rights and control against the jurisdiction's specific test.
 
-**The 716-Part Inquiry:**
-- **Lead regulator**: UK Competition and Markets Authority (CMA)
-- **Cooperation**: CMA cooperating with EU DG COMP, FTC, DOJ
-- **Scope**: 716 questions across 8 workstreams:
-  1. Corporate governance and board relationships
-  2. Financial arrangements and equity structure
-  3. Cloud service agreements and exclusivity
-  4. Intellectual property and model distribution rights
-  5. Competitive overlap between Amazon and Anthropic
-  6. Impact on foundation model market competition
-  7. Impact on cloud AI services competition
-  8. Remedies and commitments
+### 3.4 FTC Market Study on Cloud–AI Partnerships
 
-**Key concerns identified:**
-
-1. **Vertical foreclosure**: Amazon may favor Anthropic models on AWS Bedrock over competing models, disadvantaging Google, OpenAI, and others in the cloud AI market
-2. **Compute lock-in**: AWS credits tie Anthropic's spending to AWS, reducing incentive to multi-cloud or switch providers
-3. **Information asymmetry**: Amazon gains insight into Anthropic's roadmap, model capabilities, and customer data through its cloud provider role — potentially using this for competitive advantage in its own AI development
-4. **Strategic direction influence**: Through investment terms, Amazon may influence Anthropic's strategic decisions (model safety philosophy, pricing, partnership strategy)
-5. **Acquisition embedded**: The investment structure may be designed as a gradual acquisition where Amazon increases control over time without triggering traditional merger review thresholds
-
-**Anthropic S-1 Analysis:**
-
-Anthropic's confidential S-1 registration statement for IPO (filed late 2025, made partially public through regulatory filings) reveals:
-
-- **Governance structure**: Long-term benefit trust (similar to purpose corporation) — board committed to "responsible AI" mission
-- **Amazon relationship**: Detailed in S-1 as material risk factor — "Our agreements with Amazon provide them with significant commercial rights that may conflict with our mission"
-- **Revenue concentration**: Significant revenue derived from AWS Bedrock distribution channel
-- **Compute dependency**: "We rely on Amazon Web Services for substantially all of our compute requirements. Transitioning to alternative providers would be costly, time-consuming, and disruptive"
-- **Warrants and dilution**: Amazon's warrants represent significant potential equity stake; conversion terms create dilution risk for other shareholders
-- **Governance constraints**: Certain strategic decisions require Amazon consent under investment agreements
-
-S-1 disclosure highlights the tension: Anthropic's stated mission of "safe, responsible AI" vs. commercial dependencies that may compromise strategic independence.
-
-### 3.3 Google-Anthropic
-
-- Google invested ~$2B in Anthropic (2022-2024)
-- Google was Anthropic's first major cloud provider (before Amazon)
-- Google also has cloud credit arrangements
-- TPU access provided to Anthropic
-- Regulatory concern: Google has investments in both Anthropic and its own AI (Gemini), creating conflict of interest
-
-### 3.4 Other Strategic Investments
-
-| Investor | Investee | Amount | Regulatory Status |
-|----------|----------|--------|-------------------|
-| Microsoft | Mistral AI | €2B | Under CMA monitoring |
-| Salesforce | Hugging Face | Reported $500M+ | Not known to be investigated |
-| Databricks | Multiple | Various | Under review for competitive effects |
-| SoftBank | OpenAI | Reported $500M (via Vision Fund) | Monitored |
-| NVIDIA | CoreWeave, Cohere, Multiple | Various | Under investigation for investment reciprocity |
+The [January 2025 FTC Section 6(b) staff report](https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-issues-staff-report-ai-partnerships-investments-study) covered all three partnerships. It identifies possible concerns around provider switching costs, access to inputs and exchange of sensitive information. It does not adjudicate liability or establish a coordinated open CMA–FTC enforcement case.
 
 ## 4. NVIDIA GPU Market Dominance
 
@@ -202,24 +102,9 @@ NVIDIA controls the market for AI training accelerators with specific features t
 - Startups and researchers face long wait times or cannot access GPUs at scale
 - Allocation may favor customers that do not compete with NVIDIA's AI software or hardware roadmap
 
-### 4.2 Antitrust Investigations
+### 4.2 Regulatory Questions
 
-**DOJ Investigation (2024-Present):**
-- Allegations of discriminatory GPU allocation favoring certain customers
-- Examination of CUDA bundling practices (tying CUDA licenses to GPU purchases)
-- Investigation into NVIDIA's acquisition of Mellanox (networking) — whether it foreclosed competitors
-- NVIDIA's investment strategy: Does NVIDIA condition GPU access on startups accepting investment?
-
-**French Autorité de la Concurrence (2024):**
-- Raided NVIDIA offices (September 2024)
-- Investigation into anticompetitive practices in AI accelerator market
-- Focus on pricing practices, client dependency, and market foreclosure
-- Preliminary findings expected late 2026
-
-**EU DG COMP:**
-- Informal investigation into NVIDIA's supply allocation and tying practices
-- Requests for information sent to cloud providers, AI developers, and NVIDIA (2024-2025)
-- Potential formal investigation if evidence supports
+In reviewing accelerator markets, distinguish supplier allocation terms, software portability, interoperability and tying theories from a formal case announcement or finding. Whether conduct is actionable depends on market definition, competitive effects and applicable law, not simply a supplier's prominence.
 
 ### 4.3 Bundling and Tying Analysis
 
@@ -228,8 +113,8 @@ NVIDIA's CUDA-GPU bundling raises classic antitrust tying concerns:
 - **Tying product**: AI training GPU (H100, B200) — dominant market position
 - **Tied product**: CUDA software platform and associated tools
 - **Theory**: Customers cannot use NVIDIA GPUs effectively without CUDA, even though competitors (OpenCL, SYCL, oneAPI) could provide alternatives with sufficient investment
-- **Market power in tying**: NVIDIA's >85% GPU market share satisfies market power requirement
-- **Anti-competitive effect**: Courts competitors' ability to develop competing software ecosystems; raises competitors' costs by requiring CUDA compatibility
+- **Market power**: Assess market definition, shares over time, switching evidence and entry barriers. A single unsourced share estimate does not establish legal market power.
+- **Competitive effect**: Examine whether customers have practical alternatives and whether the arrangement excludes competing products or raises rivals' costs.
 
 **Potential defense**: NVIDIA argues CUDA-GPU is a single integrated product, not separate products. Apple-style argument: performance optimization requires deep hardware-software integration.
 
@@ -299,7 +184,7 @@ Understanding barriers to entry is crucial for antitrust analysis. In AI markets
 - Designated gatekeepers (Microsoft, Google, Amazon, Apple, Meta, ByteDance)
 - AI services may be considered "core platform services" covered by DMA obligations
 - Interoperability requirements could apply to AI platform services
-- Self-preferencing prohibitions: Google cannot prefer Gemini over competitors in search; Amazon cannot prefer Anthropic over competitors in AWS Bedrock
+- Self-preferencing rules apply within the DMA's scope; inspect the specific gatekeeper and designated core platform service before applying them to a model or cloud offering.
 - Data access provisions: Gatekeepers must share data with business users
 
 **UK Digital Markets, Competition and Consumers Act (2024):**
@@ -312,20 +197,9 @@ Understanding barriers to entry is crucial for antitrust analysis. In AI markets
 
 **Emerging theory**: AI startups may be economically dependent on big tech (for compute, distribution, funding). Exploitation of this dependence (unfair contract terms, excessive pricing, discriminatory access) may constitute abuse even without market dominance.
 
-## 7. Pending Cases and Investigations (2026)
+## 7. Case Status: Reading the Public Record
 
-| Case/Investigation | Regulator | Target(s) | Status |
-|-------------------|-----------|-----------|--------|
-| Microsoft-OpenAI | FTC, DOJ, CMA, EU | Microsoft, OpenAI | Ongoing investigation |
-| Amazon-Anthropic | CMA (lead), FTC, EU | Amazon, Anthropic | 716-part inquiry underway |
-| NVIDIA GPU practices | DOJ, French Autorité, EU | NVIDIA | DOJ investigation; French raid completed |
-| Google AI search integration | DOJ (remedies phase) | Google | Part of DOJ v. Google search monopolization |
-| Google advertising AI | EU, CMA | Google | Ongoing investigations |
-| OpenAI non-profit conversion | FTC | OpenAI | Investigation into for-profit transition |
-| Microsoft-Mistral | CMA | Microsoft, Mistral | Monitoring; possible investigation |
-| Big Tech AI hiring | DOJ | Apple, Google, others | No-poach agreements investigation |
-| OpenAI exclusive deals | EU, FTC | OpenAI, Apple | Distribution agreement review |
-| Meta AI open-source | EU, FTC | Meta | Llama open-weight competition effects |
+Distinguish the closed CMA jurisdictional decisions and FTC study in [section 3](#3-strategic-investments-the-control-question) from enforcement litigation. For example, the search monopolisation case *United States v. Google LLC*, No. 1:20-cv-03010, has a [2026 DOJ remedies implementation filing](https://www.justice.gov/atr/media/1474341/dl) addressing syndicated search results in generative products. A party's status filing reports implementation and positions; it is not a new decision or expansion of the judgment.
 
 ## 8. AI and Collusion: Algorithmic Coordination
 
@@ -337,10 +211,7 @@ AI systems that recommend or set prices can facilitate coordination:
 - **Algorithmic tacit collusion**: Reinforcement learning models that learn to collude without explicit communication
 - **Information exchange through AI**: AI systems monitoring and reacting to competitor pricing in real time
 
-**Notable cases:**
-- **RealPage (DOJ, 2024)**: Antitrust lawsuit against real estate software company accused of using AI algorithm to coordinate rent prices among competing landlords. Landmark case on algorithmic collusion
-- **Softeon/Amazon (EU)**: Investigation into algorithmic pricing synchronization on e-commerce platforms
-- **Various hotel/airline pricing**: Investigations into AI-based revenue management systems
+**Example:** The DOJ sued RealPage in 2024 over alleged anticompetitive use of rental pricing algorithms and [announced a proposed settlement in November 2025](https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and). For current obligations, check the court docket and distinguish allegations, proposed remedies and final orders.
 
 ### 8.2 AI in Bid-Rigging
 
@@ -431,16 +302,11 @@ AI antitrust enforcement is increasingly coordinated across jurisdictions:
 - Different remedial approaches (US favors remedies that don't disrupt markets; EU more interventionist)
 - Chinese approach (state-directed AI competition policy) not aligned with Western antitrust frameworks
 
-## 12. Predictions for AI Antitrust (2026-2028)
+## 12. Competition Watchlist
 
-1. **First major structural remedy**: Either Amazon-Anthropic divestiture or functional separation of cloud AI services in one jurisdiction within 18 months
-2. **NVIDIA remedy**: Behavioral remedy (non-discriminatory GPU allocation) likely before structural remedy
-3. **Merger reform**: AI investments will trigger revised merger thresholds (lower notification thresholds for tech-AI investments)
-4. **Private litigation**: First major private antitrust case in AI markets (likely related to GPU access or AI API exclusion)
-5. **Legislation**: US Congress likely to consider antitrust-specific AI legislation (disclosure of AI investments, enhanced merger review)
-6. **Interoperability standard**: Mandated model-API interoperability will be major regulatory advance
-7. **Compute governance**: International framework for compute allocation monitoring and transparency will emerge
-8. **Open-source AI policy**: Tension between open-weight AI as competitive force vs. open-weight as safety concern will shape regulatory approach
+- Review contract changes affecting access to inputs, data exchange, exclusivity, distribution and interoperability.
+- Use fresh evidence when defining product and geographic markets; do not collapse cloud infrastructure, accelerator hardware and model API access into one market.
+- Track proceedings by regulator, case number, legal basis and status. Record a proposed remedy separately from a binding order, and a jurisdictional closure separately from a decision on the merits.
 
 ---
 
