@@ -1,6 +1,6 @@
 # Agentic Frameworks
 
-> Comprehensive reference and comparison of major agentic frameworks: LangGraph, CrewAI, AutoGen, Semantic Kernel, smolagents, DSPy, OpenAI Agents SDK, Anthropic MCP, Google ADK, Amazon Bedrock Agents, Agno/Phidata, and Pydantic AI.
+> Comprehensive reference and comparison of major agentic frameworks: LangGraph, CrewAI, AutoGen, Semantic Kernel, smolagents, DSPy, OpenAI Agents SDK, Google ADK, Amazon Bedrock Agents, Agno/Phidata, and Pydantic AI. MCP is included as a tool-integration protocol, not an agent framework.
 
 ---
 
@@ -13,7 +13,7 @@
 5. [smolagents](#smolagents)
 6. [DSPy](#dspy)
 7. [OpenAI Agents SDK](#openai-agents-sdk)
-8. [Anthropic MCP Client](#anthropic-mcp-client)
+8. [Model Context Protocol (MCP)](#model-context-protocol-mcp)
 9. [Google Agent Development Kit (ADK)](#google-agent-development-kit-adk)
 10. [Amazon Bedrock Agents](#amazon-bedrock-agents)
 11. [Agno / Phidata](#agno--phidata)
@@ -1960,59 +1960,33 @@ trace.add_event("custom_event", {"key": "value"})
 
 ---
 
-## Anthropic MCP Client
+## Model Context Protocol (MCP)
 
-Anthropic's Model Context Protocol (MCP) client enables standardized tool and resource access.
+MCP originated at Anthropic but is a provider-neutral interface. The host manages MCP clients, each of which talks to a server that exposes tools, resources, or prompts. MCP does not run the agent loop or replace a framework's handoff or memory implementation.
 
-### Architecture
+### Python Client Example
 
-```
-MCP Client
-├── MCP Server Connection
-├── Tool Discovery
-├── Resource Access
-├── Prompt Management
-└── Sampling (optional)
-```
-
-### Key Concepts
-
-- **MCP Server**: Provides tools and resources.
-- **Client**: Connects to servers and exposes capabilities to LLMs.
-- **Tools**: Functions the model can call.
-- **Resources**: Data sources the model can read.
-- **Prompts**: Reusable prompt templates.
-
-### Client Implementation
+Use the official [Python SDK v2 client](https://py.sdk.modelcontextprotocol.io/client/) and the [unit conversion server in the protocol guide](04-Protocols-MCP-ACP.md#getting-started-with-mcp). This client pins the `2026-07-28` **wire revision** for that local server; the SDK's default mode can probe and fall back to a supported legacy revision when interoperability is required.
 
 ```python
 import asyncio
-from anthropic import Anthropic
-from mcp import ClientSession, StdioServerParameters
 
-async def main():
-    # Connect to MCP server
-    server_params = StdioServerParameters(
-        command="python",
-        args=["mcp_server.py"]
-    )
-    
-    async with ClientSession(server_params) as session:
-        # Initialize connection
-        await session.initialize()
-        
-        # List available tools
-        tools = await session.list_tools()
-        
-        # Call a tool
-        result = await session.call_tool(
-            "search_web",
-            {"query": "latest AI news"}
-        )
-        
-        # Access resources
-        resource = await session.read_resource("database://users")
+from mcp import Client
+
+
+async def main() -> None:
+    async with Client("http://127.0.0.1:8000/mcp", mode="2026-07-28") as client:
+        result = await client.call_tool("kilometers_to_miles", {"kilometers": 5})
+        if result.is_error:
+            raise RuntimeError(result.content)
+        print(result.structured_content)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
 ```
+
+The context manager manages the client lifecycle. It is not a protocol session, and this revision does not send an `initialize` handshake. For wire versioning, transports, auth and alternatives such as A2A and Agent Client Protocol, see [Agent Protocols](04-Protocols-MCP-ACP.md).
 
 ---
 
@@ -2401,7 +2375,7 @@ result = agent.run_sync("Monitor this run")
 | **smolagents** | Code-first agents | HuggingFace, OpenAI | Code + tool calling |
 | **DSPy** | Programmatic LM pipeline | Any (OpenAI, local, etc.) | Module-based |
 | **OpenAI Agents SDK** | Agent loop + handoffs | OpenAI only | Function calling |
-| **Anthropic MCP** | Client-server protocol | Anthropic, any MCP-compatible | Tool discovery protocol |
+| **MCP (protocol)** | Host–client–server | Provider-neutral | Tool discovery and calls, resources, prompts |
 | **Google ADK** | Agent class | Gemini only | Google tools |
 | **Amazon Bedrock** | Managed agent service | Bedrock models | Lambda actions groups |
 | **Agno/Phidata** | Agent-as-function | Any | Function registry |
@@ -2418,7 +2392,7 @@ result = agent.run_sync("Monitor this run")
 | **smolagents** | None built-in | Token streaming | Gradio UI, custom |
 | **DSPy** | None | N/A | Any |
 | **OpenAI Agents SDK** | Context management | Response streaming | OpenAI, custom |
-| **Anthropic MCP** | Server-managed | Streaming support | Custom |
+| **MCP (protocol)** | No agent memory; server may expose resources or explicit handles | Optional Streamable HTTP response streams | Local subprocess or remote server |
 | **Google ADK** | Conversation, session | Real-time streaming | Cloud Run, Cloud Functions |
 | **Amazon Bedrock** | Knowledge base (RAG) | Streaming responses | AWS managed |
 | **Agno/Phidata** | Vector DB, conversation | Token streaming | Any |

@@ -1,5 +1,7 @@
 # 07 — AI Export Controls and National Security
 
+**Selected legal status checked 7 December 2026.** This is not legal advice. Check the applicable version of the [Export Administration Regulations](https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C), including transaction-specific restrictions and any licence conditions.
+
 ## 1. Introduction: AI as a National Security Asset
 
 Artificial intelligence has emerged as the defining dual-use technology of the 21st century, with implications for national security that rival — and arguably exceed — those of nuclear technology, cryptography, and aerospace. Unlike prior dual-use technologies, AI is uniquely scalable, rapidly improvable, and deeply embedded across civilian, commercial, and military domains. This convergence has triggered an unprecedented wave of export controls, investment screening mechanisms, and technology protection regimes.
@@ -16,7 +18,7 @@ Artificial intelligence has emerged as the defining dual-use technology of the 2
 ### 1.2 The Three Layers of AI National Security Control
 
 1. **Hardware controls**: Semiconductor fabrication equipment, advanced chips, GPUs, networking hardware
-2. **Software controls**: Model weights, training algorithms, inference code, AI frameworks
+2. **Software and technology controls**: Check specific classifications, end-use or party restrictions and transfer rules rather than assuming software or model weights are uniformly controlled.
 3. **Knowledge controls**: Research publication restrictions, talent mobility limits, technical data transfers
 
 ### 1.3 Key Actors and Institutions
@@ -37,9 +39,9 @@ The fundamental driver of AI export controls is the strategic competition betwee
 |------|-----------|------------------|
 | 2022 | First BIS semiconductor rules (Oct 7) | Accelerated domestic chip development |
 | 2023 | Expanded BIS rules (Oct 17) | Export controls on critical minerals |
-| 2024 | Model weight controls, cloud computing rules | Anti-espionage law expansion |
-| 2025 | Additional semiconductor restrictions | Domestic GPU ecosystem push |
-| 2026 | CFIUS digital technology expansion | Cross-border data controls tightened |
+| 2024 | BIS refined advanced computing controls | Domestic supply-chain investment |
+| 2025 | BIS announced non-enforcement and plans to rescind the January AI Diffusion Rule | Domestic accelerator development |
+| 2026 | BIS changed advanced chip licence review policy and published the Remote Access Rule | Review each transaction under applicable domestic and foreign rules |
 
 ---
 
@@ -61,10 +63,9 @@ The CCL categorizes controlled items by Export Control Classification Number (EC
 
 | ECCN | Description | Control Parameters |
 |------|-------------|-------------------|
-| 3A090 | High-performance integrated circuits | TPU performance thresholds, interconnect bandwidth |
-| 4A090 | Computing systems incorporating 3A090 chips | System-level performance aggregation |
-| 4D090 | Software for AI training that exceeds thresholds | Floating-point operations, parameter counts |
-| 4E090 | Technology for developing/producing 4D090 software | Technical data, know-how, blueprints |
+| 3A090 | Specified advanced computing integrated circuits and related items | Apply the current Commerce Control List text and notes |
+| 4A090 | Specified computers, assemblies and components incorporating advanced computing integrated circuits | Check the exact subparagraph and associated controls |
+| Related software and technology | Can fall within entries such as 4D090 and 4E001 | Determine classification on the facts; do not use parameter count or model training FLOPs as a general classification rule |
 
 ### 2.3 Entity List and Unverified List
 
@@ -105,58 +106,15 @@ The FDPR is arguably BIS's most powerful tool. It extends US jurisdiction to for
 
 ## 3. Semiconductor Export Controls: The Chip Wars
 
-### 3.1 The October 2022 Rules (The First Shot)
+### 3.1 Historical Rules (2022–2024)
 
-On October 7, 2022, BIS published interim final rules that fundamentally reshaped the global semiconductor landscape:
+BIS established advanced computing and semiconductor manufacturing controls in October 2022 and revised them in October 2023 and 2024. Earlier thresholds and SKU lists are not a current authorisation check. Use the applicable Commerce Control List entry, destination and end-use/end-user provisions and review any subsequent revisions.
 
-**Key restrictions:**
-- Controls on advanced computing ICs (ECCN 3A090): Chips with ≥48 GB/s interconnect bandwidth AND ≥600 GB/s aggregate bidirectional bandwidth OR ≥300 GB/s of aggregate memory bandwidth AND ≥24 GB of memory bandwidth-density AND ≥1.6 TFLOPs (FP32) or ≥5.3 TFLOPs (INT8)
-- Supercomputer controls: Systems with ≥100 FP64/FP32 TFLOPs AND ≥200 GB/s interconnect bandwidth
-- US persons restrictions: Denying US citizens/permanent residents from supporting Chinese semiconductor fabrication without a license
-- Semiconductor manufacturing equipment controls: Tools capable of ≤28nm logic, 128-layer NAND, 18nm DRAM
+### 3.2 China Licence Review Policy (January 2026)
 
-### 3.2 The October 2023 Expansion (Closing Loopholes)
+BIS [announced a January 2026 revision](https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china) allowing case-by-case review for certain exports of advanced computing chips to China and Macau subject to specified requirements. A licensing review policy is not a general authorisation or removal of licence requirements. See [section 5](#5-cloud-computing-and-ai-infrastructure-controls) for the separate remote access changes.
 
-**Major changes:**
-- **Performance density threshold**: Added a new metric (performance per die area) to prevent circumvention via chip disaggregation
-- **Interconnect expansion**: Extended controls to cover chips packaged with advanced packaging technologies
-- **Cloud licensing requirement**: Companies providing cloud computing above certain thresholds must report non-US entities accessing those resources
-- **Notification requirements**: Expansion of entity list to include additional Chinese entities
-
-### 3.3 The March 2024 Rules (The Broadest Controls Yet)
-
-**New control parameters:**
-- **Total Processing Performance (TPP)**: Replaced older metrics with TPP = 2 × (FP8 throughput + FP16 throughput) × bit length
-- **Performance Density (PD)**: Controls on chips exceeding 5.92 TFLOPs/mm² (FP16)
-- **"No workaround" provisions**: Explicitly closed disaggregation and multi-die package workarounds
-
-**Impact on commercially available chips:**
-- NVIDIA H100, H200, B100, B200 — all controlled
-- AMD MI250, MI300 — all controlled
-- Intel Gaudi 2, Gaudi 3 — all controlled
-- Lower-performance variants (H100 80GB reduced NVLink, A800, H800) — specifically designed for Chinese market, also controlled
-
-### 3.4 Industry Impact and Circumvention
-
-**NVIDIA's response:**
-- Designed H800 specifically for China (slower interconnect)
-- Subsequent restrictions closed this workaround
-- Latest offerings fully excluded from Chinese market
-
-**Chinese countermeasures:**
-- Huawei Ascend 910B, 920 development
-- Domestic EDA tool development
-- Accelerated RISC-V adoption
-- Chiplet-based architectures to combine lower-performance dies
-- Underground supply chains via Hong Kong, Singapore, Vietnam, Malaysia
-
-**Estimated impact on Chinese AI development (2026):**
-- 3-5 year delay in reaching frontier AI capabilities
-- Increased costs for training runs (2-3x higher than US/European equivalents)
-- Reduced access to cutting-edge hardware for research
-- Accelerated domestic innovation in alternative architectures
-
-### 3.5 Semiconductor Fabrication Equipment Controls
+### 3.3 Semiconductor Fabrication Equipment Controls
 
 Controls extend beyond chips themselves to the equipment used to manufacture them:
 
@@ -182,124 +140,25 @@ Controls extend beyond chips themselves to the equipment used to manufacture the
 
 ---
 
-## 4. AI Model Weight Controls
+## 4. AI Model Weights: Historical Diffusion Rule
 
-### 4.1 The Emergence of Weight-Level Controls
+The January 2025 AI Diffusion Rule specified model-weight controls as well as a global advanced computing framework. BIS [announced it would not enforce the rule in May 2025](https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens). The [November 2026 Remote Access interim final rule](https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm) formally removed the Diffusion Rule's model-weight controls, including ECCN 4E091, and its associated tiers and other provisions.
 
-In 2024-2025, the US government expanded export controls to encompass AI model weights — the trained parameters that determine model behavior. This represents a significant escalation from hardware-focused controls to software/knowledge controls.
-
-**Why model weights matter:**
-- The trained model weights embody the value of massive compute investments ($100M-$1B+ per model)
-- Weights can be copied at near-zero marginal cost
-- A frontier model downloaded in China represents billions in compute value transferred
-- Weights can be fine-tuned for military applications
-- Dual-use capability is embedded in the weights themselves
-
-### 4.2 2025 Model Weight Rule Details
-
-**Control parameters:**
-- Models exceeding 10²⁶ FLOPs (training compute threshold)
-- Models achieving benchmark performance above certain thresholds
-- Models with specific capabilities (cybersecurity, advanced reasoning, biological design)
-
-**Licensing requirements:**
-- Export of controlled model weights requires a BIS license
-- License applications evaluated on a case-by-case basis
-- Presumption of denial for Chinese entities
-- Licenses to other destinations evaluated on end-use and end-user
-
-**Open-source carveout:**
-- Models with publicly available weights that are not subject to access restrictions
-- "Publicly available" defined as accessible to any person without restriction
-- Negotiated API access does not qualify
-- Time-limited embargoes on model release for security review
-
-### 4.3 The Open-Source Tension
-
-The open-source AI community has been significantly affected:
-
-**Arguments against weight controls:**
-- Open-source allows global research community to audit and improve models
-- Controls fragment the global AI community along geopolitical lines
-- Enforcement is practically impossible (weights can be transmitted via encrypted channels)
-- Open-source models improve safety through transparency
-
-**Arguments for weight controls:**
-- Dual-use capabilities in frontier models pose unacceptable national security risks
-- China will not reciprocate transparency while receiving open-source benefits
-- Export controls can establish norms for responsible AI stewardship
-- Partial controls (threshold-based) are better than no controls
-
-**Practical impact:**
-- Meta's Llama 4, Mistral Large, and other open-weight models face distribution restrictions
-- Weight release delayed for post-training safety evaluation
-- Differential release strategies (less capable versions to certain jurisdictions)
-- Increased use of API-only access for frontier capabilities
-
-### 4.4 Enforcement Challenges
-
-Model weight control enforcement faces unique difficulties:
-
-**Detection problems:**
-- Encrypted model weights indistinguishable from random data
-- Steganographic embedding in benign files
-- Incremental transfer across distributed systems
-- Quantization reduces detectability
-
-**Attribution problems:**
-- Determining whether a given model was trained using controlled compute
-- Tracing weights to their original training run
-- Proving violation of non-proliferation terms
-
-**Jurisdictional problems:**
-- Cloud providers hosting training in multiple jurisdictions
-- International research collaborations spanning controlled and uncontrolled jurisdictions
-- Training hardware distributed across multiple countries
+Do not use the old rule's model compute threshold as a current export licence test. Its rescission does not erase separate restrictions on covered chips, software, technology, destinations, end uses, or restricted parties, or obligations outside the EAR. Document classification and obtain review before releasing controlled technology.
 
 ---
 
 ## 5. Cloud Computing and AI Infrastructure Controls
 
-### 5.1 Cloud-Based Training as Regulatory Frontier
+### 5.1 November 2026 Interim Final Rule
 
-As chip controls tightened, Chinese AI companies increasingly turned to cloud computing services hosted outside of China to access high-performance compute. This prompted a new regulatory frontier.
+[Addressing Remote Access to Advanced Semiconductors](https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm) took effect **19 November 2026**, with comments due **19 January 2027**. It amends destination-based licensing and adds targeted, knowledge-based end-use controls for certain advanced computing items used in data centres that provide significant remote compute access to or for covered entities (15 CFR §§ 742.6, 744.23 and 744.24). It also changes due diligence expectations for specified parties. It is not a general model-training or cloud reporting requirement.
 
-**Cloud service restrictions (2024-2026):**
+### 5.2 Separate the Rule, Transition and Guidance
 
-| Provider | Restriction | Effective Date |
-|----------|-------------|---------------|
-| AWS | Chinese entities cannot access GPU instances above threshold | Q2 2024 |
-| Azure | Geofencing of AI training infrastructure | Q2 2024 |
-| GCP | Enhanced due diligence for Chinese accounts | Q3 2024 |
-| Oracle | Screening of cloud resellers | Q4 2024 |
+The [BIS 1 December 2026 FAQ](https://www.bis.gov/media/documents/faq-12.1.2026.pdf) explains that certain covered remote access existing as of 19 November has a limited authorisation window ending **17 February 2027**; the window does not authorise newly commencing covered access. A separate savings clause addresses eligible physical shipments already en route, not remote access.
 
-### 5.2 Cloud Infrastructure Provider Reporting Requirements
-
-**Know-Your-Customer obligations:**
-- Cloud providers must verify identity of entities accessing large GPU clusters
-- Reporting of unusual usage patterns (training vs. inference)
-- Periodic audits of customer lists
-- Flagging of resold/white-label cloud services
-
-**Threshold-based reporting:**
-- Any entity deploying >10,000 GPU-hours in a rolling 30-day period
-- Any training run estimated to exceed 10²⁵ FLOPs
-- Deployment of inter-datacenter high-bandwidth networking
-- Access to H100/B200 or equivalent hardware
-
-### 5.3 The GPU-as-a-Service Loophole
-
-Chinese entities attempted to work around restrictions through:
-1. Purchasing GPU time through non-Chinese intermediaries
-2. Using virtual private servers configured with NVIDIA GPUs
-3. Academic collaborations providing compute access
-4. Subsidiaries in third countries (Singapore, Malaysia, UAE)
-
-**Regulatory responses:**
-- Expanded "deemed export" rules to cover cloud-based technology transfers
-- Cloud providers required to implement geolocation-based access restrictions
-- Enhanced screening of university collaborations
-- Third-country reseller monitoring programs
+For compliance, record the equipment classification and legal authority, service and customer/ownership information, end use, relevant jurisdictions, when access began, and any authorisation or regulator correspondence. Escalate uncertainty before proceeding and recheck when ownership, destination, end use or service changes.
 
 ---
 
@@ -390,43 +249,13 @@ The Committee on Foreign Investment in the United States (CFIUS) reviews foreign
 
 ### 7.2 AI-Related CFIUS Jurisdiction
 
-**Mandatory filing triggers (2024-2026 expansion):**
-1. Foreign investment in US AI companies developing dual-use technology
-2. Investments involving entities with Chinese state-affiliated ownership
-3. Joint ventures transferring AI technology to foreign entities
-4. Acquisition of US AI startups by foreign strategic investors
+Use [31 CFR Part 800](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-VIII/part-800) for covered transactions, including certain non-controlling investments in US businesses involving critical technology, infrastructure or sensitive personal data. Mandatory declarations turn on specific statutory and regulatory conditions, including relevant critical-technology export authorisation tests or a substantial foreign-government interest under § 800.401. AI involvement by itself does not trigger a filing, and a foreign transaction is not automatically covered.
 
-**Critical technology identification:**
-- BIS has identified AI as a critical technology under Section 1758 of ECRA
-- This triggers mandatory CFIUS filings for certain transactions
-- Covers companies producing, designing, or testing AI technologies
+### 7.3 Outbound Investment Controls
 
-### 7.3 Notable CFIUS AI Cases
+Treasury's [Outbound Investment Security Program](https://home.treasury.gov/policy-issues/international/outbound-investment-program/) has applied since **2 January 2025** under 31 CFR Part 850. Determine if a covered transaction is prohibited, notifiable or excepted based on the investor, covered foreign person and activity. This is separate from inbound CFIUS screening and from export licensing.
 
-| Year | Transaction | Outcome |
-|------|-------------|---------|
-| 2023 | US AI startup acquired by Chinese parent | Blocked via divestment order |
-| 2024 | Chinese investment in US autonomous vehicle company | Mitigation agreement with national security oversight |
-| 2024 | UAE investment in US AI infrastructure provider | Cleared with governance conditions |
-| 2025 | Chinese venture capital investment in AI training platform | Divestiture required |
-| 2025 | UK semiconductor design acquisition by China-linked entity | Blocked |
-| 2026 | Japanese investment in US AI safety startup | Cleared |
-
-### 7.4 Outbound Investment Controls
-
-In 2025-2026, the US expanded controls to cover not just inbound foreign investment (CFIUS), but also outbound US investment into China:
-
-**Outbound Investment Security Program (OISP):**
-- Requires notification of US investments in Chinese AI, semiconductors, quantum computing
-- Prohibition of certain transactions (private equity, venture capital in sensitive areas)
-- Reporting requirements for portfolio investments
-- Applies to both direct investments and fund investments
-
-**Covered activities:**
-- AI systems designed for military/intelligence applications
-- AI systems for surveillance or social credit implementation
-- Advanced semiconductor design and fabrication
-- Quantum computing hardware and software
+The Comprehensive Outbound Investment National Security (COINS) Act was enacted as part of the FY 2026 NDAA. Treasury's [October 2026 proposed implementing rule](https://home.treasury.gov/news/press-releases/sb0667) does not replace existing Part 850 requirements before a final implementing rule takes effect. Keep a record of the requirements in force at the transaction date and check for final implementation before closing.
 
 ---
 
@@ -604,11 +433,7 @@ BIS rules prohibit "US persons" (citizens, permanent residents, green card holde
 - Debarment from government contracts
 - Seizure of exported items
 
-**Notable enforcement actions:**
-- Semiconductor equipment company fined $50M for unauthorized Chinese shipments
-- Cloud provider fined $15M for inadequate KYC on AI training accounts
-- Individual engineer sentenced to 3 years for sharing GPU architecture with Chinese entity
-- Trading company debarred for re-exporting controlled chips via Hong Kong
+**Case records:** Use [BIS published enforcement actions](https://www.bis.gov/enforcement) and the actual order or judgment for the parties, legal basis, disposition and amounts. An enforcement announcement is not a general penalty schedule.
 
 ### 10.4 Managing Compliance Across Jurisdictions
 
@@ -649,20 +474,9 @@ BIS rules prohibit "US persons" (citizens, permanent residents, green card holde
 - New technology-specific control regimes
 - Intelligence-sharing for enforcement
 
-### 11.2 Likely Circumvention Trajectory
+### 11.2 Compliance and Enforcement
 
-**Continued circumvention methods:**
-- Virtual-private-network-based cloud access
-- Shipment through uninspected ports
-- False destinations and transshipment
-- Journal/paper-based technology transfer
-- Third-party talent recruitment
-
-**Enforcement countermeasures:**
-- AI-powered customs screening
-- Supply chain tracing technologies
-- Predictive analytics for suspicious transactions
-- International cooperation on border enforcement
+Maintain documented due diligence for supply chains and service customers, communicate restrictions to relevant staff and partners, and investigate and escalate discrepancies. Use current regulator notices and license conditions to update controls.
 
 ### 11.3 Impact on Global AI Development
 
@@ -685,7 +499,7 @@ Analogies to nuclear non-proliferation are increasingly drawn:
 
 ## 12. Conclusion
 
-AI export controls have become a central pillar of national security policy in the 2020s, far more expansive and consequential than any prior technology control regime. The combination of semiconductor restrictions, model weight controls, cloud computing oversight, investment screening, and talent controls represents a comprehensive effort to manage the strategic implications of a transformative technology.
+Advanced computing, investment screening and technology-transfer rules can overlap. Check which authority applies to the actual transaction. The rescinded Diffusion Rule's weight controls are not a current compliance requirement.
 
 The effectiveness of these controls depends on:
 1. **Multilateral cooperation**: Unilateral controls are leaky; coordinated enforcement is essential
@@ -713,5 +527,5 @@ The trajectory of AI export controls will be one of the defining features of glo
 
 ---
 **See also:**
-- [Production Deployment and Security for Browser Automation Agents](26-Browser-Based-AI/46-Agentic-Browser-Automation-Computer-Use/05-Production-Deployment-and-Security.md)
-- [01 — Agent Security and Trust: Overview](18-Agent-Security-and-Trust/01-Overview.md)
+- [Production Deployment and Security for Browser Automation Agents](../26-Browser-Based-AI/46-Agentic-Browser-Automation-Computer-Use/05-Production-Deployment-and-Security.md)
+- [Agent Security and Trust](../18-Agent-Security-and-Trust/01-Overview.md)

@@ -1,5 +1,14 @@
 # 03 — Agent Tracing and Observability with OpenTelemetry
 
+## December 2026: GenAI semantic convention migration
+
+OpenTelemetry released the first standalone [GenAI semantic conventions v0.1.0](https://github.com/open-telemetry/semantic-conventions-genai/releases/tag/v0.1.0) in November. The examples below illustrate tracing structure, not a guaranteed schema for newer instrumentations. Check the convention version emitted by each SDK before changing collector transforms or dashboards.
+
+- Inference latency moves from `gen_ai.client.operation.duration` to `gen_ai.client.inference.duration`. Embedding calls have their own duration metric. Review alert filters and buckets instead of assuming a name-only migration.
+- `gen_ai.client.token.usage` splits into separate input and output inference histograms. Keep failed operations and missing token counts distinct when calculating cost; a zero under the new convention can mean usage was not reported.
+- Retrieval's top-k is `gen_ai.retrieval.top_k`, separate from the sampling parameter `gen_ai.request.top_k`. The release also adds A2A spans and MCP error-field changes.
+- During migration, validate dashboards on each emitted schema and avoid double-counting operations that emit both formats. Start with content capture off. Opting in to prompt, output, or tool-content capture requires a retention, redaction and access policy. Keep tenant, conversation, and request IDs out of metrics labels.
+
 ## 1. Introduction to Distributed Tracing for Agent Systems
 
 ### 1.1 Why Tracing Matters for Agents

@@ -1,41 +1,16 @@
 # Voice AI and Voice Agents: Comprehensive Knowledge Base
 
-## 1.1 The Voice AI Market Explosion
+## 1.1 Voice AI System Choices
 
-The voice AI industry has experienced an unprecedented surge in investment, adoption, and technological advancement. The global voice AI market was valued at approximately $13.8 billion in 2024 and is projected to reach $49.7 billion by 2030, growing at a CAGR of 23.7%. This explosive growth is driven by several converging factors:
+Use separate recognition, reasoning, and speech stages when you need to inspect or replace each component. Test a native speech-to-speech system when turn timing, interruptions, and delivery are central to the experience. Translation and transcription are different tasks: select a supported language pair or transcription language and test actual call audio.
 
-### 1.1.1 Market Drivers
+### December 2026: Hosted audio migration
 
-**Consumer Adoption:** Voice assistants reached 4.2 billion devices globally in 2024, with smart speakers, smartphones, and automotive voice systems driving adoption. Over 55% of US households now own at least one smart speaker device. Voice search accounts for 20-25% of all mobile queries.
+Google's [Gemini 4 Audio model card](https://deepmind.google/models/model-cards/gemini-4-audio/) distinguishes Gemini 4 Live's multimodal interaction from Live Translate's speech-to-speech translation. OpenAI's [Realtime guide](https://developers.openai.com/api/docs/guides/realtime) uses `gpt-realtime-2.1` for conversational audio. Older examples in this wing are not deployment defaults.
 
-**Enterprise Transformation:** Contact centers are the primary enterprise adoption channel, with over 60% of companies planning to implement voice AI solutions by 2025. The conversational IVR market alone is expected to reach $8.5 billion by 2027. Enterprises are replacing traditional touch-tone IVR systems with natural-language voice agents capable of understanding intent, managing context, and executing complex workflows.
+OpenAI's [published deprecation schedule](https://developers.openai.com/api/docs/deprecations) lists January 6, 2027 for `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts`; January 20 for several original Realtime and audio models; and February 26 for `whisper-1`, several hosted transcription models, and `/v1/audio/translations`. The schedule applies to OpenAI's hosted IDs and endpoints, not to self-hosted Whisper weights. Validate the replacement's formats, timings, timestamps or speaker attribution where required, language handling, and session recovery before switching.
 
-**Generative AI Catalyst:** The release of advanced large language models (GPT-4, Claude 3.5, Llama 3, Gemini) has dramatically improved the reasoning capabilities of voice agents. Modern voice AI systems can maintain context over 20+ turn conversations, handle interruptions gracefully, and adapt tone and personality in real-time. This represents a qualitative leap from the script-based voice bots of 2019-2022.
-
-**Infrastructure Maturation:** APIs for text-to-speech (ElevenLabs, PlayHT, OpenAI), speech-to-text (Deepgram, Whisper, AssemblyAI), and voice agent orchestration (Vapi, Vocode, Pipecat) have matured to the point where a functional voice agent can be built in days rather than months. Cloud costs for streaming audio processing have dropped roughly 40% year-over-year.
-
-### 1.1.2 Market Segmentation
-
-**By Technology:**
-- Speech Recognition (STT/ASR) — 32% market share
-- Text-to-Speech (TTS) — 28% market share
-- Voice Biometrics — 12% market share
-- Voice Assistants (Integrated) — 18% market share
-- Others — 10% market share
-
-**By Vertical:**
-- BFSI (Banking, Financial Services, Insurance) — 24%
-- Healthcare — 18%
-- Retail & E-commerce — 16%
-- Telecommunications — 14%
-- Travel & Hospitality — 10%
-- Automotive — 9%
-- Others — 9%
-
-**By Deployment:**
-- Cloud-based — 72% (dominant due to low-latency API access)
-- On-premise — 16% (preferred by regulated industries)
-- Hybrid — 12%
+Set a cutoff for requests that cannot be recovered, offer a text or human fallback, and review consent, disclosure, and retention for the intended use. For practical comparison criteria, see [real-time audio evaluation](../50-Multimodal-AI/01-Overview.md#december-2026-real-time-audio).
 
 ## 1.2 Voice-First Interfaces: A Paradigm Shift
 

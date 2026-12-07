@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This directory provides a comprehensive survey of the AI research frontier as of June 2026, covering 10 critical areas of active research. Each file surveys the latest arXiv papers (2025-2026), identifies key architectures and results, and — most importantly — explains what each line of research means for practitioners deploying AI systems today.
+This directory is a June 2026 research survey, not a live list of the newest results. Start with the [December 2026 refresh](../../08-Reference/04-December-2026-Refresh.md) for later developments and primary sources.
 
 The AI landscape has shifted dramatically since 2024. Three years ago, the dominant narrative was "scaling is all you need" — bigger models, more data, more compute. In 2026, the narrative is more nuanced: efficiency, reasoning, agents, and safety are co-evolving. The most important development is not any single breakthrough but the convergence of multiple maturing capabilities into an engineering discipline.
 
@@ -20,7 +20,7 @@ The AI research frontier represents the boundary of what is currently known, dis
 - **Multimodal models** are becoming the default paradigm rather than a specialized niche.
 - **AI for science** is producing verified, reproducible discoveries across biology, chemistry, physics, and mathematics.
 
-This directory surveys **10 critical research frontiers**, each documented in a standalone file that surveys the latest arXiv preprints (2025–2026), identifies key architectures and results, and — most importantly — explains what each line of research *means* for practitioners who need to make technology decisions today.
+The chapters survey selected preprints and papers available at the time, identify key methods and reported results, and explain what the findings could mean for practitioners.
 
 ---
 
@@ -28,7 +28,7 @@ This directory surveys **10 critical research frontiers**, each documented in a 
 
 ### Organization
 
-The 10 files are numbered and thematically grouped:
+The chapters are numbered and thematically grouped:
 
 | # | File | Focus |
 |---|------|-------|
@@ -42,6 +42,7 @@ The 10 files are numbered and thematically grouped:
 | 08 | AI-for-Science.md | AlphaFold3, GNoME, drug design, weather AI |
 | 09 | Efficient-ML-Research.md | Quantization, distillation, speculative decoding |
 | 10 | Implications-Summary.md | Cross-cutting synthesis, TRL assessment, predictions |
+| 11 | [Post-Transformer Architectures](11-Post-Transformer-Architectures-2026.md) | State-space, hybrid and alternative sequence models |
 
 Each file (except this one and the summary) follows a standard structure:
 
@@ -56,10 +57,10 @@ Each file (except this one and the summary) follows a standard structure:
 
 ### Reading Strategies
 
-- **For executives/decision-makers**: Read 01-Overview.md, 10-Implications-Summary.md, then the "Implications" sections of files 02–09.
-- **For engineers implementing**: Start with 09-Efficient-ML-Research.md and 07-RAG-Retrieval-Research.md (most directly actionable today), then 02-AI-Agents-Research.md.
-- **For researchers**: Read all 10. The thematic synthesis at the end of each file identifies open problems.
-- **For safety/alignment researchers**: Focus on 05-Safety-Alignment-Research.md and the interpretability sections within 06-Reasoning-Models.md.
+- **For executives/decision-makers**: Read the overview, implications summary, and the implications sections of the relevant chapters.
+- **For engineers implementing**: Start with efficient ML and retrieval, then AI agents.
+- **For researchers**: Use the thematic syntheses to identify open problems.
+- **For safety/alignment researchers**: Focus on safety and alignment research and the interpretability sections in reasoning models.
 
 ### How to Stay Current
 
@@ -175,11 +176,11 @@ The cross-cutting summary synthesizes findings across all 9 frontiers, identifie
 ## Version Information
 
 - **Directory version**: 1.0
-- **Last updated**: June 2026
-- **Paper coverage**: arXiv preprints through June 2026; conference proceedings through ICML 2026
+- **Survey baseline**: June 2026
+- **Later updates**: [December 2026 refresh](../../08-Reference/04-December-2026-Refresh.md). Individual chapter dates may differ.
 - **Maintainer**: AI Research Frontiers Project
 
-*Note: Research frontiers evolve rapidly. This directory will be updated quarterly. If you find errors, omissions, or notable missing papers, please open an issue in the repository.*
+*If you find an error, omission, or later result that changes a conclusion, open an issue with the original paper or release.*
 
 ---
 

@@ -4,6 +4,8 @@
 
 While the EU AI Act provides horizontal regulation across all sectors, many jurisdictions — particularly the United States — regulate AI through existing sectoral regulatory frameworks. This approach applies AI-specific interpretations of existing laws and sometimes creates new AI-specific rules within sectoral domains.
 
+**Selected legal updates reviewed 7 December 2026.** Verify the intended use, actor, scope and commencement against the relevant statute or regulator. This is not legal advice.
+
 This document provides comprehensive analysis of AI regulation across eight key sectors: healthcare, financial services, legal, education, human resources, insurance, defense/national security, and transportation (autonomous vehicles and aviation).
 
 **Core principle**: Sectoral AI regulation applies the "same activity, same risk, same rules" principle — AI systems performing regulated activities face the same (or analogous) regulatory requirements as traditional tools performing those activities.
@@ -61,10 +63,9 @@ The PCCP, finalized in April 2025 guidance, allows AI/ML devices that continuous
 |----------|------|-------------|
 | AI/ML SaMD Action Plan | Jan 2021 | Framework for AI/ML device regulation |
 | Good Machine Learning Practice (GMLP) | Oct 2021 (with Health Canada, MHRA) | Guiding principles for ML medical devices |
-| Clinical Decision Support Software Guidance | Sep 2024 | Clarifies when CDS is regulated as device |
-| PCCP Guidance | Apr 2025 | Enables iterative AI without re-submission |
-| AI Transparency Framework | Draft 2025 (final pending) | Transparency requirements for AI devices |
-| Cybersecurity of AI Medical Devices | Draft 2026 | Security requirements for connected AI devices |
+| [Clinical Decision Support Software guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software) | January 2026, final guidance | Explains when CDS functions may be excluded from the device definition. |
+| [AI-enabled device software PCCP guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial-intelligence) | August 2025, final guidance | Recommendations for specified changes under an authorised predetermined change control plan. |
+| [Cybersecurity in Medical Devices guidance](https://www.fda.gov/media/119933/download) | February 2026 | Nonbinding recommendations on quality management and premarket cybersecurity information. |
 
 ### 2.2 HIPAA and AI
 
@@ -84,7 +85,7 @@ The Health Insurance Portability and Accountability Act (HIPAA) governs AI proce
 State regulation of AI in healthcare varies, with notable activity in:
 - **California**: CCPA/CPRA applies to AI training on consumer health data
 - **New York**: State hospital AI oversight requirements (2025)
-- **Colorado**: AI in healthcare decisions covered by Colorado AI Act (high-risk category)
+- **Colorado:** [SB 26-189](https://leg.colorado.gov/bills/SB26-189) applies to qualifying ADMT that materially influences a consequential health care decision from **1 January 2027**. [Texas HB 149](https://capitol.texas.gov/billlookup/BillSummary.aspx?Bill=HB149&LegSess=89R) has separate health care provider disclosures.
 
 ### 2.4 Key Compliance Areas for Healthcare AI
 
@@ -103,18 +104,7 @@ State regulation of AI in healthcare varies, with notable activity in:
 
 ### 3.1 SEC Regulation of AI in Capital Markets
 
-**SEC Proposed Rule on Predictive Data Analytics (July 2023, revised 2024, final 2025):**
-
-This rule addresses conflicts of interest arising from AI use by broker-dealers and investment advisers:
-
-1. **Scope**: Covers use of "covered technology" (including AI) for investor interactions, recommendations, and order execution
-2. **Conflict identification**: Firms must identify AI-related conflicts that place firm interests ahead of investor interests
-3. **Conflict elimination or neutralization**: AI conflicts must be eliminated or neutralized — cannot be merely disclosed
-4. **Recordkeeping**: Detailed records of AI model development, testing, validation, and monitoring
-5. **Annual review**: Independent review of AI compliance program
-6. **Testing**: Pre-implementation testing, ongoing monitoring, and periodic re-testing
-
-**SEC Regulation Best Execution (Rule 605/606)** : AI trading algorithms must achieve best execution for client orders considering price, speed, likelihood of execution, and other factors.
+The [SEC withdrew its 2023 predictive data analytics proposal](https://www.federalregister.gov/documents/2025/06/17/2025-11110/withdrawal-of-proposed-regulatory-actions) in June 2025. Existing fiduciary, best interest, conflicts and execution duties may still apply by entity and activity. Do not treat the proposed AI-specific requirements as a final rule or Rules 605/606 disclosure requirements as a general best execution rule.
 
 **SEC Market Access Rule (Rule 15c3-5):** AI algorithmic trading systems must have risk controls:
 - Pre-trade credit/position limits
@@ -124,14 +114,11 @@ This rule addresses conflicts of interest arising from AI use by broker-dealers 
 **SEC AI Washing Enforcement:**
 - Settled cases against companies falsely claiming AI capabilities in SEC filings
 - Focus on material misstatements about AI use in investment strategies
-- Enhanced disclosure requirements for AI use in compliance functions (2025)
 
 ### 3.2 CFPB AI Regulation
 
 **Equal Credit Opportunity Act (ECOA) / Regulation B:**
-- AI credit scoring models must comply with adverse action notification requirements
-- Specific reasons for credit denial must be provided — even if AI model cannot easily explain decisions
-- CFPB circular (2022): ECOA requirements apply regardless of technology used
+- Check [Regulation B's adverse action requirements](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/) and retain evidence of how the creditor identifies specific reasons or provides a compliant right to request them. The prior CFPB adverse action circulars were [withdrawn in 2025](https://www.govinfo.gov/content/pkg/FR-2025-05-12/html/2025-08286.htm), distinct from the underlying law.
 
 **Fair Credit Reporting Act (FCRA):**
 - AI credit scoring models may constitute "credit reporting systems" if they evaluate creditworthiness using consumer report information
@@ -150,26 +137,18 @@ This rule addresses conflicts of interest arising from AI use by broker-dealers 
 ### 3.3 Banking Prudential Regulation
 
 **Federal Reserve, OCC, FDIC:**
-- **Model Risk Management Guidance (SR 11-7/OCC 2011-12)** : Applies to AI/ML models used in banking (credit risk, capital calculations, fraud detection)
-- **AI model validation expectations**: Independent validation, ongoing monitoring, governance, and documentation
-- **AI explainability**: Challenge of black-box AI models for regulatory capital calculations (must be auditable)
-- **Fair lending**: AI credit models tested for disparate impact under ECOA and Fair Housing Act
-
-**Recent developments:**
-- **2024**: OCC pilot program for AI in credit underwriting
-- **2025**: Interagency guidance on AI model risk management (proposed)
-- **2026**: FDIC proposed rule on AI bias testing in lending
+- [Revised interagency guidance on model risk management (SR 26-2)](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm), issued April 2026, supersedes SR 11-7. Apply its risk-based scope; the guidance excludes generative and agentic AI models, but that exclusion does not remove other supervisory or legal obligations.
+- Identify applicable validation, monitoring, governance and fair lending duties from the controlling authority for the model and institution.
 
 ### 3.4 Financial AI Compliance Checklist
 
 - [ ] Identify all AI systems used in financial decision-making
-- [ ] For investment advice AI: Comply with predictive data analytics rule
+- [ ] For investment advice AI: Map existing conflicts, disclosure and investor protection duties by entity and use.
 - [ ] For trading AI: Ensure best execution, risk controls, and compliance supervision
 - [ ] For lending AI: Ensure ECOA adverse action compliance and fair lending testing
 - [ ] For fraud detection AI: Ensure accuracy, avoid disparate impact
 - [ ] For AI chatbots: Ensure accurate consumer information, UDAAP compliance
-- [ ] Implement model risk management framework (SR 11-7 standards)
-- [ ] Conduct annual AI model validation (independent third-party)
+- [ ] Document the applicable model risk management regime; retain validation evidence based on model risk and applicable guidance.
 - [ ] Maintain AI records for regulatory examination
 - [ ] Test for AI bias across protected classes
 
@@ -241,8 +220,7 @@ Family Educational Rights and Privacy Act (FERPA) governs AI processing of stude
 
 - **Test-optional admissions**: AI analysis of applicant records may introduce bias
 - **Algorithmic admissions systems**: Under investigation by ED Office for Civil Rights
-- **California**: AI in admissions covered by SB 1047 protections (consequential decisions)
-- **Colorado AI Act**: Educational admissions and evaluations as high-risk AI
+- **Colorado:** Education decisions can trigger [SB 26-189](https://leg.colorado.gov/bills/SB26-189) from **1 January 2027** if its consequential-decision and ADMT conditions are met. Check student privacy, nondiscrimination and accessibility laws separately.
 
 ## 6. Human Resources and Employment AI
 
@@ -272,22 +250,21 @@ The EEOC enforces federal anti-discrimination laws for AI in employment:
 4. **Job-relatedness**: AI assessment must be job-related and consistent with business necessity
 5. **Accommodations**: AI assessments must provide reasonable accommodation
 
-### 6.2 State HR AI Laws
+### 6.2 State and Local Employment Rules
 
-| State | Requirement | Effective |
-|-------|-------------|-----------|
-| **New York** (NYC LL 144) | AI hiring tool bias audit, results published | July 2023 (expanded 2025) |
-| **Illinois** | Notice + consent for AI video interviews | Updated 2025 |
-| **Maryland** | Employment AI bias testing required | 2026 |
-| **Colorado** | High-risk AI in employment covered | 2026 |
-| **California** | SB 1047 covers employment AI | 2026 |
+| Jurisdiction | Requirement | Commencement |
+|--------------|-------------|--------------|
+| **New York City** | [Local Law 144](https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page): covered AEDT prior-year bias audit, publication and advance notice | City enforcement since July 2023 |
+| **Illinois** | [Human Rights Act amendment](https://www.ilga.gov/legislation/PublicActs/View/103-0804): discrimination and notice rules for specified employment AI; check video interview duties separately | 1 January 2026 for the amendment |
+| **Colorado** | [SB 26-189](https://leg.colorado.gov/bills/SB26-189) for qualifying consequential-decision ADMT | 1 January 2027 |
+| **California** | [Civil rights rules](https://calcivilrights.ca.gov/civilrightscouncil/rulemaking-actions/) and separate [SB 947](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB947) restrictions and notice for qualifying workplace decisions | Civil rights rules since 1 October 2025; SB 947 operative 1 July 2027 |
 
 ### 6.3 Worker Surveillance AI
 
 - **National Labor Relations Act (NLRA):** AI surveillance of union activity may be unlawful
 - **State laws**: Connecticut, New York, and California require employer disclosure of AI monitoring
 - **EU**: GDPR Article 22 limits automated decision-making about workers
-- **EU AI Act**: High-risk classification for AI in employment; emotion recognition in workplace is prohibited
+- **EU AI Act:** Certain Annex III employment uses are high-risk; Chapter III Sections 1–3 generally apply to those uses from **2 December 2027**. The separate workplace emotion inference prohibition already applies, with a medical or safety exception. See the [EU deep dive](02-EU-AI-Act-Deep-Dive.md).
 
 ## 7. Insurance AI Regulation
 
@@ -314,7 +291,7 @@ Insurance is primarily state-regulated under the McCarran-Ferguson Act. State in
 - **California**: Proposition 103 — AI ratemaking must demonstrate no unfair discrimination
 - **New York**: DFS Circular Letter 2024 on AI in insurance — governance, bias testing, transparency
 - **Connecticut**: AI in insurance fairness requirements (2025 statute)
-- **Colorado**: Insurance AI covered under Colorado AI Act
+- **Colorado:** [SB 26-189](https://leg.colorado.gov/bills/SB26-189) covers qualifying consequential insurance decisions from **1 January 2027**. Check statutory exceptions for insurers subject to other obligations.
 
 ### 7.2 EU Insurance AI
 
@@ -489,7 +466,7 @@ Across sectors, regulators increasingly hold the organization using AI (not just
 1. **AI in legal services**: Generative AI for legal document creation raises unauthorized practice of law concerns
 2. **AI in clinical trials**: AI-designed drugs and clinical trial protocols — regulatory pathways evolving
 3. **AI in elections**: Regulation of AI-generated political ads (FEC, state laws, EU Code of Practice)
-4. **AI in journalism**: Disclosure requirements for AI-generated news (EU AI Act, various state laws)
+4. **AI in journalism**: EU Article 50(4) applies to AI-generated or manipulated text published to inform the public on a matter of public interest; the editorial exception requires human review or editorial control and editorial responsibility. Check separate provider-side Article 50(2) duties.
 5. **AI in policing**: Facial recognition, predictive policing, body camera AI analytics — civil liberties oversight
 6. **AI in child safety**: COPPA updates for AI toys and education apps
 7. **AI in social media moderation**: Transparency requirements for AI content moderation decisions (EU DSA)

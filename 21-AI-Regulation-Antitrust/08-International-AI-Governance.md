@@ -34,12 +34,12 @@ This document examines the international institutional architecture for AI gover
 |------|-----------|
 | 2016 | Obama White House: "Preparing for the Future of AI" |
 | 2018 | EU AI Strategy; G7 Charlevoix AI focus |
-| 2019 | OECD AI Principles adopted; GPAI launched |
+| 2019 | OECD AI Principles adopted |
+| 2020 | Global Partnership on AI (GPAI) launched |
 | 2021 | UNESCO AI Ethics Recommendation |
-| 2022-2023 | EU AI Act final adoption; generative AI explosion |
 | 2023 | Bletchley Summit; G7 Hiroshima AI Process |
-| 2024 | Council of Europe AI Convention; UN AI Advisory Body |
-| 2025-2026 | Operationalization of multiple frameworks; enforcement begins |
+| 2024 | EU AI Act adopted; Council of Europe Framework Convention opened for signature; UN AI Advisory Body report |
+| 2025–2026 | EU AI Act begins phased application; enacted 2026 Digital Omnibus amends selected dates and rules |
 
 ---
 
@@ -365,13 +365,9 @@ Following the three initial summits, the Bletchley Process has evolved into an o
 
 ### 7.1 Overview
 
-The Council of Europe (CoE) Framework Convention on Artificial Intelligence, Human Rights, Democracy and the Rule of Law — adopted May 17, 2024 — is the first legally binding international treaty on AI.
+The [Council of Europe Framework Convention on Artificial Intelligence, Human Rights, Democracy and the Rule of Law (CETS No. 225)](https://rm.coe.int/1680afae3c) was adopted 17 May 2024 and opened for signature 5 September 2024. It is distinct from the EU's directly applicable AI Act. Whether treaty obligations apply depends on Article 30 and the Party concerned, not signature alone.
 
-**Scope:**
-- Activities within AI system life cycles
-- Applied to both public and private sectors
-- Covers design, development, use, and decommissioning
-- Extraterritorial obligations for convention parties
+Article 3 covers AI lifecycle activities by public authorities and private actors acting on their behalf and requires Parties to address risks and impacts from other private-sector activities through the Convention's principles and obligations or other appropriate measures. Check Party declarations and limits for national security, defence and research.
 
 **Structure:**
 - **Part I**: Definitions and scope
@@ -402,26 +398,17 @@ The Framework Convention and the EU AI Act are complementary but distinct:
 | Dimension | Council of Europe Convention | EU AI Act |
 |-----------|------------------------------|-----------|
 | Legal nature | International treaty | EU regulation |
-| Binding | Yes (upon ratification) | Yes (directly applicable) |
-| Scope | AI lifecycle activities | AI systems placed on EU market |
-| Enforcement | State reporting + ECtHR | National regulators + fines |
-| Membership | 46 CoE members + non-members | EU member states |
-| Sanctions | Diplomatic pressure, state-to-state | Financial penalties up to €35M |
+| Binding | For relevant Parties when in force under Article 30 | Directly applicable on the amended phased dates |
+| Scope | Lifecycle activities within Article 3 | EU-market AI systems and GPAI models, EU deployers and other Article 2 cases |
+| Supervision | Conference of the Parties and domestic implementation and oversight | National authorities and AI Office/Commission by remit |
+| Participation | Eligible Council of Europe members, non-members and the EU | EU Member States and covered actors, including some outside the EU |
+| Enforcement tools | Depends on treaty mechanisms and national implementation | AI Act fines and other regulatory measures |
 
 ### 7.4 Ratification and Implementation (2025-2026)
 
-**Signature and ratification:**
-- Open for signature September 2024
-- EU signed as an organization
-- UK signed despite post-Brexit status
-- US could sign as non-member (observer status in CoE)
-- Entry into force: 3 months after 5 ratifications (expected late 2025/early 2026)
+Under Article 30, entry into force is the first day of the month after three months have elapsed from the date on which five signatories, including at least three Council of Europe member states, express consent to be bound. Later Parties have their own commencement rule. Use the [Treaty Office status chart](https://www.coe.int/en/web/conventions/full-list?module=signatures-by-treaty&treatynum=225) for current deposits; a date forecast is not an entry-into-force notice. See [the EU deep dive](02-EU-AI-Act-Deep-Dive.md) for the separate statutory timeline.
 
-**Implementation challenges:**
-- Parties must transpose into national law
-- Monitoring mechanism (Conference of Parties) to be established
-- Advisory body for technical guidance
-- Adaptive mechanism for technological change
+The [Council of Europe's current summary](https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence) listed 21 signatories and two ratifications at the December 2026 review: the EU [in May](https://www.coe.int/en/web/artificial-intelligence/-/framework-convention-marks-two-years-anniversary-conference-to-advance-trustworthy-ai) and Bosnia and Herzegovina [on 28 October](https://www.coe.int/en/web/conventions/october). That did not meet the Article 30 threshold.
 
 ---
 
@@ -753,7 +740,7 @@ The alternative to effective international AI governance is a fragmented landsca
 - G7 Hiroshima AI Process Documents (2023-2025)
 - UN AI Advisory Body Final Report (2024)
 - Bletchley Declaration (2023), Seoul Declaration (2024), Paris Declaration (2025)
-- Council of Europe Framework Convention on AI (2024)
+- [Council of Europe Framework Convention text](https://rm.coe.int/1680afae3c) and [Treaty Office status](https://www.coe.int/en/web/conventions/full-list?module=signatures-by-treaty&treatynum=225)
 - ISO/IEC 42001:2023 Standard
 - UNESCO Recommendation on AI Ethics (2021)
 - NIST AI RMF (2023, 2024 update)
@@ -765,6 +752,6 @@ The alternative to effective international AI governance is a fragmented landsca
 
 ---
 **See also:**
-- [AI Agent Financial Governance and Cost Control: The Complete Guide](41-AI-Cost-Optimization-and-Enterprise-ROI/59-AI-Agent-Financial-Governance-and-Cost-Control/01-Overview.md)
-- [06 — AI Code Governance, Trust, and Quality Assurance](33-AI-Native-Software-Development/06-AI-Code-Governance-Trust-and-Quality.md)
-- [AI Governance, Regulation, and Policy](07-Emerging/03-AI-Governance.md)
+- [AI Agent Financial Governance and Cost Control](../41-AI-Cost-Optimization-and-Enterprise-ROI/59-AI-Agent-Financial-Governance-and-Cost-Control/01-Overview.md)
+- [AI Code Governance, Trust, and Quality Assurance](../33-AI-Native-Software-Development/06-AI-Code-Governance-Trust-and-Quality.md)
+- [AI Governance, Regulation, and Policy](../07-Emerging/03-AI-Governance.md)

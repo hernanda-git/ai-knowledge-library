@@ -1,6 +1,6 @@
 # AI Data Provenance and Content Authenticity
 
-> As AI-generated content floods the internet at unprecedented scale, establishing trustworthy provenance chains and content authenticity has become one of the most critical challenges in the AI ecosystem. From invisible watermarks in ChatGPT images to C2PA standards for media, the fight for truth in the age of synthetic content is reshaping how we create, distribute, and verify digital media.
+> Digital provenance documents who signed an assertion about an asset and whether that assertion remains bound to the asset. It does not establish that the depicted event is true.
 
 ---
 
@@ -8,15 +8,11 @@
 
 ### 1.1 Scale of the Problem
 
-By mid-2026, AI-generated content has become indistinguishable from human-created content across multiple modalities:
+There is no reliable single fraction of AI-generated material across the web, image libraries, short-form video, podcasts, or source code. A prevalence estimate is meaningful only with a defined population, sample window, detection method, and error rate. Human or automated guesses about an asset's origin are not a substitute for verifiable provenance.
 
-| Modality | Scale | Detection Difficulty |
-|----------|-------|---------------------|
-| Text (LLM-generated) | ~40% of web content | Near-impossible without watermarking |
-| Images (Diffusion models) | ~60% of new online images | High — visual quality exceeds human detection |
-| Video (Sora, Runway, etc.) | ~25% of short-form video | Very high — temporal consistency achieved |
-| Audio/Voice Cloning | ~30% of podcast/voice content | Extremely high — voice cloning indistinguishable |
-| Code (Copilot, Cursor) | ~50% of new open-source commits | Difficult without provenance metadata |
+The [C2PA 2.5 technical specification](https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html) was published in October 2026. Validate the manifest, its binding to the asset, and signer trust separately. Show absence, invalidity, and valid provenance as different states: no manifest does not mean generated or fake, and a valid manifest does not make a claim independently true. Check what survives upload, transcode, export, and re-download in the actual distribution path. Keep jurisdiction-specific disclosure obligations separate from the choice of technical format.
+
+Version 2.5 expands live-media support and adds embedding and binding rules for formats including ONNX and SafeTensors. For model artifacts, preserve and verify provenance when copying them between registries or converting formats; the manifest does not replace reviewing the model license or testing the artifact.
 
 ### 1.2 Why Provenance Matters
 

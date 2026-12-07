@@ -1,37 +1,18 @@
-# Top Demand — Current Date: June 2026
+# AI Skills Demand — Evidence and Study Topics
 
-Tracking the most in-demand AI skills, tools, frameworks, and roles as of the current date. This directory is a living snapshot of what the market actively needs right now.
+## Market evidence
 
-**Current high-demand areas (June 2026):**
-- AI Agent Development & Orchestration
-- MCP / ACP Protocol Implementation
-- Multimodal AI Integration
-- AI Safety & Alignment Engineering
-- RAG & Advanced Retrieval Systems
-- Fine-Tuning & Custom Model Deployment
-- AI Governance & Compliance
-- Edge AI & On-Device Inference
-- AI-Powered Automation
-- Real-Time AI Systems
-- **Agentic Code Generation (2026 Frontier)** — see `16-AI-Code-Generation-2026-Frontier.md`
+[Lightcast's October 2026 update](https://lightcast.io/resources/blog/tracking-ai-workforce-trends-october-2026-update), based on postings through H1 2026, counts a posting when it mentions at least one skill in its AI taxonomy. It found the US share of postings mentioning AI skills grew 60% relative to 2025, reaching nearly 3%. Its figures measure postings that mention skills, not hires, adoption, or a ranking of particular tools. Its experience-level analysis also found AI skills were mentioned more frequently in roles requiring five or more years than in junior roles.
 
-**Documents in this category (16):**
-- 01 Current Trends (this file)
-- 02 AI Agent Development
-- 03 MCP / ACP Protocols
-- 04 Multimodal AI
-- 05 AI Safety & Alignment
-- 06 RAG & Retrieval Systems
-- 07 Fine-Tuning & Custom Models
-- 08 Edge AI & Inference
-- 09 AI Automation
-- 10 AI Governance & Compliance
-- 11 Real-Time AI Systems
-- 12 AI Coding Assistants Ecosystem
-- 12 Prompt Caching & Cost Optimization
-- 13 Human-in-the-Loop Systems
-- 14 Synthetic Data Generation Deep-Dive
-- 15 AI Energy, Sustainability & Compute (2026)
-- 16 AI Code Generation 2026 Frontier ← **NEW June 24, 2026**
+[Indeed Hiring Lab's Q3 US tech update](https://hiringlab.indeed.com/2026/11/12/2026-q3-us-tech-labor-market-update/) found its tech posting categories were all up year over year through October 23, but below their early-2020 levels. That tracks a different population and a different time window; it does not establish AI as the cause of the increases. To use either source for career planning, compare postings in your own region and seniority band and separate skill mention share from the number of openings.
 
-*Note: This section should be reviewed regularly as demand shifts rapidly.*
+## Study topics
+
+The library covers these complementary skills; this is not a labor-market ranking.
+
+- [Agent development](02-AI-Agent-Development.md) and [interoperability](03-MCP-ACP-Protocols.md)
+- [Multimodal AI](04-Multimodal-AI.md), [retrieval](06-RAG-Retrieval-Systems.md), and [custom models](07-Fine-Tuning-Custom-Models.md)
+- [Evaluation](../69-AI-Evaluation-and-LLM-Testing/01-Overview.md), [safety](05-AI-Safety-Alignment.md), and [governance](10-AI-Governance-Compliance.md)
+- [Edge inference](08-Edge-AI-Inference.md), [automation](09-AI-Automation.md), and [real-time systems](11-Real-Time-AI-Systems.md)
+
+**See also:** [complete document index](../INDEX.md), [December 2026 refresh](../08-Reference/04-December-2026-Refresh.md).

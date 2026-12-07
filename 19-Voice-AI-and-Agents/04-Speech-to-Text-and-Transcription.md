@@ -2,7 +2,9 @@
 
 ## 4.1 Introduction to Speech Recognition
 
-Speech-to-text (STT), also known as Automatic Speech Recognition (ASR), is the technology that converts spoken language into written text. Modern STT systems leverage deep neural networks to achieve human-level accuracy on clean speech and dramatically improved robustness in noisy environments. This document provides comprehensive technical coverage of STT models, providers, architectures, and integration patterns.
+Speech-to-text (STT), also called automatic speech recognition (ASR), converts spoken language into written text. Compare systems on representative audio: error rates depend on the language, speakers, acoustics, hardware, and scoring rules.
+
+**Hosted API update:** OpenAI [schedules `whisper-1` and several hosted transcription IDs to shut down February 26, 2027](https://developers.openai.com/api/docs/deprecations). See its guidance for [live captions](https://developers.openai.com/api/docs/guides/realtime-transcription) or [recorded files](https://developers.openai.com/api/docs/guides/speech-to-text). This does not retire the downloadable Whisper models or change a self-hosted endpoint.
 
 ### 4.1.1 ASR Technology Evolution
 

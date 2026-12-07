@@ -26,7 +26,7 @@ CATEGORIES = {
     "02-LLMs": {"id": "llms", "icon": "🧠", "title": "LLMs", "color": "#22c55e",
                 "desc": "Transformer, Model Families, Tokenization, Quantization, NLP"},
     "03-Agents": {"id": "agents", "icon": "🤖", "title": "Agents", "color": "#a855f7",
-                  "desc": "Agent Architectures, Multi-Agent, Frameworks, MCP/ACP, Tools"},
+                  "desc": "Agent Architectures, Multi-Agent, Frameworks, MCP/A2A/ACP, Tools"},
     "04-RAG": {"id": "rag", "icon": "🔍", "title": "RAG", "color": "#06b6d4",
                "desc": "RAG Architectures, Advanced RAG, Vector Databases"},
     "05-Enterprise": {"id": "enterprise", "icon": "🏭", "title": "Enterprise", "color": "#f59e0b",
@@ -283,7 +283,7 @@ def gen_home(all_docs):
     pathways = [
         ("🧠", "rgba(99,102,241,0.15)", "ML Engineer", "Math → ML Foundations → Deep Learning → Training", "/foundations/"),
         ("🔧", "rgba(34,197,94,0.1)", "LLM Engineer", "Transformer → Model Families → Tokenization → Quantization → Prompt Engineering", "/llms/"),
-        ("🤖", "rgba(168,85,247,0.1)", "Agent Developer", "Agent Architectures → MCP/ACP → Multi-Agent → Agentic Frameworks → SOUL/SKILL", "/agents/"),
+        ("🤖", "rgba(168,85,247,0.1)", "Agent Developer", "Agent Architectures → MCP, A2A, and ACP → Multi-Agent → Agentic Frameworks → Agent Skills", "/agents/"),
         ("📚", "rgba(6,182,212,0.1)", "RAG Specialist", "RAG Architectures → Advanced RAG → Vector Databases", "/rag/"),
         ("🏭", "rgba(245,158,11,0.1)", "Enterprise Architect", "Enterprise Deployment → Fine-Tuning → AI Infrastructure", "/enterprise/"),
         ("🚀", "rgba(234,179,8,0.1)", "AI Researcher", "Diffusion → Multimodal → Interpretability → Safety → Emerging Research → Papers", "/advanced/"),
@@ -300,8 +300,8 @@ def gen_home(all_docs):
     page += f'''<div style="max-width:1100px;margin:0 auto;padding:80px 32px 60px">
 <div class="hero">
 <div class="t">AI Library of Alexandria</div>
-<h1>Complete AI Study — <span class="hl">{total_docs} Documents</span></h1>
-<p>A unified, cross-referenced knowledge base covering the entire AI stack — from mathematical foundations and deep learning through LLMs, agents, RAG, enterprise deployment, multimodal AI, safety, interpretability, and the future roadmap.</p>
+<h1>AI Knowledge Library Portal</h1>
+<p>Selected articles from the core categories. <a href="https://github.com/hernanda-git/ai-knowledge-library/blob/main/INDEX.md">Browse the complete document index</a>.</p>
 <div class="stats">
 <div class="stat"><div class="n" style="color:#818cf8">{total_docs}</div><div class="l">Documents</div></div>
 <div class="stat"><div class="n" style="color:#22c55e">{total_lines:,}</div><div class="l">Total Lines</div></div>
@@ -314,7 +314,7 @@ def gen_home(all_docs):
 <div class="card" style="margin-top:32px"><h2>📊 Library Statistics</h2>
 <div class="tw"><table><thead><tr><th>Category</th><th>Docs</th><th>Lines</th><th>Key Topics</th></tr></thead>
 <tbody>{rows}</tbody></table></div></div>
-{gen_footer(f"{total_docs} Documents · {total_lines:,} Lines · Auto-enriching every 12 hours")}
+{gen_footer(f"{total_docs} Documents · {total_lines:,} Lines")}
 </div>'''
     page += '</body></html>'
     return page

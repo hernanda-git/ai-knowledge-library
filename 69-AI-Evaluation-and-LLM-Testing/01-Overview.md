@@ -15,6 +15,16 @@ Evaluation is the discipline that closes this gap. It answers questions like:
 
 Without evals, teams "vibe-check" changes — a manual, unrepeatable process that collapses as systems grow. With evals, iteration becomes a measurable, compounding loop.
 
+## December 2026: Comparing agent results
+
+[SWE-bench Pro V2](https://labs.scale.com/blog/swe-bench-pro-v2) revised the public tasks and their grading environments, grades submitted changes in a clean environment, and restricts network access during the run. Those controls reduce leakage during evaluation; they do not erase possible training exposure. Do not compare a V2 public or Hard score directly with a V1, private, or Verified score.
+
+[METR's November update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) adds harder Time Horizon 2 tasks, including some that need judgment rather than simple automated grading. A 50% time horizon is the estimated duration of tasks for a human reference at which the evaluated system scores 50% success under the study setup. It is not the agent's wall-clock runtime or the duration it can work reliably on an arbitrary job. Many of the newer human-duration baselines were estimated; report the task suite, scaffold and uncertainty alongside the headline.
+
+For a release decision, run the incumbent and candidate on the same held-out tasks with the same tools, permissions, budgets, and scoring rules. Track completion, review or handoff, severe errors, p95 latency, and cost per successful task. Treat authorization or data-handling violations as independent release blockers, not as errors that a higher average score can offset.
+
+OpenAI's [deprecation schedule](https://developers.openai.com/api/docs/deprecations#past-deprecations) lists the hosted Evals API and dashboard as shut down on November 30, 2026. Keep eval datasets and rubrics under your own version control; the provider points to [Promptfoo integration guidance](https://developers.openai.com/api/docs/guides/evals) for new eval workflows.
+
 ## The Core Mental Model
 
 ```

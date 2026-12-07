@@ -1,16 +1,18 @@
 # 04 — China AI Governance: State Control, Content Regulation, and Technological Sovereignty
 
+**Legal status checked 7 December 2026.** The English descriptions below are explanatory; use the official Chinese text and applicable local instructions for decisions. This is not legal advice.
+
 ## 1. Introduction: The Chinese AI Governance Model
 
 China's approach to AI governance is fundamentally distinct from both the EU's rights-based framework and the US's market-led, sectoral approach. The Chinese model is characterized by: (1) top-down state control directed by the Chinese Communist Party (CCP), (2) emphasis on social stability and ideological conformity, (3) aggressive promotion of domestic AI capabilities as a matter of national security, and (4) a rapidly evolving regulatory framework that accumulates rules across multiple agencies.
 
-As of 2026, China has developed one of the world's most extensive AI regulatory systems — arguably broader in scope than the EU AI Act when algorithm registration, content controls, data localization, and platform regulation are combined. However, enforcement priorities differ: China focuses heavily on content control and national security, while permitting (and even encouraging) AI development in areas that advance state interests.
+China regulates several overlapping service types through binding measures, alongside data, cybersecurity and sectoral law. Market-facing generative AI, deep synthesis, algorithmic recommendation and sustained human-like emotional interaction have distinct triggers; they are not a single universal licensing regime.
 
 ### 1.1 Governance Philosophy
 
 The Chinese AI governance framework rests on five pillars:
 
-1. **Socialist core values** (社会主义核心价值观): All AI systems must operate within CCP-approved ideological boundaries. This is enforced through content filters, training data requirements, and mandatory security reviews.
+1. **Socialist core values** (社会主义核心价值观): Content and conduct obligations appear in the instruments regulating covered services, including the Generative AI Interim Measures.
 2. **National security primacy**: AI is a strategic technology for economic competition and military modernization. Regulation supports national AI champions and restricts foreign access to Chinese AI markets and data.
 3. **Social stability and state control**: AI that could threaten social order (information manipulation, mass surveillance by non-state actors, autonomous systems) faces tight restrictions. The state reserves expansive surveillance powers.
 4. **Technological sovereignty**: Reducing dependence on foreign AI hardware (especially NVIDIA GPUs) is a strategic imperative. Domestic alternatives (Huawei Ascend, Cambricon, Biren) are subsidized and mandated for sensitive applications.
@@ -39,287 +41,71 @@ China's AI regulation has developed through cumulative layers of regulation sinc
 
 ### 2.1 Algorithm Regulation Provisions (2022)
 
-**Full title**: Internet Information Service Algorithmic Recommendation Management Provisions
-**Effective**: March 1, 2022
-**Issued by**: CAC, MIIT, Ministry of Public Security, SAMR
+The [Internet Information Service Algorithmic Recommendation Management Provisions](https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm) apply from **1 March 2022** to covered internet information services in China using technologies such as generation and synthesis, personalised feeds, ranking, search and scheduling.
 
-**Scope**: All internet platforms in China using algorithmic recommendation technology (news feeds, search results, video recommendations, content ranking)
-
-**Key requirements:**
-
-1. **Algorithm registration**: Platforms must register their recommendation algorithms with the CAC, disclosing:
-   - Algorithm basic principles and mechanisms
-   - Intent and purpose of algorithm use
-   - Main operating mechanisms
-   - Parameters and data used
-   - Measures to prevent addiction, discrimination, and improper spread of information
-   - Contact information for responsible persons
-
-2. **Transparency**: Users must be informed when algorithms are used to recommend content; option to disable algorithmic recommendations
-
-3. **Explainability**: Users have the right to request explanation of algorithmic decisions affecting them
-
-4. **Non-discrimination**: Algorithms must not discriminate on basis of age, gender, race, religion, or other protected characteristics
-
-5. **Content control obligations**: Algorithms must not recommend content that violates laws, endangers national security, undermines national unity, promotes terrorism, or spreads obscenity
-
-6. **User labeling and profiling restrictions**: Restrictions on algorithmic user profiling for minors, elderly users, and vulnerable groups
-
-7. **News algorithm governance**: Algorithms are prohibited from "fabricating or tampering" with news content; special rules for algorithmic news recommendation
-
-8. **Addiction prevention**: Algorithms must include mechanisms to prevent user addiction (e.g., time limits, intervention prompts)
-
-**Enforcement:**
-- Failure to register: Warning, order to correct, fines up to ¥30,000 (for individuals) to ¥100,000 (for organizations)
-- Egregious violations: Suspension of algorithm, business suspension, license revocation
-- Public disclosure of registered algorithms (partial list maintained by CAC)
+- Articles 16–17 require prominent notice, appropriate publication of basic principles and operation, a non-personalised option or convenient switch-off, and controls over profile labels. Providers must explain uses that materially affect user rights as required by law.
+- Other duties address content governance, safeguards for minors and older people, platform labour scheduling, and unfair differential treatment in consumer transactions.
+- **Filing is not universal.** Articles 24 and 27 require filing and security assessment for providers with **public opinion attributes or social mobilisation capacity**. For covered recommendation services, initial filing is due within 10 working days of starting service; changes within 10 working days and cancellation within 20 working days of termination. Verify any additional service-specific launch or assessment requirements.
 
 ### 2.2 Deep Synthesis Provisions (2023)
 
-**Full title**: Provisions on the Administration of Deep Synthesis in Internet-based Information Services
-**Effective**: January 10, 2023
-**Issued by**: CAC, MIIT, Ministry of Public Security
+The [Deep Synthesis Provisions](https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm) apply from **10 January 2023** to covered internet information services in China. They distinguish service providers, technical support providers, users and app-distribution platforms.
 
-**Scope**: Providers of deep synthesis services (AI that generates or manipulates images, video, audio, or text to create realistic content) including:
-- Text-to-image, text-to-video generation
-- Voice cloning, speech synthesis
-- Face swapping, deepfake video
-- AI-generated virtual avatars
-- AI content editing tools
-
-**Key requirements:**
-
-1. **Mandatory labeling (水印)**: All AI-generated content must be explicitly labeled as AI-generated:
-   - Realistic image/video generated by AI must be labeled with prominent watermark
-   - Voice clones must contain audible identification
-   - Metadata must include generation source information
-   - Labels must be visible, identifiable, and not easily removed
-
-2. **Content moderation**: Deep synthesis service providers must:
-   - Establish content management systems
-   - Monitor content for prohibited material (illegal, harmful, violates socialist core values, endangers national security)
-   - Implement real-time filtering mechanisms
-   - Maintain content review records for at least 3 months
-
-3. **Training data compliance**: Training data must:
-   - Comply with laws and regulations
-   - Not contain prohibited content
-   - Protect intellectual property of third parties
-   - Respect personal privacy and data rights
-   - Be labeled for content quality
-
-4. **User management**: Providers must:
-   - Verify user identity (real-name registration)
-   - Obtain explicit user consent before using content for AI training
-   - Provide user complaint and reporting mechanisms
-   - Record user operations for at least 3 months
-
-5. **Algorithm transparency**: Deep synthesis algorithms must:
-   - Be registered with the CAC (same registration system as Algorithm Provisions)
-   - Disclose algorithmic principles, purpose, and operation mechanisms
-   - Undergo security assessment before public launch
-
-6. **Prohibited uses**: Deep synthesis must not be used for:
-   - Creating or spreading fake news
-   - Fraud or deception (impersonation)
-   - Creating non-consensual intimate images
-   - Defamation or harassment
-   - Election interference
-   - Any other illegal activities
-
-7. **Special rules for virtual avatars**: Providers of AI virtual avatar services (digital humans) must:
-   - Label them as virtual at all times
-   - Maintain human oversight of AI avatar interactions
-   - Ensure avatars do not impersonate real individuals
-
-**Enforcement:**
-- Failure to label AI content: ¥10,000 - ¥100,000 fines
-- Content violation: Content removal, suspension, license revocation
-- Personal information violations: Up to ¥50 million or 5% of annual revenue (under PIPL)
-- Criminal penalties for deep fake fraud (imprisonment under Criminal Law)
+- Service providers must manage content, handle complaints, apply applicable real-identity authentication and not offer information publishing to unauthenticated users. Providers and technical supporters must manage training data and prompt users to inform affected persons and obtain separate consent when editing biometric information such as face or voice.
+- Articles 16–17 distinguish technical marks from conspicuous labels for outputs covered by the confusion or misidentification rule. Apply the additional 2025 marking rules in [section 2.5](#25-ai-generated-and-synthetic-content-marking-2025).
+- Article 19 sets filing duties for service providers with public opinion or social mobilisation capacity and requires technical supporters to follow the corresponding filing provisions. Article 20 requires security assessments for covered new products, applications or features. Check the separate Article 15 assessment for certain biometric or sensitive synthesis tools and Article 13 app-store verification duties.
 
 ### 2.3 Generative AI Interim Measures (2023)
 
-**Full title**: Interim Measures for the Management of Generative Artificial Intelligence Services
-**Effective**: August 15, 2023
-**Issued by**: CAC, MIIT, Ministry of Public Security, MOST, SAMR
+The [Interim Measures for the Management of Generative AI Services](https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm), issued by CAC and six other agencies, apply from **15 August 2023**. Article 2 covers provision of generative AI services to the public in mainland China; internal R&D and applications not offered to that public are outside these Measures, not necessarily outside other laws. Article 22 includes API-based provision, and Article 20 separately addresses noncompliant services from abroad.
 
-**Scope**: All generative AI services provided to the public in China (both domestic developers and foreign companies). Covers:
-- Large language models (text generation)
-- Text-to-image, text-to-video generation
-- Code generation
-- Music/audio generation
-- Multimodal generative AI
-
-**Does NOT apply to**: AI developed for internal R&D use (not provided to public); overseas companies whose services are not available in China
-
-**Key requirements:**
-
-1. **Content compliance (Article 4)** : Generated content must:
-   - Adhere to socialist core values
-   - Not incite subversion of state power, overthrow of socialist system
-   - Not harm national honor or interests
-   - Not split the country or undermine national unity
-   - Not advocate terrorism or extremism
-   - Not promote ethnic hatred or discrimination
-   - Not spread obscenity, gambling, violence, or crime
-   - Not harass or defame others
-   - Not violate IP rights or privacy
-
-2. **Training data requirements (Article 7)** :
-   - Must use legal and compliant data sources
-   - Must not contain discriminatory content
-   - Must respect IP rights (no unauthorized copyrighted data)
-   - Must implement data filtering and annotation measures
-   - Must protect personal information (PIPL compliance)
-   - Data quality control measures required
-
-3. **Algorithm security review (Article 17)** : Generative AI services must:
-   - Undergo **security assessment** before public launch (CAC review process)
-   - Submit algorithm registration (same system as Algorithm Provisions)
-   - Pass evaluation on safety, bias, content moderation capability
-   - Assessment covers: content safety, data security, personal information protection
-
-4. **Transparency and labeling (Article 12)** :
-   - Clearly mark AI-generated content (visible labels)
-   - Users must be informed they are interacting with AI
-   - Service terms must explain AI capabilities, limitations
-
-5. **User protection (Articles 9-11)** :
-   - Real-name user registration required
-   - Minors: Age-appropriate content filtering, usage time limits
-   - User complaint mechanism for generated content issues
-   - User right to refuse AI training on their data (opt-out)
-
-6. **Provider responsibilities (Articles 14-16)** :
-   - Designate responsible persons for content safety
-   - Establish user complaint mechanisms
-   - Cooperate with regulatory investigations
-   - Maintain service logs for at least 6 months
-   - Implement user identity verification measures
-   - Report security incidents within 24 hours
-
-7. **Model updates**: Material model updates require re-assessment
-
-**Enforcement:**
-- Regulatory authorities can order suspension of services for non-compliance
-- Revocation of algorithm registration for serious violations
-- Fines under relevant laws (PIPL, DSL, Cybersecurity Law)
-- Blacklisting of non-compliant providers
-- Criminal liability for content violations
-
-**Practical implications (2026):**
-- All major Chinese LLMs (Baidu ERNIE Bot, Alibaba Tongyi Qianwen, Tencent Hunyuan, ByteDance Doubao) have passed CAC security assessment
-- Foreign AI models (ChatGPT, Claude, Gemini) generally not available in China without local partner and assessment
-- Open-source models (Llama, Mistral, DeepSeek) are legal but deployment with public-facing services requires compliance
-- Real-name registration requirement has reduced anonymity in AI chat services
-- Training data compliance has led to caution about using Western-sourced data
+- **Articles 4, 7–8:** Govern outputs and conduct; use lawfully sourced data and base models, respect intellectual property, use a lawful basis for personal information, and document data quality and annotation practices.
+- **Articles 9–15:** Address service agreements, guidance on suitable users and uses, minors' overdependence, personal information rights, labelling, unlawful content or use, and complaint handling. Do not infer a universal six-month retention or 24-hour incident reporting clock from these Measures.
+- **Article 17:** A service with public opinion attributes or social mobilisation capacity must carry out security assessment and algorithm filing, change and cancellation procedures. The CAC also distinguishes filings from local registration of applications or features directly using an already filed model; see [section 3](#3-algorithm-filing-and-service-registration).
+- **Article 23:** An administrative licence is required where another law or administrative regulation requires it, not for every generative AI service by virtue of these Measures.
 
 ### 2.4 Data-Related Regulation Affecting AI
 
-**Personal Information Protection Law (PIPL) — 2021:**
-- **Consent**: AI training on personal data requires separate, explicit consent (Article 14)
-- **Data minimization**: Training data collection must be limited to what is necessary
-- **Cross-border transfer**: PIPL Chapter III restricts transfer of personal data abroad:
-  - Security assessment by CAC for critical data and large volumes
-  - Standard contractual clauses (SCCs) for routine transfers
-  - Certification mechanism for some cases
-  - Data localization requirement for critical information infrastructure (CII) operators
-- **Impact on AI**: Training AI on Chinese user data with foreign servers is highly restricted; domestic training infrastructure required
-- **Automated decision-making rights**: Article 24 — individuals can request explanation of automated decisions and reject solely automated decision-making with significant impact
+The Personal Information Protection Law (PIPL) governs personal information, including lawful processing grounds and rights relating to significant automated decisions (Article 24). Check the basis for training or inference and whether separate consent and a personal information protection impact assessment are required. The Data Security Law and Cybersecurity Law create additional duties according to data classification, infrastructure and activity. For export of data, see [section 7](#7-data-localization-and-cross-border-data-transfer); do not infer mandatory domestic training or hosting solely because some data concerns people in China.
 
-**Data Security Law (DSL) — 2021:**
-- Data classification system (core, important, general)
-- Security reviews for data processing affecting national security
-- Cross-border data transfer restrictions for "important data"
-- AI training data that could affect national security falls under DSL restrictions
-- Data export controls on AI training datasets
+The [Cybersecurity Law amendment](https://www.cac.gov.cn/2025-10/29/c_1763461514768457.htm) applies from **1 January 2026**. New Article 20 sets state support for AI development, infrastructure and cybersecurity use, alongside AI ethics, risk monitoring and oversight. The amendment also revises several enforcement provisions. Article 20 does not itself create a universal AI registration or premarket approval requirement.
 
-**Cybersecurity Law (CSL) — 2017, amended 2021:**
-- Critical Information Infrastructure (CII) protections for major AI platforms
-- Data localization for CII operators
-- Network security review for CII procurement (affects AI hardware procurement)
-- Content control obligations for AI platform operators
+### 2.5 AI-Generated and Synthetic Content Marking (2025)
 
-## 3. Algorithm Registration System: Technical Deep Dive
+The [AI-Generated and Synthetic Content Labelling Measures](https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm) and mandatory national standard [GB 45438-2025](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F32EA2A561F1886CD8D606513512D547) have applied since **1 September 2025**. They address text, image, audio, video, virtual scenes and other in-scope media. Distinguish the following roles:
 
-China's algorithm registration system (算法备案) is a unique feature of AI governance. It requires AI service providers to submit detailed technical documentation to the CAC.
+| Role | Evidence to retain |
+|---|---|
+| Generation or synthesis service provider | Examples of applicable visible or audible labels on the interface and on downloads, copies and exports; inspect implicit file metadata for the generated-content attribute, provider identifier and content identifier. Article 9 allows omission of the explicit label in a narrow agreed workflow, with user labelling responsibilities and at least six months of relevant logs. |
+| Online content distribution service | Test how metadata, user declarations and visible marks or other traces lead to the required display and metadata. Keep records of how the platform enables publisher declarations and adds its own identifiers. |
+| App distribution platform and publishers | Keep app review and provider labelling materials; users publishing generated content must declare it and use the platform labelling feature. Malicious removal, alteration, fabrication or concealment of required labels is prohibited. |
 
-### 3.1 Registration Process
+### 2.6 Human-Like Interactive AI Services (2026)
 
-**Step 1**: Provider registers on CAC algorithm registration portal
-**Step 2**: Submit technical documents:
-- Algorithm name, version, type
-- Algorithm core principles (mathematical/logical description)
-- Algorithm purpose and application scenarios
-- Training data sources and processing methods (for generative AI)
-- Algorithm parameter count, architecture, training methodology
-- Security self-assessment report
-- Content moderation mechanism description
-- User protection measures
-- Data protection measures
-- Human oversight measures
+[Interim Measures on Human-Like AI Interactive Services, Order No. 21](https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html), issued 10 April 2026 and **in force since 15 July 2026**, apply to public-facing services in mainland China that simulate human personality, thinking or communication styles for **sustained emotional interaction**, such as companionship or emotional support. Ordinary customer service, Q&A, work assistants, education or research without sustained emotional interaction are outside this instrument, but may be subject to other measures.
 
-**Step 3**: CAC review (30-90 days for initial review)
-**Step 4**: Registration number assigned; public listing in partial register
-**Step 5**: Annual updates required; material changes require re-registration
+- **Provider safeguards:** AI identity disclosure, accessible exit, reminders for prolonged use and excessive dependency, crisis intervention, privacy controls, complaints, and protection of minors and older users. Covered providers must not offer virtual intimate relationships to minors; other covered services for children under 14 require guardian consent. Protect sensitive interaction data and assess any proposed use for training under Article 16.
+- **Assessment and filing:** Article 22 requires a safety assessment and reporting to the provincial cyberspace authority for triggers including launch or feature addition, significant technology changes, user thresholds, or material public/security risks. Articles 25–27 cover app-store checks, provider filing/change/cancellation and annual regulator verification. These obligations are not merely a proposal and are not identical to the general public-opinion filing trigger.
 
-### 3.2 Registration Categories
+## 3. Algorithm Filing and Service Registration
 
-The CAC maintains separate registration tracks for different algorithm types:
+Use the CAC's [9 November 2026 transition notice](https://www.cac.gov.cn/2026-11/09/c_1795978604463007.htm) for the current [unified filing portal](https://beian.cac.gov.cn/). It replaced the former algorithm and blockchain filing systems and covers generative AI, algorithms, deep synthesis and blockchain. One entry point does not make the substantive triggers the same.
 
-| Category | Example Algorithms | Review Focus |
-|----------|-------------------|--------------|
-| Algorithmic recommendation | News feed, content recommendation, product ranking | Manipulation prevention, user autonomy |
-| Deep synthesis | AI image/video generation, voice cloning, face swap | Content labeling, abuse prevention |
-| Generative AI | LLMs, text-to-image, code generation | Content safety, training data compliance |
-| Algorithmic information push | Targeted ads, push notifications | User profiling, addiction prevention |
-| Search algorithm ranking | Search engine results, app store ranking | Fairness, manipulation prevention |
+### 3.1 Select the Filing, Registration or Assessment Route
 
-### 3.3 Compliance Challenges (2026)
+1. **Identify the regulated service and operator.** Document the delivered feature, public accessibility, geography, provider and technical support roles, upstream model and any public opinion or social mobilisation capacity. Check the companion-service triggers separately.
+2. **Distinguish national filing and local registration.** In its [20 November 2026 notice](https://www.cac.gov.cn/2026-11/20/c_1796918603542950.htm), the CAC describes filings for covered generative AI services and local registration for applications or features directly calling an already-filed model via API or other means. Confirm the applicable route with the local cyberspace authority; upstream filing is not a blanket substitute for a downstream obligation.
+3. **Record evidence and display identifiers.** Keep the scope memo, submitted materials (including applicable self-assessment and labelling evidence), acknowledgement and required public listing. The CAC notice says launched applications or features should prominently identify the model and filing number or launch number. Track changes or termination and any new assessment trigger.
 
-- **Technical documentation burden**: Detailed disclosure of algorithm architecture
-- **Trade secret concerns**: Registration disclosure may expose proprietary techniques
-- **Review delays**: CAC review times can delay product launches
-- **Model update burden**: Each model update requiring re-registration slows iteration
-- **Multi-model companies**: Firms with multiple AI systems face cumulative registration requirements
+### 3.2 Distinguish Filing from Permission
 
-## 4. Draft AI Law (2024-2026)
+Filing/registration (备案/登记), security assessment (安全评估) and administrative licensing (行政许可) are distinct. Do not use a single approval label or extrapolate one universal review time or annual renewal requirement. For example, Article 25 of the Recommendation Provisions specifies handling within 30 working days of receiving materials, while the human-like service rules provide for annual regulator verification.
 
-The Chinese government has been developing a comprehensive AI Law (人工智能法) to consolidate and replace the piecemeal regulatory framework.
+## 4. Legislative Pipeline: Comprehensive AI Law and Other Proposals
 
-### 4.1 Key Provisions (as of latest draft, early 2026)
-
-**Scope**: All AI research, development, and application activities within China (and extraterritorial where activities affect Chinese interests)
-
-**Structure (8 chapters, ~80 articles):**
-1. General Provisions: Purpose, scope, principles
-2. AI Development: National AI strategy, R&D support, talent development
-3. AI Governance: Risk classification, safety requirements, transparency
-4. AI Industry: Market access, competition, standards
-5. AI Security: Critical AI infrastructure, data security, cybersecurity
-6. AI Supervision: Regulatory system, enforcement, penalties
-7. International Cooperation: Cross-border AI governance
-8. Legal Liability: Penalties, dispute resolution
-
-**Risk classification** (EU-style tiered approach):
-- **Prohibited**: AI used for social scoring, non-consensual data scraping, mass surveillance by non-state actors
-- **High-risk**: AI affecting life, health, property, or national security — licensing required
-- **General**: Registration and transparency requirements
-- **Low-risk**: Self-regulation
-
-**Key provisions:**
-- Licensing system for high-risk AI development and deployment
-- Mandatory safety labeling for all AI systems
-- AI liability rules for harm caused by AI (strict liability for high-risk)
-- AI intellectual property rules (AI-generated works)
-- National AI safety review board (established 2025)
-- AI compute resource governance (domestic chip requirements)
-- AI incident reporting system
-
-### 4.2 Expected Finalization
-
-The AI Law is expected to pass through the National People's Congress in late 2026 or early 2027. Implementation will be phased over 12-24 months.
+- The [2026 National People's Congress Standing Committee legislative plan](https://www.npc.gov.cn/c2/c30834/202605/P020260511309265804880.pdf) is a planning document. [NPC coverage of representative proposals in August 2026](http://www.npc.gov.cn/npc/c2/c30834/202608/t20260819_456669.html) discusses comprehensive AI legislation; it does not establish an enacted risk-tier statute or a binding start date.
+- The CAC's [July 2026 consultation on revised Internet Information Service Measures](https://www.cac.gov.cn/2026-07/03/c_1784822399677167.htm) is a draft, not the final operative text.
+- The [May 2026 implementation opinions for AI agents](https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm) state policy and implementation priorities. Do not treat them as a comprehensive AI Act or infer a universal licensing requirement from them.
 
 ## 5. Social Credit Integration
 
@@ -330,39 +116,17 @@ AI systems participate in China's Social Credit System (社会信用体系) in m
 3. **Commercial social credit**: AI-based risk assessment used by financial institutions, employers, and service providers
 4. **Algorithm registration linkage**: Non-compliant AI providers may be placed on social credit blacklists
 
-**EU AI Act comparison**: The EU AI Act prohibits social scoring entirely (Article 5(1)(c)). China's social credit system is legally established and AI systems that implement it are not only legal but government-mandated.
+**EU AI Act comparison:** Article 5(1)(c) prohibits social scoring that meets its statutory criteria, including specified detrimental or unfavourable treatment; it is not a blanket ban on all scoring. See the [EU deep dive](02-EU-AI-Act-Deep-Dive.md).
 
 ## 6. Content Moderation and Censorship Infrastructure
 
 China's AI regulation is inseparable from its broader internet content governance system. Key obligations:
 
-### 6.1 Mandatory Content Filters
+### 6.1 Public-Service Content and Data Governance
 
-All generative AI systems deployable in China must implement:
-- Real-time keyword filtering against CAC-maintained lists (thousands of sensitive terms)
-- Semantic content moderation (AI detecting prohibited themes or narratives)
-- Image/video moderation protocols
-- User query logging for audit
-- Automated escalation to human reviewers for borderline content
+For public generative AI services, map the specific content and user protection duties under Articles 4 and 9–15 of the Interim Measures, including complaint handling and responding to unlawful content or use. For deep synthesis services, document how input and output review, record-keeping and response procedures meet the separate provisions in Articles 7–12. Keep data provenance, intellectual property, personal information and annotation records where applicable. The public texts specify duties; do not infer a mandatory single list of prohibited terms, filtering architecture, or uniform data treatment.
 
-### 6.2 Training Data Censorship
-
-Training data must be scrubbed of:
-- Content critical of CCP, Chinese government, or Chinese political system
-- Historical narratives not approved by official historiography
-- Content related to banned topics (Falun Gong, Tibet independence, Xinjiang separatism, Tiananmen)
-- Pornographic or obscene content
-- Violent or extremist content
-- Copyrighted material (without license)
-
-### 6.3 The "Three-Step" Response
-
-AI systems must have automated response protocols:
-1. **Identify** prohibited content or query
-2. **Intercept**: Block generation or provide pre-approved response
-3. **Report**: Log incident for regulatory review
-
-### 6.4 International Tension
+### 6.2 International Tension
 
 Content censorship requirements create tension with:
 - **Western markets**: EU AI Act transparency and fundamental rights requirements conflict with Chinese censorship obligations
@@ -371,30 +135,16 @@ Content censorship requirements create tension with:
 
 ## 7. Data Localization and Cross-Border Data Transfer
 
-### 7.1 Requirements Summary
+Use the [2024 cross-border data-flow provisions](https://www.gov.cn/gongbao/2024/issue_11366/202405/content_6954192.html) to triage the transfer mechanism. Check sector rules, critical information infrastructure (CII) and exemptions before relying on thresholds. Volume is cumulative from 1 January of the relevant year for the specified non-CII routes.
 
-| Data Type | Localization Requirement | Transfer Mechanism |
-|-----------|------------------------|-------------------|
-| Personal information of Chinese users (large volumes >1M users) | Must be stored in China | Security assessment by CAC |
-| Personal information of Chinese users (small-medium) | Optional | Standard contractual clauses or certification |
-| "Important data" (national security relevance) | Must be stored in China | Security assessment by CAC |
-| State secrets | Must be stored in China | Prohibited from transfer |
-| CII operator data | Must be stored in China | Security assessment by CAC |
-| AI training data containing PI | Effective localization | Must meet PIPL transfer requirements |
+| Trigger | Default route, subject to applicable exceptions |
+|---------|-------------------------------------------------|
+| CII operator exporting personal information or important data; non-CII operator exporting important data | CAC security assessment |
+| Non-CII operator exporting personal information on at least 1 million people (excluding sensitive information), or sensitive personal information on at least 10,000 people | CAC security assessment |
+| Non-CII operator exporting non-sensitive personal information on at least 100,000 but fewer than 1 million people, or sensitive personal information on fewer than 10,000 people | Standard contract or certification |
+| Non-CII operator exporting non-sensitive personal information on fewer than 100,000 people, excluding important data | Generally exempt from the three transfer mechanisms; other legal obligations still apply |
 
-### 7.2 Impact on AI Development
-
-- **Foreign AI companies**: Cannot train on Chinese user data using overseas servers without CAC assessment (effectively requiring domestic training and inference infrastructure)
-- **Chinese AI companies expanding overseas**: Must maintain separate data infrastructure for Chinese and international users
-- **Cross-border model deployment**: Models trained in China cannot easily be deployed in foreign markets without addressing data governance conflicts
-- **Compliance costs**: Parallel infrastructure significantly increases compliance burden
-
-### 7.3 Recent Developments (2025-2026)
-
-- **March 2025**: CAC published draft rules on cross-border data transfers for AI training (reducing some burdens for non-sensitive AI data)
-- **September 2025**: Negative list approach for data classification — certain AI training data categories deemed "general" rather than "important," simplifying transfers
-- **April 2026**: Mutual data security agreements with ASEAN members affecting AI training data flows
-- **Ongoing**: Negotiations on data flow adequacy decisions with some trading partners
+Check the exemptions for certain necessary contracts, eligible HR processing, emergencies, data collected offshore without local personal or important data introduced, and applicable free-trade-zone lists. Article 2 distinguishes identified or officially notified important data; Article 10 preserves obligations such as notice, separate consent and impact assessment as required by law. Keep data-flow maps for model training, inference, support and logging, with classification, volumes, recipient and applicable transfer mechanism or exemption.
 
 ## 8. AI Export Controls (China's Response)
 
@@ -456,21 +206,10 @@ The US chip export controls (October 2022, October 2023, March 2024, May 2025) h
 | Ministry of Public Security | AI-related crime, national security | Criminal investigation, asset seizure |
 | Local authorities | Implementation | Business closure, corrective orders |
 
-### 10.2 Notable Enforcement Actions (2023-2026)
+### 10.2 Published Enforcement Examples
 
-- **2023**: Multiple platforms fined for unregistered algorithms (Douyin, WeChat, Baidu)
-- **2024**: Several generative AI platforms suspended for failing content safety requirements
-- **2024**: First enforcement actions against deep synthesis providers without labeling
-- **2025**: Major AI company fined for training data copyright infringement
-- **2025**: Foreign cloud providers warned about data localization compliance
-- **2026**: AI model provider penalized for inadequate content moderation in chatbot
-
-### 10.3 Enforcement Trends
-
-- **Increasing rigor**: CAC has expanded enforcement staff and automated monitoring
-- **Targeted crackdowns**: Periodic enforcement waves coinciding with political events
-- **Self-regulation emphasis**: Companies expected to self-correct before state action
-- **Graduated response**: Warnings first, then fines, then service suspension, then license revocation for serious/repeat violations
+- In [November 2025](https://www.cac.gov.cn/2025-11/25/c_1765795550841819.htm) and [April 2026](https://www.cac.gov.cn/2026-04/28/c_1779119736411711.htm), CAC published enforcement notices concerning labelling issues in mobile applications and platforms. Review the particular findings and measures in those notices rather than extrapolating a fixed fine or remedy.
+- In [September 2026](https://www.cac.gov.cn/2026-09/02/c_1790099041364574.htm), CAC announced a second phase of a campaign on AI application misuse. A campaign notice is not a new statute or a finding against every service in scope.
 
 ## 11. Comparative Perspective: China vs. EU vs. US
 
@@ -478,12 +217,12 @@ The US chip export controls (October 2022, October 2023, March 2024, May 2025) h
 |-----------|-------|----|----|
 | **Regulatory philosophy** | State control, social stability | Rights-based, precautionary | Innovation-first, ex-post |
 | **Primary objective** | CCP control + tech sovereignty | Safety + fundamental rights | Innovation + sectoral safety |
-| **Content regulation** | Extensive, mandatory | Limited (DSA) | Minimal (Section 230) |
-| **Data governance** | Strict localization + PI | GDPR + free flow + adequacy | Minimal federal, state patchwork |
-| **Algorithm transparency** | Registration required | Documentation required | Limited (NIST voluntary) |
-| **Social scoring** | Legal, government-used | Prohibited | Not established |
-| **AI chips** | Domestic preference + subsidies | Market-based, few controls | Export controls + market |
-| **Open-source AI** | Restricted (registration) | Encouraged (exemptions) | Generally unrestricted |
+| **Content regulation** | Service-specific content and labelling duties | Article 50, DSA and other applicable law | Targeted platform, consumer-protection and state rules |
+| **Data governance** | PIPL, DSL, cybersecurity rules and transfer mechanisms | GDPR and other applicable EU law | Federal sectoral and state laws |
+| **Algorithm transparency** | Filing and disclosure when specific triggers are met | Role-specific system and GPAI model obligations | Depends on sector, state and role |
+| **Social scoring** | Separate analysis by system and instrument | Prohibited practices defined in Article 5 | Check applicable federal and state law |
+| **AI chips** | Sector-specific industrial and trade rules | EU and Member State trade controls | Export controls and agency licensing |
+| **Open-source AI** | Public service and other triggers can still apply | Limited system or model exemptions | Instrument-specific |
 | **Enforcement** | Administrative + criminal | Administrative + fines | Agency-specific |
 | **International approach** | Bilateral + AI governance diplomacy | Standards-based, extraterritorial | Alliance-based (export controls) |
 
@@ -491,31 +230,17 @@ The US chip export controls (October 2022, October 2023, March 2024, May 2025) h
 
 ### 12.1 Market Entry Checklist
 
-- [ ] Determine if AI service is offered to the Chinese public
-- [ ] If yes, complete CAC algorithm registration
-- [ ] Pass CAC security assessment for generative AI (if applicable)
-- [ ] Implement real-name user registration
-- [ ] Deploy content moderation filters (CAC keyword list + semantic moderation)
-- [ ] Implement AI-generated content labeling system (watermarks)
-- [ ] Ensure training data legal compliance (copyright, personal information)
-- [ ] Verify cross-border data transfer compliance (PIPL, DSL)
-- [ ] Establish domestic data storage infrastructure
-- [ ] Designate responsible persons (content safety, data protection)
-- [ ] Set up user complaint mechanism
-- [ ] Maintain service logs (6-month minimum)
-- [ ] Implement minor protection measures
+- [ ] Record territorial scope, service category, audience, each operator role and model dependencies.
+- [ ] Record assessment and filing or registration triggers; retain filed materials, acknowledgement, reference numbers and screenshots of required public displays.
+- [ ] Test visible labels and metadata by output format, including download and redistribution; store app-store checks and change records.
+- [ ] Document data provenance, necessary rights or permissions, privacy basis, cross-border route, and risk controls for applicable users and outputs.
+- [ ] For sustained human-like emotional interaction, test AI notices, minor protections, exit, escalation and privacy controls; retain assessment and filing evidence.
 
 ### 12.2 Ongoing Compliance
 
-- [ ] Annual algorithm registration update
-- [ ] Continuous content moderation monitoring
-- [ ] Model update re-assessment (if material changes)
-- [ ] Incident reporting (24-hour for security incidents)
-- [ ] Regulatory inspection preparedness
-- [ ] Staff AI compliance training
-- [ ] Monitor CAC, MIIT, SAMR regulatory developments
-- [ ] Engage with domestic AI ecosystem (chips, cloud, standards)
-- [ ] Social credit monitoring for regulatory compliance status
+- [ ] Own the service change and termination workflow; track each applicable notification, change filing and reassessment trigger.
+- [ ] Verify complaint, escalation and incident reporting procedures and applicable retention periods by instrument. Store evidence of corrective action without collecting unnecessary personal information.
+- [ ] Review local CAC guidance, published enforcement and proposed measures; check that the internal legal register distinguishes enactment, effective date and consultation.
 
 ### 12.3 Risk Areas (2026)
 
@@ -529,7 +254,7 @@ The US chip export controls (October 2022, October 2023, March 2024, May 2025) h
 ## 13. Outlook: China AI Regulation 2027-2030
 
 Key developments to monitor:
-1. **Final passage of AI Law**: Consolidation and codification of existing patchwork
+1. **Comprehensive AI legislation**: Monitor formal introduction and enactment separately from agenda items or representative proposals.
 2. **Domestic chip scaling**: Can Chinese foundries achieve volume production of competitive AI accelerators?
 3. **International alignment**: Will China's AI governance principles influence Global South regulatory models?
 4. **Content regulation evolution**: How will China's approach to AI-generated content adapt to increasingly sophisticated models?
@@ -543,6 +268,6 @@ Key developments to monitor:
 
 ---
 **See also:**
-- [AI Agent Financial Governance and Cost Control: The Complete Guide](41-AI-Cost-Optimization-and-Enterprise-ROI/59-AI-Agent-Financial-Governance-and-Cost-Control/01-Overview.md)
-- [06 — AI Code Governance, Trust, and Quality Assurance](33-AI-Native-Software-Development/06-AI-Code-Governance-Trust-and-Quality.md)
-- [AI Governance, Regulation, and Policy](07-Emerging/03-AI-Governance.md)
+- [AI Agent Financial Governance and Cost Control: The Complete Guide](../41-AI-Cost-Optimization-and-Enterprise-ROI/59-AI-Agent-Financial-Governance-and-Cost-Control/01-Overview.md)
+- [06 — AI Code Governance, Trust, and Quality Assurance](../33-AI-Native-Software-Development/06-AI-Code-Governance-Trust-and-Quality.md)
+- [AI Governance, Regulation, and Policy](../07-Emerging/03-AI-Governance.md)

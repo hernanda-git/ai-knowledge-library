@@ -1,8 +1,8 @@
 # 09 - Multimodal AI Governance: Governing Vision, Language, and Action
 
 > **Category:** 21-AI-Regulation-Antitrust
-> **Last updated:** June 30, 2026
-> **Cross-references:** 21-AI-Regulation-Antitrust/01-Overview.md, 07-Emerging/03-AI-Governance.md, 43-AI-Data-Provenance-and-Content-Authenticity/
+> **Legal status reviewed:** 7 December 2026 (selected regulatory sections; technical examples are illustrative).
+> **Cross-references:** [Regulation overview](01-Overview.md), [AI governance](../07-Emerging/03-AI-Governance.md). Not legal advice.
 
 ---
 
@@ -14,11 +14,11 @@
 4. Governance for Vision-Language-Action Models
 5. Safety Testing and Evaluation
 6. Content Authenticity Across Modalities
-7. Government Model Review Requirements
+7. Public-Sector Model Review and Procurement
 8. Sector-Specific Governance Challenges
 9. International Regulatory Landscape
 10. Industry Self-Governance Initiatives
-11. The California-Anthropic Model
+11. State Procurement and Frontier-Developer Rules
 12. Future Governance Frontiers
 13. Cross-References
 
@@ -28,7 +28,7 @@
 
 ### The Modality Gap in Existing Regulation
 
-Current AI governance frameworks were designed primarily for text-based systems. The EU AI Act, US executive orders, and China's algorithmic regulations all focus heavily on natural language processing and decision-making systems. But the AI landscape of 2026 has fundamentally shifted:
+Existing rules can cover image, audio, video and other modalities. The difficult questions often arise where an output becomes an input to another service, an accessible label must survive distribution, or a model controls physical actions. Apply the statutory use and role tests rather than assuming a modality has its own legal category.
 
 | Modality | 2024 Status | 2026 Status | Governance Gap |
 |----------|-------------|-------------|----------------|
@@ -161,33 +161,11 @@ VLA Risk Categories:
 
 ## 3. Governance Frameworks for VLMs
 
-### 3.1 The Tiered Risk Approach
+### 3.1 Screen Purpose and Roles Before Assigning Controls
 
-```
-Tier 1: Unacceptable Risk (Banned)
-+-- Real-time biometric surveillance in public spaces
-+-- Social scoring systems using visual data
-+-- Subliminal manipulation through multimodal systems
-+-- Exploitation of vulnerabilities through visual/audio AI
+Multimodal capabilities alone do not determine legal classification. Record which entity controls the system, what each input or output is used for, whether it is integrated into a regulated product, and how people experience it. For the EU, assess Article 5, both Article 6 routes and Article 50 independently, as well as any separate GPAI model-provider obligations.
 
-Tier 2: High Risk (Strict Regulation)
-+-- Medical diagnostic VLMs
-+-- Law enforcement facial recognition
-+-- Employment screening using visual AI
-+-- Critical infrastructure control via VLAs
-
-Tier 3: Limited Risk (Transparency Requirements)
-+-- Deepfake generation tools
-+-- Chatbots with visual capabilities
-+-- Emotion recognition systems
-+-- AI-generated content for public consumption
-
-Tier 4: Minimal Risk (Self-Regulation)
-+-- Visual search engines
-+-- Photo enhancement AI
-+-- Accessibility tools using VLMs
-+-- Entertainment applications
-```
+For example, a computer vision feature for candidate selection can trigger Annex III; use of a similar model as a safety component of a regulated product can instead trigger Annex I if the product assessment criteria are met. A service that generates video may owe machine-readable output marking, while a customer publishing a qualifying deepfake may owe human-facing disclosure. Neither duty depends on classifying every video generator as a high-risk system.
 
 ### 3.2 The Multimodal Impact Assessment
 
@@ -359,44 +337,11 @@ Platform Obligations:
 
 ---
 
-## 7. Government Model Review Requirements
+## 7. Public-Sector Model Review and Procurement
 
-### 7.1 The US Model Review Framework
+[EO 14409](https://www.federalregister.gov/executive-order/14409) directs a voluntary collaboration framework and expressly does not authorise mandatory licensing or preclearance under §3. The earlier EO 14110 was [revoked](https://www.federalregister.gov/executive-order/14148) in January 2025. Federal agency acquisition guidance and individual contract obligations are distinct from voluntary model evaluations and private-sector laws.
 
-```
-US Government AI Model Review Timeline:
-+-- 2023: Executive Order 14110 - voluntary commitments
-+-- 2024: NIST AI Safety Institute - voluntary testing
-+-- 2025: White House - mandatory for government contracts
-+-- 2026: Congressional hearings - mandatory for frontier models
-+-- 2026: GPT-5.6 delay - first enforcement action
-```
-
-### 7.2 The Meta Controversy (June 2026)
-
-```
-Timeline:
-+-- June 20: White House requests Meta submit AI models for security review
-+-- June 21: OpenAI, Anthropic, Google, Microsoft, xAI agree to submit
-+-- June 22: Meta declines, citing proprietary concerns
-+-- June 23: White House intensifies pressure
-+-- June 24: Meta issues statement: working through details
-+-- June 25: Congressional hearings announced
-+-- June 26: Meta still has not formally agreed
-```
-
-Core Tension: National Security vs. Corporate IP vs. Precedent vs. International concerns vs. Innovation pace.
-
-### 7.3 What Government Review Actually Entails
-
-```
-Model Review Process:
-+-- Pre-submission (documentation, safety results, deployment plan)
-+-- Technical Review (capability, safety, robustness, bias, dual-use)
-+-- Adversarial Testing (red teams, third-party audits, WMD testing)
-+-- Decision (approved/restricted/blocked/deferred)
-+-- Post-approval (monitoring, reporting, re-evaluation)
-```
+For a public-sector deployment, retain the authority and contract clauses for each review step. Document the modalities and uses evaluated, intended limits, downstream data handling and responsibilities. Distinguish a voluntary evaluation, a contractual gate and a regulatory approval.
 
 ---
 
@@ -447,23 +392,24 @@ Proctoring AI requires privacy safeguards, essay grading needs bias audits, stud
 
 | Jurisdiction | Approach | VLM-Specific Provisions | Enforcement |
 |--------------|----------|------------------------|-------------|
-| EU | Risk-based (AI Act) | Strict for high-risk VLMs | Fines up to 7% revenue |
-| US | Sector-specific | Fragmented, agency-led | Variable |
-| China | Algorithmic regulation | Content review requirements | Government control |
-| UK | Pro-innovation | Principles-based | Sector regulators |
-| Canada | Risk-based (AIDA) | Similar to EU | Privacy commissioners |
-| Japan | Soft law | Industry self-regulation | Minimal |
+| EU | Risk-based AI Act | Check intended use, prohibited practices, output transparency and separate GPAI model duties | National authorities and AI Office/Commission by remit |
+| US | Sectoral and state/local | Check targeted disclosures, frontier developer rules and sector law | By authority and instrument |
+| China | Service-specific | Check generation, distribution and app-store duties for synthetic content | CAC and other authorities by role |
+| UK | Sectoral | Check applicable data protection, product and online safety requirements | Sector regulators |
+| Canada | Existing federal/provincial rules | [44th Parliament Bill C-27](https://www.parl.ca/legisinfo/en/bill/44-1/c-27), including the proposed AIDA, was not enacted | By instrument |
+| Japan | AI promotion and sectoral rules | [AI promotion law](https://www8.cao.go.jp/cstp/ai/ai_act/ai_act.html) fully in force since September 2025 | By instrument |
 | India | Emerging | Data localization focus | IT Act amendments |
 
 ### 9.2 The EU AI Act and Multimodal Systems
 
-```
-EU AI Act - Multimodal Provisions:
-+-- Annex III: High-Risk AI Systems (biometrics, critical infrastructure, education, employment, law enforcement)
-+-- Article 5: Prohibited AI Practices (subliminal manipulation, social scoring)
-+-- Article 50: Transparency Obligations (deepfake labeling, content marking)
-+-- Article 52: Foundation Model Obligations (risk assessment, adversarial testing)
-```
+The amended EU AI Act applies by purpose and role rather than by modality:
+
+- **Article 5:** Check prohibited uses and exceptions first; the new prohibitions involving non-consensual intimate material and child sexual abuse material apply since **2 December 2026**.
+- **Article 50:** General application was **2 August 2026**. The transition to **2 December 2026** covered only provider marking and detectability under Article 50(2) for systems placed on the market before 2 August 2026. Machine-readable marking does not replace required human-facing disclosure.
+- **Chapter III:** Annex III intended-use and Annex I regulated-product tracks have separate dates: **2 December 2027** and **2 August 2028** respectively for Sections 1–3 except Article 6(5), with relevant exceptions and transitions.
+- **Chapter V:** Check GPAI model-provider and systemic-risk duties separately (Articles 51–55).
+
+Use the [consolidated Act](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng), [Commission Article 50 FAQ](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) and [EU deep dive](02-EU-AI-Act-Deep-Dive.md). Compare China's distinct [labelling and redistribution duties](04-China-AI-Governance.md#25-ai-generated-and-synthetic-content-marking-2025).
 
 ### 9.3 Cross-Border Governance Challenges
 
@@ -512,29 +458,9 @@ PAI Multimodal Governance Workstreams:
 
 ---
 
-## 11. The California-Anthropic Model
+## 11. State Procurement and Frontier-Developer Rules
 
-### 11.1 The Government-AI Partnership Framework
-
-```
-California-Anthropic Partnership Components:
-+-- Pricing (50% discount, volume pricing, training credits)
-+-- Governance (CA jurisdiction, no training on gov data, audit trails)
-+-- Use Cases (document drafting, analysis, constituent services)
-+-- Training (workforce development, AI literacy, ethical use)
-+-- Oversight (ethics board, quarterly reviews, transparency reports)
-```
-
-### 11.2 Replicability Assessment
-
-| Factor | California | Replicable? | Challenges |
-|--------|-----------|-------------|------------|
-| Budget | Large (5th largest economy) | Partially | Smaller states lack funding |
-| Technical capacity | High | Partially | Rural states limited |
-| Political will | Strong | Varies | Political alignment needed |
-| Population | 39M | Partially | Scale matters for ROI |
-| Infrastructure | Advanced | Partially | Digital divide issues |
-| Legal framework | Comprehensive | Yes | Adapt to local law |
+Separate purchasing practices from generally applicable laws. California's [SB 53](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53) reaches covered frontier developers and their documentation, safety and incident reporting; it is not a general state procurement agreement. For procurement, confirm data-use rights, retention, modality-specific evaluations, oversight, reporting and change management in the actual contract.
 
 ---
 
@@ -561,16 +487,10 @@ Research Priorities:
 +-- Societal (public engagement, democratic governance, equity)
 ```
 
-### 12.3 The Timeline to 2030
+### 12.3 What to Monitor
 
-```
-Projected Evolution:
-+-- 2026: Foundation (EU AI Act enforcement, US framework emergence)
-+-- 2027: Consolidation (international standards harmonize)
-+-- 2028: Adaptation (frameworks address embodied AI)
-+-- 2029: Maturity (comprehensive ecosystem)
-+-- 2030: Evolution (next-generation challenges, AGI governance)
-```
+- New modalities and uses can trigger different obligations; reassess on a change of purpose, audience or deployment market.
+- Track final guidance, cited standards and sectoral implementation separately from dated legislation and forecasts.
 
 ---
 
@@ -591,7 +511,7 @@ Projected Evolution:
 
 ### External References
 
-- EU AI Act Full Text: https://artificialintelligenceact.eu/
+- EU AI Act: [Official Journal amendment](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) and [27 July 2026 consolidated version](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng)
 - NIST AI Risk Management Framework: https://www.nist.gov/artificial-intelligence
 - OECD AI Policy Observatory: https://oecd.ai/
 - Partnership on AI: https://partnershiponai.org/
@@ -604,6 +524,6 @@ Projected Evolution:
 
 ---
 **See also:**
-- [Multimodal AI: The Convergence of Vision, Language, Audio, and Beyond](50-Multimodal-AI/01-Overview.md)
-- [AI Agent Financial Governance and Cost Control: The Complete Guide](41-AI-Cost-Optimization-and-Enterprise-ROI/59-AI-Agent-Financial-Governance-and-Cost-Control/01-Overview.md)
-- [06 — AI Code Governance, Trust, and Quality Assurance](33-AI-Native-Software-Development/06-AI-Code-Governance-Trust-and-Quality.md)
+- [Multimodal AI](../50-Multimodal-AI/01-Overview.md)
+- [AI Agent Financial Governance and Cost Control](../41-AI-Cost-Optimization-and-Enterprise-ROI/59-AI-Agent-Financial-Governance-and-Cost-Control/01-Overview.md)
+- [AI Code Governance, Trust, and Quality Assurance](../33-AI-Native-Software-Development/06-AI-Code-Governance-Trust-and-Quality.md)

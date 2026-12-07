@@ -39,7 +39,7 @@ export default async function TopicPage({ params }: { params: Promise<{ category
         ))}
         <div className="ft">
           <p><strong>AI Library of Alexandria</strong> — {cat.title} · {docs.length} Docs · {cat.totalLines.toLocaleString()} Lines</p>
-          <p><Link href="/" style={{ color: "var(--accent-light)" }}>Home</Link> · June 2026</p>
+          <p><Link href="/" style={{ color: "var(--accent-light)" }}>Home</Link></p>
         </div>
       </main>
     </div>

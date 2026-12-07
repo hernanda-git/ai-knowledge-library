@@ -1050,14 +1050,15 @@ async def hybrid_orchestrator(goal):
 
 | Reference | Description |
 |-----------|-------------|
-| [01-LLM-and-AI-Models.md](01-LLM-and-AI-Models.md) | The models that power agent reasoning |
-| [03-MCP-and-ACP-Protocols.md](03-MCP-and-ACP-Protocols.md) | How agents communicate and access tools |
-| [05-OpenCode-ClaudeCode-and-Hermes-Agent.md](05-OpenCode-ClaudeCode-and-Hermes-Agent.md) | Real agent implementations compared |
-| [06-SOUL-and-SKILL.md](06-SOUL-and-SKILL.md) | How agents are configured and instructed |
-| [07-Glossary.md](07-Glossary.md) | Definitions for Agent, Orchestrator, ReAct, Subagent, etc. |
-| [08-AI-Roadmap.md](08-AI-Roadmap.md) | Future of autonomous agents and orchestration |
+| [LLMs and AI Models](../01-Foundations/01-LLM-and-AI-Models.md) | The models that power agent reasoning |
+| [Agent protocols: MCP, A2A, and ACP](04-Protocols-MCP-ACP.md) | Choose between tool access, independent agent delegation, and interactive coding-agent sessions |
+| [Coding tool implementations](05-Tool-Implementations.md) | Compare practical MCP and Agent Client Protocol support |
+| [Model cascading and routing](../02-LLMs/53-AI-Model-Cascading-and-Multi-Model-Orchestration/01-Overview.md) | Select which model answers a request; this is separate from delegating work to another agent |
+| [Agent Configurations](../08-Reference/03-Agent-Configs-SOUL-SKILL.md) | How agents are configured and instructed |
+| [Glossary](../08-Reference/01-Glossary.md) | Definitions for Agent, Orchestrator, ReAct, and Subagent |
+| [AI Roadmap](../08-Reference/02-AI-Roadmap.md) | Future of autonomous agents and orchestration |
 
 ---
 
 *Document version: 1.0*
-*Last updated: May 2026*
+*Architecture guide: May 2026. Protocol and model-routing references refreshed December 2026.*

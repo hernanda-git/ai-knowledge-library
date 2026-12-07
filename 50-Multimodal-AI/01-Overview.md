@@ -1,10 +1,12 @@
 # Multimodal AI: The Convergence of Vision, Language, Audio, and Beyond
 
-> **Category 50 — AI Knowledge Library** | Multimodal AI represents the convergence of multiple data modalities — text, images, audio, video, 3D, and sensor data — into unified AI systems that can reason across domains. In 2026, multimodal AI has emerged as the defining paradigm shift, moving beyond text-only LLMs toward models that truly perceive and understand the world like humans do.
+> Multimodal systems process or generate more than one type of data, such as text, images, audio, video, or sensor inputs. Their capabilities and limitations depend on which modalities are supported and on the task.
 
 ---
 
 ## Table of Contents
+
+- [December 2026: Real-time audio](#december-2026-real-time-audio)
 
 1. [What Is Multimodal AI?](#what-is-multimodal-ai)
 2. [Why Multimodal AI Matters in 2026](#why-multimodal-ai-matters-in-2026)
@@ -284,7 +286,15 @@ result = model.generate(
 
 ---
 
+## December 2026: Real-time audio
+
+On December 2, Google DeepMind published the [Gemini 4 Audio model card](https://deepmind.google/models/model-cards/gemini-4-audio/). Gemini 4 Live accepts audio, images, video and text; Live Translate accepts audio and is designed for real-time speech-to-speech translation. Their audio/text output capabilities do not imply support for the same inputs or features across endpoints. Check the current API documentation, access channel, and session limits before committing to a product design.
+
+Compare native audio against a speech-to-text → model → text-to-speech pipeline on the **same** recorded conversations. Measure end-of-turn to audible response, interruption recovery, quantities and proper names, translation adequacy by language and accent, and recovery after timeouts. Consider whether separately inspectable transcripts and independently replaceable components outweigh the natural interaction of native audio. Either way, confirm consequential tool actions and minimize recording retention.
+
 ## Major Multimodal Models in 2026
+
+The entries below describe the mid-2026 landscape, not the latest versions. See the [model families reference](../02-LLMs/02-Model-Families.md) for a newer selection baseline.
 
 ### Google Gemini 3 Pro
 

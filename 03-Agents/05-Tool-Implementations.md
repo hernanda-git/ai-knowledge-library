@@ -1,6 +1,6 @@
 # OpenCode CLI, Claude Code, and Hermes Agent — Comprehensive Comparison
 
-> A detailed technical reference covering what these three AI coding tools are, who built them, their architectures, how they connect to MCP/ACP/tools, and when to choose each one.
+> This comparison retains the earlier Go OpenCode architecture as historical context. MCP and Agent Client Protocol support is reviewed as of December 7, 2026; the current OpenCode at `opencode.ai` and Charm's Crush are distinct products.
 
 ---
 
@@ -22,9 +22,7 @@
 
 ### 1.1 What It Is and Who Created It
 
-**OpenCode** is an open-source, terminal-based AI coding agent built by the **opencode-ai** community. It provides a rich Terminal User Interface (TUI) for interacting with various AI models to assist with coding, debugging, and software engineering tasks.
-
-**Important status update:** The original `opencode-ai/opencode` repository has been **archived** (as of 2024/2025). The project has continued and evolved under the name **Crush**, developed by the same original author in collaboration with the **Charm** team (charmbracelet/crush). Crush inherits and extends OpenCode's architecture. References to "OpenCode" below describe the original project; Crush is its direct successor.
+The archived **Go OpenCode** was an open-source terminal coding agent built by the **opencode-ai** community. Its [archived repository](https://github.com/opencode-ai/opencode) directs users to **Charm Crush**, which continues that codebase. The active [OpenCode at `opencode.ai`](https://opencode.ai/docs/) is distinct from that Go repository and from Crush. Sections 1.2–1.3 describe the 2025-era Go implementation, not current OpenCode's features or configuration.
 
 - **Language:** Go
 - **License:** MIT
@@ -40,7 +38,7 @@
 | **Session Management** | Save, resume, and manage multiple conversation sessions per project |
 | **LSP Integration** | Language Server Protocol support for diagnostics, code intelligence (Go, TypeScript, etc.) |
 | **Tool Integration** | AI can execute shell commands, search files, read/write files, and modify code |
-| **MCP Support** | Model Context Protocol (stdio + SSE) for connecting external tools |
+| **MCP Support (historical)** | Local stdio and legacy HTTP+SSE |
 | **File Change Tracking** | Visual diff of file changes during sessions |
 | **Auto-Compact** | Automatically summarizes conversations when approaching context limit |
 | **Custom Commands** | User-defined commands with named arguments, stored as markdown files |
@@ -95,32 +93,11 @@ OpenCode is written in **Go** and uses the Charm ecosystem of libraries:
 
 ### 1.4 ACP/MCP/Tool Integration
 
-OpenCode implements the **Model Context Protocol (MCP)** as its primary extensibility mechanism:
+**Current OpenCode v2 (`opencode.ai`):** [MCP servers](https://opencode.ai/docs/mcp-servers/) use `opencode.jsonc` with entries under `mcp.servers`. Use `type: "local"` for stdio or `type: "remote"` for Streamable HTTP. The documented `protocol` setting can pin `2026-07-28` or select legacy mode; `auto` probes first. A policy that requires the new revision should pin it. Remote OAuth is separate from model-provider credentials.
 
-- **MCP stdio:** Connect to local MCP servers via standard input/output (process spawning)
-- **MCP SSE:** Connect to remote MCP servers via Server-Sent Events (HTTP streaming)
-- **Tool Discovery:** Automatically discovers available tools from connected MCP servers
-- **Permission System:** Tools require user approval before execution; configured via allow/deny lists
-- **LSP as Tools:** Language Server Protocol integration exposes diagnostics as AI-accessible tools
+For an ACP-compatible editor, use [OpenCode's `opencode acp` mode](https://opencode.ai/docs/cli/acp), which speaks Agent Client Protocol v1 over stdio. This is not the archived Go project's CLI or a Crush command. Review any MCP servers supplied by the editor separately from the agent launch and approval configuration.
 
-**Example MCP configuration:**
-
-```json
-{
-  "mcpServers": {
-    "filesystem": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"]
-    },
-    "web-api": {
-      "type": "sse",
-      "url": "https://api.example.com/mcp",
-      "headers": { "Authorization": "Bearer token" }
-    }
-  }
-}
-```
+**Historical Go OpenCode:** `.opencode.json` and its stdio or legacy HTTP+SSE entries describe the archived repository. Do not copy them into current OpenCode or Crush unchanged.
 
 **Built-in tools (no MCP needed):**
 - Terminal command execution
@@ -128,12 +105,12 @@ OpenCode implements the **Model Context Protocol (MCP)** as its primary extensib
 - File search (grep)
 - LSP diagnostics queries
 
-### 1.5 Successor: Crush by Charm
+### 1.5 Charm Crush: successor to the archived Go project
 
-Crush is the active successor to OpenCode, developed by the Charm team. It adds:
+Charm Crush continues the archived Go project and documents its own configuration and transports:
 - Industrial-grade terminal support across macOS, Linux, Windows, Android, FreeBSD, OpenBSD, NetBSD
 - Multi-model mid-session switching
-- Enhanced MCP support (http, stdio, sse)
+- [MCP integration](https://crush.charm.land/integrations/mcps/) over `stdio`, `http`, or legacy `sse`; prefer HTTP for new remote integrations
 - Charm ecosystem reliability (25k+ applications)
 
 ---
@@ -162,7 +139,7 @@ Crush is the active successor to OpenCode, developed by the Charm team. It adds:
 | **Memory** | Project-level instructions (CLAUDE.md) and user-level memory (stored in .claude directory) |
 | **Permission Modes** | Configurable: Plan mode (no destructive changes), Auto mode (automatic approved actions), Ask mode (always prompt) |
 | **Context Window Management** | Prompt caching, automatic context compression, session management |
-| **MCP Support** | Full Model Context Protocol integration (stdio + SSE) |
+| **MCP Support** | Local stdio, remote Streamable HTTP, and legacy HTTP+SSE compatibility |
 | **Plugin System** | Extensible via plugins (custom commands and agents) |
 | **Remote Control** | SSP (Secure Session Protocol) for remote machine control |
 | **Computer Use (Preview)** | GUI-driven interaction: clicking buttons, filling forms, navigating UIs |
@@ -190,7 +167,7 @@ Claude Code is built in **TypeScript** (Node.js) with a modular architecture:
 ├─────────────────────────────────────────────┤
 │          Tool & Protocol Layer               │
 │  ┌──────────┐  ┌──────────┐  ┌───────────┐  │
-│  │ MCP stdio│  │ MCP SSE  │  │ Plugins   │  │
+│  │ MCP stdio│  │ MCP HTTP │  │ Plugins   │  │
 │  │ servers  │  │ servers  │  │ (custom)  │  │
 │  └──────────┘  └──────────┘  └───────────┘  │
 │  Bash tool  │  File ops  │  Git ops         │
@@ -221,24 +198,13 @@ Claude Code is built in **TypeScript** (Node.js) with a modular architecture:
 
 Claude Code has robust **Model Context Protocol (MCP)** support:
 
-- **MCP stdio servers:** Local process-based MCP tools
-- **MCP SSE servers:** Remote MCP tool servers
+- **Local MCP:** stdio subprocesses.
+- **Remote MCP:** Use [Streamable HTTP](https://code.claude.com/docs/en/mcp#option-1-add-a-remote-http-server) by default; the legacy SSE transport is deprecated. The [v2 client runtime](https://code.claude.com/docs/en/mcp#mcp-client-runtimes) can negotiate `2026-07-28` with compatible HTTP and stdio servers. Confirm the runtime and wire revision on the deployed build.
 - **Built-in tools:** Bash execution, file operations, git operations, code search, web search, computer use
 - **Plugin system:** JavaScript/TypeScript plugins add custom commands and agents
 - **SSP (Secure Session Protocol):** Remote control for running Claude Code on another machine
 
-**MCP configuration** is stored in the `~/.claude/settings.json` file or per-project in `.claude/settings.json`:
-
-```json
-{
-  "mcpServers": {
-    "filesystem": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"]
-    }
-  }
-}
-```
+Use Claude Code's `claude mcp add` to set the installation scope. Project-scoped servers use `.mcp.json`; user/local entries use `~/.claude.json`. Before sharing project config, review commands and endpoints and keep credentials outside it. For an external ACP client, distinguish Claude Code itself from the [Claude Agent SDK ACP adapter](https://github.com/agentclientprotocol/claude-agent-acp).
 
 **Notable:** Claude Code is **tied to Anthropic's Claude models only**. It does not support OpenAI, Gemini, or other model providers. This is by design — Anthropic optimizes deeply for Claude's tool-use capabilities.
 
@@ -275,7 +241,7 @@ Claude Code uses the Anthropic API under the hood. Users pay for token usage:
 | **Scheduled Automations** | Built-in cron scheduler with delivery to any platform (daily reports, backups, audits) |
 | **Terminal Backends** | Local, Docker, SSH, Singularity, Modal, Daytona — serverless persistence hibernate on idle |
 | **Messaging Gateway** | Unified gateway for Telegram, Discord, Slack, WhatsApp, Signal; voice memo transcription |
-| **MCP Support** | Full MCP integration (stdio + SSE), tool approval system |
+| **MCP Support** | Local stdio and remote HTTP, with per-server tool filtering |
 | **Plugins** | Hermes plugin system for extensibility |
 | **Profiles** | Multiple profiles with separate skills, plugins, cron, memories |
 | **API Server** | OpenAI-compatible API server |
@@ -319,7 +285,7 @@ Hermes Agent is built in **Python** with a modular, service-oriented architectur
 ├──────────────────────────────────────────────────────────┤
 │              Tool & Protocol Layer                        │
 │  ┌──────────┐ ┌──────────┐ ┌───────────┐ ┌──────────┐  │
-│  │ MCP stdio│ │ MCP SSE  │ │ Plugins   │ │ Cron     │  │
+│  │ MCP stdio│ │ MCP HTTP │ │ Plugins   │ │ Cron     │  │
 │  │ servers  │ │ servers  │ │ (Python)  │ │ (Sched.) │  │
 │  └──────────┘ └──────────┘ └───────────┘ └──────────┘  │
 │  Terminal │ File ops │ Subagent │ Web search │ Vision    │
@@ -356,30 +322,16 @@ Hermes Agent is built in **Python** with a modular, service-oriented architectur
 
 ### 3.4 MCP/ACP/Tool Integration
 
-Hermes Agent supports **MCP (Model Context Protocol)** with both stdio and SSE transports:
-
-- **MCP stdio:** Connect to local tool servers as child processes
-- **MCP SSE:** Connect to remote MCP servers over HTTP streaming
+The [Hermes MCP guide](https://hermesagent.com/docs/user-guide/features/mcp) documents local stdio and remote HTTP. Prefer Streamable HTTP for new connections; use legacy SSE only where the peer requires it. Check the Hermes release and negotiated MCP revision rather than inferring full wire support from transport names.
 - **Tool approval system:** Granular permissions for each tool; users can approve/deny/allowlist
 - **40+ built-in tools:** Terminal, file operations, search, web, vision, voice, image gen, subagent, etc.
 - **Toolset system:** Group tools into named sets for different contexts
 - **Plugin system:** Python-based plugins for deep extensibility
 - **Cross-profile isolation:** Each profile has its own set of tools, plugins, and MCP servers
 
-**MCP Configuration** (in `~/.hermes/config.yaml` or via `hermes config set`):
+Hermes configures MCP servers under `mcp_servers` in `~/.hermes/config.yaml`. A local entry uses `command` and `args`; a remote entry uses `url`, optionally `auth: oauth`. Select only necessary tools and keep secrets in a separate secret source.
 
-```yaml
-mcp_servers:
-  filesystem:
-    type: stdio
-    command: npx
-    args: ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"]
-  web-scraper:
-    type: sse
-    url: https://mcp.example.com/sse
-```
-
-**Note on ACP (Agent Communication Protocol):** While Hermes Agent does not implement the formal ACP specification, its subagent system and plugin architecture provide equivalent capabilities for agent-to-agent communication and tool sharing. The subagent system uses an RPC-like mechanism where subagents can call tools on the parent agent and report results.
+[Hermes ACP host integration](https://hermesagent.com/docs/user-guide/features/acp) documents launching `hermes acp` (with its ACP extra) from a compatible editor over stdio. It is Agent **Client** Protocol, not the archived BeeAI Agent **Communication** Protocol. Hermes' built-in subagent delegation is separate from ACP and is not A2A interoperability.
 
 ### 3.5 Migrating from OpenClaw
 
@@ -473,7 +425,7 @@ Imports: persona (SOUL.md), memories, skills, command allowlist, messaging setti
 
 | Feature | OpenCode (Crush) | Claude Code | Hermes Agent |
 |---------|------------------|-------------|--------------|
-| **MCP (Model Context Protocol)** | Yes (stdio + SSE) | Yes (stdio + SSE) | Yes (stdio + SSE) |
+| **MCP (Model Context Protocol)** | Stdio / HTTP; legacy SSE option in Crush | Stdio / HTTP; legacy SSE | Stdio / HTTP; legacy SSE |
 | **Plugin System** | No | Yes (JavaScript) | Yes (Python) |
 | **Custom Commands** | Yes (markdown files) | Yes (plugins) | Yes (skills + plugins) |
 | **LSP Integration** | Yes | Limited | No (via MCP) |
@@ -485,16 +437,7 @@ Imports: persona (SOUL.md), memories, skills, command allowlist, messaging setti
 
 ### 4.6 MCP Protocol Support
 
-| MCP Feature | OpenCode (Crush) | Claude Code | Hermes Agent |
-|-------------|------------------|-------------|--------------|
-| **MCP stdio** | Yes | Yes | Yes |
-| **MCP SSE** | Yes | Yes | Yes |
-| **MCP HTTP** | No (Crush: Yes) | No | No |
-| **Tool Discovery** | Yes (automatic) | Yes (automatic) | Yes (automatic) |
-| **Tool Approval** | Yes (per-tool allow/deny) | Yes (permission modes) | Yes (granular allow/deny) |
-| **Multiple Servers** | Yes | Yes | Yes |
-| **Env Variables for MCP** | Yes | Yes | Yes |
-| **Per-project MCP config** | Yes (local .opencode.json) | Yes (.claude/settings.json) | Yes (profile config) |
+For a new integration, use stdio for a reviewed subprocess or Streamable HTTP for a remote endpoint. A product's ability to open HTTP or SSE does not define which MCP wire revision and methods it can use. See the [protocol support comparison](#5-acp--mcp--tool-integration-comparison) and test each peer on its installed version.
 
 ---
 
@@ -502,33 +445,20 @@ Imports: persona (SOUL.md), memories, skills, command allowlist, messaging setti
 
 ### 5.1 MCP (Model Context Protocol)
 
-All three tools support MCP, but with different levels of integration:
+| Product | Documented integration | Compatibility boundary |
+|---------|------------------------|------------------------|
+| [OpenCode v2](https://opencode.ai/docs/mcp-servers/) | Stdio and Streamable HTTP | Select `2026-07-28`, `legacy`, or `auto` per server. |
+| [Charm Crush](https://crush.charm.land/integrations/mcps/) | Stdio, HTTP, legacy SSE | Use Crush-specific configuration; confirm actual MCP revision and notification support. |
+| [Claude Code](https://code.claude.com/docs/en/mcp) | Stdio and Streamable HTTP; legacy SSE; product-specific WebSocket | On the v2 MCP runtime, verify negotiated `2026-07-28` support for the specific HTTP or stdio server. WebSocket is not a standard MCP transport. |
+| [Hermes Agent](https://hermesagent.com/docs/user-guide/features/mcp) | Stdio and remote HTTP; legacy SSE | Check the specific release, auth mode, transport and wire version; configure an allowlist per server as needed. |
 
-**OpenCode / Crush:**
-- Standard MCP implementation with stdio and SSE transports
-- MCP servers defined in configuration file
-- Tools auto-discovered and presented to the AI
-- Permission system requires user approval per tool
+### 5.2 ACP (Agent Client Protocol)
 
-**Claude Code:**
-- Full MCP support with both stdio and SSE
-- MCP tools are first-class citizens alongside built-in tools
-- Plugin system complements MCP for deeper integrations
-- Permission modes (Plan/Auto/Ask) control execution
+- **Current OpenCode** documents [`opencode acp`](https://opencode.ai/docs/cli/acp) over stdio for ACP v1.
+- **Claude integration** is documented through the [Claude Agent SDK ACP adapter](https://github.com/agentclientprotocol/claude-agent-acp), which serves v1 and also supports the opt-in v2 Preview. This does not imply that `claude` alone is an ACP endpoint.
+- **Hermes Agent** documents [`hermes acp`](https://hermesagent.com/docs/user-guide/features/acp) with ACP-compatible editors. Use its documented launch and permission settings.
 
-**Hermes Agent:**
-- Full MCP stdio and SSE support
-- MCP tools integrate with the broader toolset system
-- Can combine MCP tools with plugins, built-in tools, and subagent delegation
-- Granular per-tool permission system across all platforms
-
-### 5.2 ACP (Agent Communication Protocol)
-
-**No tool in this comparison implements the formal ACP specification.** However:
-
-- **Hermes Agent's subagent system** is the closest equivalent — subagents can communicate via RPC, delegate tasks, and share context. It provides agent-to-agent communication without implementing the formal ACP spec.
-- **Claude Code** does not support agent-to-agent communication natively.
-- **OpenCode/Crush** operates as a single-agent system.
+ACP mediates interactive coding-agent sessions; it does not replace MCP tool access or A2A independent task delegation. See the [canonical protocol guide](04-Protocols-MCP-ACP.md) for versioning and trust boundaries.
 
 ### 5.3 Tool-Use Architecture
 
@@ -544,17 +474,9 @@ All three tools support MCP, but with different levels of integration:
 
 ## 6. Use Cases: When to Choose Which
 
-### 6.1 Choose OpenCode / Crush When...
+### 6.1 Choose current OpenCode or Charm Crush when...
 
-- You want a **lightweight, fast CLI coding assistant**
-- You prefer to work **entirely in the terminal** without IDE integration
-- You need **multi-provider flexibility** (switch between Claude, GPT, Gemini freely)
-- You want **open source** with MIT licensing
-- You are on **unusual platforms** (FreeBSD, OpenBSD, NetBSD, Android Terminal)
-- You want **simple MCP extensibility** without complex configuration
-- You don't need persistent memory, scheduling, or multi-platform messaging
-
-**Best for:** Solo developers who want a terminal-native AI coding companion with model flexibility.
+Both are terminal coding agents with multiple model providers and MCP support. Choose [current OpenCode](https://opencode.ai/docs/) when you also want its desktop or web app or ACP v1 editor integration. Choose [Charm Crush](https://github.com/charmbracelet/crush) when you want the continuation of the archived Go tool or its documented platform support, including FreeBSD and OpenBSD. They are not interchangeable; check each product's license, platform support and configuration before rollout.
 
 ### 6.2 Choose Claude Code When...
 
@@ -598,7 +520,9 @@ All three tools support MCP, but with different levels of integration:
 | **Persistent memory & learning** | Hermes Agent |
 | **Git workflow automation** | Claude Code |
 | **Scheduled tasks / cron** | Hermes Agent |
-| **Agent-to-agent communication** | Hermes Agent (subagents) |
+| **Subagents inside one Hermes deployment** | Hermes Agent's built-in delegation (not A2A) |
+| **Interactive coding agent in an ACP editor** | Current OpenCode, Hermes Agent, or the Claude Agent SDK adapter; verify the ACP version |
+| **Interoperable task delegation to independent agents** | Look for an [A2A interface](04-Protocols-MCP-ACP.md#part-ii-agent2agent-a2a); a built-in subagent feature does not establish support |
 || **Research / trajectory data** | Hermes Agent |
 || **FreeBSD / unusual platforms** | OpenCode / Crush |
 || **Messaging platform integration** | Hermes Agent |
@@ -679,11 +603,11 @@ All three tools support MCP, but with different levels of integration:
 
 ## 8. Summary
 
-### OpenCode (Crush) — The Lightweight Multi-Model Coder
+### Charm Crush — The Go OpenCode Successor
 
-- Go-based, MIT-licensed, open-source terminal AI coding assistant
+- Go-based terminal coding agent; check the [current license](https://github.com/charmbracelet/crush/blob/main/LICENSE.md) separately from the archived Go project's MIT license.
 - Supports multiple AI providers with mid-session switching (Crush)
-- Full MCP integration (stdio + SSE)
+- Crush supports stdio and HTTP MCP, plus legacy SSE; current OpenCode is a separate product.
 - Lightweight, fast, and runs on many platforms (including FreeBSD, Android)
 - **Best for:** Terminal-native developers who want model flexibility without heavy infrastructure
 
@@ -691,7 +615,7 @@ All three tools support MCP, but with different levels of integration:
 
 - TypeScript/Node.js, proprietary, built by Anthropic
 - Deep integration with Claude models (optimized tool-use, prompt caching)
-- Full MCP + plugins + SSP remote control + Computer Use
+- MCP over stdio or remote HTTP, plus plugins and Claude Code's own integrations
 - IDE integrations (VS Code, JetBrains), web, desktop, and browser extension
 - **Best for:** Teams invested in the Claude ecosystem who want polished IDE integration and enterprise features
 
@@ -699,18 +623,18 @@ All three tools support MCP, but with different levels of integration:
 
 - Python-based, MIT-licensed, built by Nous Research
 - 20+ model providers, persistent memory, autonomous skill creation
-- Full MCP + subagent delegation + cron + multi-platform messaging
+- MCP tool integration and ACP-compatible editor hosting, plus subagent delegation, cron, and messaging
 - Runs locally, on servers (SSH/Docker), or serverless (Modal/Daytona)
 - **Best for:** Power users who want an autonomous, learning agent that operates across platforms and improves over time
 
 ### Quick Summary Table
 
-| | OpenCode (Crush) | Claude Code | Hermes Agent |
+| | Charm Crush | Claude Code | Hermes Agent |
 |---|:---:|:---:|:---:|
-| Open Source | Yes (MIT) | No | Yes (MIT) |
+| License | FSL-1.1-MIT | Proprietary | MIT |
 | Multi-Provider | Yes | No (Claude only) | Yes (20+) |
 | Terminal UI | Yes | Yes | Yes |
-| IDE Integration | No | Yes (VS Code, JetBrains) | No |
+| IDE Integration | See §5.2 for current OpenCode, a separate product | VS Code, JetBrains; ACP via adapter | Compatible ACP editors |
 | Messaging Platforms | No | Slack only | Telegram, Discord, Slack, WhatsApp, Signal |
 | MCP Support | Yes | Yes | Yes |
 | Persistent Memory | No | Basic | Advanced |
@@ -735,10 +659,10 @@ This section provides practical guidance for migrating between AI coding tools, 
 
 | From → To | Complexity | Key Actions | Data to Migrate | Risks |
 |:----------|:---------:|:------------|:----------------|:------|
-| **OpenCode → Crush** | Low (same lineage) | `opencode.json` → `crush.json`; install Crush via Go/brew | Session history (SQLite), config, MCP server definitions | Minor config syntax differences; session format may differ |
-| **OpenCode/Crush → Claude Code** | Medium | Set up Claude API key; install Claude Code; port custom MCP servers | Custom commands (markdown) → Claude plugins; MCP configs | Lock-in to Claude models; custom commands need JS port |
-| **OpenCode/Crush → Hermes Agent** | Medium-High | `hermes claw migrate` (pipelines OpenClaw configs); or manual port | Skills, memories, custom commands → Hermes skills; config YAML | Different tool philosophy (coding assistant vs general agent) |
-| **Claude Code → Hermes Agent** | Medium | Port CLAUDE.md → AGENTS.md/.hermes/config; remap MCP servers | Project instructions, memory files, session logs | No git workflow equivalent in Hermes; no IDE integration |
+| **Archived Go OpenCode → Crush** | Varies | Install Crush and recreate settings using its migration and config docs | Reconfigure MCP servers with Crush's schema | Verify compatibility before assuming sessions or settings carry over |
+| **Current OpenCode or Crush → Claude Code** | Medium | Port MCP endpoints and launch commands into Claude Code's config | MCP configuration and relevant project instructions | Reauthorize with the target host; verify tools and versions |
+| **Current OpenCode or Crush → Hermes Agent** | Varies | Recreate MCP configuration and map project instructions and skills | Commands, endpoints, approved tools | Do not use an OpenClaw-specific importer for these products |
+| **Claude Code → Hermes Agent** | Medium | Port project instructions and review Hermes' [Claude Code importer](https://hermesagent.com/docs/user-guide/import-from-other-agents) | Project instructions, skills, selected MCP entries | Verify authorization and test editor integration separately |
 | **Hermes Agent → Claude Code** | Medium-High | Extract memory into CLAUDE.md; port skills as Claude plugins | Skills, cron jobs, memories, multi-platform configs | Loss of multi-platform, cron, subagents |
 | **Any → Any** | Varies | See section 8.2 for migration checklist | — | Downtime during migration; team retraining |
 
@@ -835,42 +759,16 @@ async def hybrid_refactoring_task(repo_path, task_description):
 
 ### 8.6 MCP Server Reuse Between Tools
 
-MCP servers are tool-agnostic — the same server can be used with any tool that supports MCP:
+Reuse the **server**, not the host configuration file. First confirm that the destination supports its wire revision, transport, required primitives, extensions and authorization. Then carry over the endpoint or reviewed launch command, the minimum tool allowlist and the required workspace roots. Reauthorize instead of copying another host's bearer or refresh tokens.
 
-```yaml
-# Example: Shared MCP server configuration for Claude Code (.claude/settings.json)
-# and Hermes Agent (~/.hermes/config.yaml)
-# and Crush (~/.config/crush/config.yaml)
+| Host | Configuration to translate into |
+|------|---------------------------------|
+| [OpenCode v2](https://opencode.ai/docs/mcp-servers/) | `opencode.jsonc` → `mcp.servers` |
+| [Crush](https://crush.charm.land/integrations/mcps/) | Crush config or its `mcp add` command; `stdio`, `http`, or legacy `sse` |
+| [Claude Code](https://code.claude.com/docs/en/mcp) | `claude mcp add` with the intended scope, or `.mcp.json` for project entries |
+| [Hermes Agent](https://hermesagent.com/docs/user-guide/features/mcp) | `~/.hermes/config.yaml` → `mcp_servers`, or `hermes mcp add` |
 
-# filesystem MCP server — works with all three
-mcp_servers:
-  filesystem:
-    type: stdio
-    command: npx
-    args: ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"]
-
-# web scraping MCP server — works with all three
-  web-scraper:
-    type: sse
-    url: https://mcp.example.com/sse
-```
-
-**Migrating MCP configurations:**
-```bash
-# Export MCP servers from Claude Code
-cat ~/.claude/settings.json | jq '.mcpServers' > mcp_export.json
-
-# Import into Hermes Agent
-hermes config set mcp_servers --from-json mcp_export.json
-
-# Import into Crush
-crush config set mcp_servers --from-json mcp_export.json
-```
-
-**Key compatibility consideration:** While MCP servers are portable, each tool may expose MCP tool results differently:
-- **Claude Code:** Tools are first-class; results streamed inline
-- **Hermes Agent:** Tools go through the toolset + permission system; results contribute to agent loop
-- **Crush/OpenCode:** Tools are user-approved; results displayed in TUI
+Check connection status, validate access to a read-only tool and test denial before enabling writes. The same server can appear differently in each host, which controls display, context and user approval.
 
 ### 8.7 Decision Framework for Tool Selection
 
@@ -971,14 +869,14 @@ AI coding tools have access to your entire codebase — making them a potential 
 | Strategy | OpenCode (Crush) | Claude Code | Hermes Agent |
 |:---------|:----------------:|:-----------:|:------------:|
 | **Multi-provider support** | ✅ Yes (Claude, GPT, Gemini, Groq, etc.) | ❌ No (Claude only) | ✅ Yes (20+ providers) |
-| **MCP portability** | ✅ Yes (MCP servers are reusable) | ✅ Yes (MCP servers are reusable) | ✅ Yes (MCP servers are reusable) |
-| **Configuration format** | JSON (opencode.json) | JSON (.claude/settings.json) | YAML (config.yaml) |
+| **MCP portability** | Reusable with a compatible version, transport and auth setup | Same | Same |
+| **Configuration format** | Separate OpenCode / Crush JSON schemas | JSON (`.mcp.json` for project MCP) | YAML (`config.yaml`) |
 | **Custom commands/skills** | Markdown commands → portable | JS plugins → Claude-specific | SKILL.md → portable (agentskills.io) |
 | **Open standard for context** | No standard format | CLAUDE.md (proprietary) | AGENTS.md/CONTEXT.md (open conventions) |
 | **Export/import tool** | Manual | Manual | `hermes claw migrate` |
 | **Self-hostable** | ✅ Yes | ❌ No (proprietary API-only) | ✅ Yes (fully open source) |
 
-**Recommendation:** Build your AI coding toolchain around open standards (MCP, AGENTS.md, SKILL.md, markdown-based configs) rather than tool-specific formats. This ensures your custom commands, MCP servers, and project instructions remain portable even if you switch primary tools. Standards documented in [08-Reference/03-Agent-Configs-SOUL-SKILL.md] and [03-Agents/04-Protocols-MCP-ACP.md].
+**Recommendation:** Use open protocols and portable instruction formats where they meet your needs. Verify actual compatibility before switching clients; the protocol does not standardize each host's config or grant permissions. See [Agent Protocols](04-Protocols-MCP-ACP.md) and [Agent Configuration](../08-Reference/03-Agent-Configs-SOUL-SKILL.md).
 
 ### 9.6 Enterprise Adoption Rollout Plan
 
@@ -1021,14 +919,11 @@ AI coding tools have access to your entire codebase — making them a potential 
 
 | Reference | Description |
 |-----------|-------------|
-| [03-Agents/04-Protocols-MCP-ACP.md] | Protocol support that underlies these tools |
-| [03-Agents/01-Agent-Architectures.md] | The architectural patterns these tools implement |
-| [08-Reference/03-Agent-Configs-SOUL-SKILL.md] | Configuration files used by Hermes Agent |
-| [08-Reference/01-Glossary.md] | Definitions for OpenCode, Crush, Claude Code, Hermes Agent, etc. |
-| [08-Reference/02-AI-Roadmap.md] | Where these tools are heading |
-| [05-Enterprise/01-Enterprise-AI-Deployment.md] | Production deployment patterns for AI coding tools |
-| [03-Agents/04-Protocols-MCP-ACP.md] | Detailed protocol comparison between MCP and ACP |
-| [08-Reference/01-Glossary.md] | §9 Enterprise Governance terms (SOC 2, ISO 27001, GDPR, vendor lock-in) |
+| [Agent Protocols: MCP, A2A, and ACP](04-Protocols-MCP-ACP.md) | Versions, transport compatibility and trust boundaries |
+| [Agent Architectures](01-Agent-Architectures.md) | Agent and orchestrator design patterns |
+| [Agent Configurations](../08-Reference/03-Agent-Configs-SOUL-SKILL.md) | Project instructions, identity files and skills |
+| [Glossary](../08-Reference/01-Glossary.md) | Tooling, protocol and enterprise governance terms |
+| [Enterprise AI Deployment](../05-Enterprise/01-Enterprise-AI-Deployment.md) | Production deployment patterns |
 
 ---
 
@@ -1038,6 +933,6 @@ AI coding tools have access to your entire codebase — making them a potential 
 
 ---
 **See also:**
-- [07 — AI Coding Agent Sustainability: Managing Hidden Costs, Code Quality Decay, and Developer Burnout](33-AI-Native-Software-Development/07-AI-Coding-Agent-Sustainability.md)
-- [48 — MCP Cloud Infrastructure & Agent-as-a-Service: The Production Layer of Agentic AI](48-MCP-Cloud-Infrastructure-Agent-as-a-Service/01-Overview.md)
+- [AI Coding Agent Sustainability](../33-AI-Native-Software-Development/07-AI-Coding-Agent-Sustainability.md)
+- [MCP Cloud Infrastructure](../48-MCP-Cloud-Infrastructure-Agent-as-a-Service/01-Overview.md)
 - [03 — Agent-Native Orchestration: LangGraph, Conductor, Mistral Workflows, Mcp-Agent](31-AI-Workflow-Orchestration-and-Durable-Execution/03-Agent-Native-Orchestration.md)

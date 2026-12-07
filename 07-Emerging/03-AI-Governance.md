@@ -1,17 +1,20 @@
 # AI Governance, Regulation, and Policy
+
+**Selected legal status reviewed 7 December 2026.** This guide is for governance and evidence planning, not legal advice. Confirm the current text, commencement, regulator and your organisation's role before making release or procurement decisions.
+
 ## Table of Contents
 1. [Introduction](#1-introduction)
-2. [EU AI Act](#2-eu)
-3. [US AI Policy](#3-us)
-4. [China AI Regulation](#4-china)
+2. [EU AI Act](#2-eu-ai-act)
+3. [US AI Policy](#3-us-ai-policy)
+4. [China AI Regulation](#4-china-ai-regulation)
 4a. [Asia-Pacific AI Governance](#4a-asia-pacific-ai-governance)
-5. [International Frameworks](#5-international)
-6. [Industry Self-Regulation](#6-self)
-7. [Corporate Governance](#7-corporate)
+5. [International Frameworks](#5-international-frameworks)
+6. [Industry Self-Regulation](#6-industry-self-regulation)
+7. [Corporate Governance](#7-corporate-governance)
 8. [Compliance Implementation](#8-compliance-implementation)
 9. [Emerging Governance Technology](#9-emerging-governance-technology)
 10. [Enforcement Actions Across Jurisdictions](#10-enforcement-actions)
-11. [Emerging Issues](#11-emerging)
+11. [Emerging Issues](#11-emerging-issues)
 12. [Cross-References](#12-cross-references)
 ---
 
@@ -25,112 +28,81 @@ AI governance encompasses the laws, regulations, standards, and best practices t
 - **Open vs Closed:** Open-source vs proprietary AI governance
 
 ### Global Landscape Overview
-The global AI governance landscape is fragmented across three major regulatory blocs — the EU (risk-based, rights-protective), the US (innovation-promoting, sectoral), and China (state-aligned, content-focused) — alongside emerging multilateral coordination through the UN, G7, and G20. As of mid-2026, over 60 countries have introduced or enacted some form of AI-specific regulation, with the pace of legislative activity accelerating sharply since 2023.
+AI governance combines horizontal and sectoral laws, executive and agency actions, treaty commitments, standards and company practices. Do not treat these as interchangeable: they reach different actors, have different legal effects, and can apply on different dates to the same system.
 
 ---
 
 ## 2. EU AI Act
-### 2.1 Risk Categories (Effective 2025-2027)
-| Level | Examples | Requirements | Fine |
-|-------|----------|-------------|:----:|
-| **Unacceptable** | Social scoring, real-time biometric surveillance, manipulative AI | Prohibited | Up to 7% of global turnover |
-| **High-risk** | CV screening, credit scoring, medical devices, critical infrastructure | Risk management, data governance, transparency, human oversight, accuracy, robustness | Up to 3% |
-| **Limited risk** | Chatbots, emotion recognition, biometric categorization | Transparency obligation (notify users they interact with AI) | — |
-| **Minimal risk** | AI-enabled video games, spam filters | No obligations | — |
+### 2.1 Scope, Roles and Risk
 
-### 2.2 GPAI Requirements (General Purpose AI)
-- **Transparency:** Document training data, model capabilities, limitations
-- **Copyright:** Respect EU copyright law, document training data sources
-- **Systemic risk:** For models trained with >10²⁵ FLOPs (most frontier models)
-  - Model evaluations (standardized testing)
-  - Adversarial testing
-  - Incident reporting
-  - Cybersecurity measures
+[Regulation (EU) 2024/1689 as amended](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng) can apply to providers placing systems or GPAI models on the EU market regardless of location, EU deployers, and providers or deployers outside the EU whose **AI system outputs are used in the EU**. It also covers certain importers, distributors, manufacturers and representatives. Article 2 sets exclusions and limits; Article 25 can shift provider duties after certain changes. Log the applicable role for each model and use.
 
-### 2.3 Implementation Timeline & Delegated Acts
-The EU AI Act enters force in stages:
-- **Feb 2025:** Unacceptable-risk prohibitions take effect.
-- **Aug 2025:** GPAI transparency and copyright obligations apply.
-- **Aug 2026:** High-risk system rules for Annex III use cases (AI systems embedded in regulated products) apply.
-- **Aug 2027:** Full application for all high-risk systems.
+- Screen **Article 5** for prohibited practices, including the specific conditions and exceptions rather than relying on category labels.
+- Assess **Article 6(2)/Annex III** for listed intended uses such as certain recruitment or creditworthiness decisions. Separately assess **Article 6(1)/Annex I** for regulated products or safety components subject to relevant third-party conformity assessment; check Section A versus Section B.
+- Screen **Article 50** independently: a provider may owe direct-interaction notices or machine-readable marking and detectability for synthetic content; a deployer may owe notices to persons exposed to emotion recognition or biometric categorisation, and disclosures for deepfakes or AI-generated public-interest text. Keep evidence of accessible first-interaction or first-exposure disclosures. Check the exact exceptions, including human review or editorial control **and** editorial responsibility for public-interest text.
 
-The European Commission has published multiple **delegated and implementing acts** detailing:
-- **Conformity assessment procedures** (self-assessment for most high-risk; third-party notified body for biometrics)
-- **Standardization requests** to CEN/CENELEC (harmonized standards for risk management, data quality, and robustness)
-- **Code of Practice for GPAI models** (developed with the AI Office, involving multi-stakeholder drafting rounds)
-- **AI regulatory sandboxes** – member states must establish at least one sandbox by Aug 2026 to foster innovation before full compliance
+### 2.2 GPAI Models
 
-### 2.4 National Implementation
-Each EU member state must designate a **market surveillance authority** and establish **notified bodies** for conformity assessment. Competent authorities include:
-- **Germany:** Federal Network Agency (BNetzA) – digital oversight
-- **France:** DGCCRF & CNIL – consumer + data protection
-- **Italy:** AGCOM – communications and digital market regulator
+Chapter V regulates model providers, not just applications that use their models. Article 53 addresses technical and downstream documentation, an EU copyright policy and a public training-content summary; qualifying non-systemic open-source models are exempt only from specified documentation and downstream information duties under Article 53(2). Article 51 presumes systemic risk when cumulative training compute **exceeds 10²⁵ FLOPs**; the Commission can also designate models on capability criteria. Articles 52 and 55 cover notification and additional evaluations, monitoring, mitigation, incident reporting and cybersecurity. Systemic-risk GPAI is not an Annex III classification.
 
-The **European AI Office** (established Feb 2024 within the European Commission) serves as the central coordinator for GPAI oversight, cross-border enforcement, and the Code of Practice.
+### 2.3 Enacted Application Dates
+
+The [Digital Omnibus, Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng), entered into force **27 July 2026**. Use Articles 111 and 113 and the [European Commission's amended timeline](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act), not the proposal or pre-amendment dates.
+
+| Date | What applies |
+|------|--------------|
+| **2 February 2025** | Original Article 5 prohibitions and AI literacy; amended Article 4 requires providers and deployers to take measures supporting AI literacy, not guarantee a particular level. |
+| **2 August 2025** | GPAI model obligations begin applying for newly marketed models. |
+| **2 August 2026** | General application, Article 50 transparency and Article 101 GPAI fine powers. |
+| **2 December 2026** | Deadline only for **Article 50(2)** marking/detection of qualifying systems **placed on the market before 2 August 2026**. This is not a grace period for other transparency duties. Separately, the Omnibus's prohibitions concerning non-consensual intimate material and child sexual abuse material apply. |
+| **2 August 2027** | Compliance deadline for GPAI models placed on the market **before 2 August 2025** and for Member States' national AI regulatory sandboxes to be operational. |
+| **2 December 2027** | Chapter III Sections 1–3 (except Article 6(5)) for **Annex III** high-risk intended uses. |
+| **2 August 2028** | Those sections for **Annex I** high-risk regulated products, subject to Article 2(2) and sectoral rules. |
+
+### 2.4 Authorities and Compliance Support
+
+The AI Office handles GPAI models and specified AI systems under Article 75; [national market surveillance authorities](https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act) oversee most systems within their remit. Codes of practice are voluntary ways to demonstrate compliance; the [Article 50 guidance and code](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) and [GPAI code](https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai) cover different duties. Check the [EU deep dive](../21-AI-Regulation-Antitrust/02-EU-AI-Act-Deep-Dive.md) for legacy transitions, conformity routes, exceptions and detailed evidence.
 
 ---
 
 ## 3. US AI Policy
-### 3.1 Executive Order 14110 (Oct 2023)
-- **Safety:** Leading developers must share safety test results
-- **Standards:** NIST AI Risk Management Framework
-- **Privacy:** Support privacy-preserving technologies
-- **Equity:** Guidance on algorithmic discrimination
-- **Workers:** Report on AI labor impacts
-- **Innovation:** National AI Research Resource
+### 3.1 Federal Statutes, Executive Direction and Proposals
 
-### 3.2 Congressional Activity (2024–2026)
-Multiple AI bills have been introduced in the 118th and 119th Congresses, reflecting growing bipartisan concern:
-| Bill | Key Provisions | Status |
-|------|----------------|--------|
-| **AI Foundation Model Transparency Act** | Mandates documentation and disclosure for foundation models | Committee markup |
-| **Algorithmic Accountability Act** | Requires impact assessments for automated decision systems | Reintroduced (2025) |
-| **CREATE AI Act** | National AI Research Resource expansion | Passed House (2025) |
-| **AI Safety Institute (AISI) Authorization** | Codifies AISI as permanent federal body within NIST | Pending floor vote |
-| **Federal AI Governance and Transparency Act** | Government-wide AI procurement and use standards | Introduced Jan 2026 |
+- **Historical:** EO 14110 was [revoked in January 2025](https://www.federalregister.gov/executive-order/14148). [EO 14179](https://www.federalregister.gov/executive-order/14179) directed a review of prior AI policies. OMB M-25-21 and M-25-22 address agency use and acquisition, not obligations on every private deployer.
+- **Executive direction:** [EO 14365](https://www.federalregister.gov/executive-order/14365) directs challenges to certain state laws and other related steps; it is not a blanket preemption law. [EO 14409](https://www.federalregister.gov/executive-order/14409) directs a voluntary framework for certain frontier-model collaboration and expressly does not authorise mandatory preclearance under §3. [EO 14434](https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/) directs federal executive terminology changes and calls for proposed legislation; it does not rewrite statutory definitions.
+- **Enacted:** The [TAKE IT DOWN Act](https://www.govinfo.gov/app/details/PLAW-119publ12) imposes targeted removal obligations on covered platforms. The [FTC began platform enforcement](https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act) in May 2026.
+- **Not enacted as a general framework:** The White House's [March 2026 national AI legislative recommendations](https://www.whitehouse.gov/releases/2026/03/president-donald-j-trump-unveils-national-ai-legislative-framework/) are a proposal. [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) is a voluntary risk management framework, not a substitute for an applicable legal requirement.
 
-### 3.3 State-Level Regulation
-| State | Key Legislation | Focus |
-|-------|-----------------|-------|
-| **Colorado** | Colorado AI Act (2025) | Consumer protection, algorithmic discrimination |
-| **California** | Multiple bills | AI safety, transparency, employment |
-| **New York** | NYC Local Law 144 | AI hiring tools audit requirement |
-| **Illinois** | Artificial Intelligence Video Interview Act | Notice + consent for AI interviews |
-| **Texas** | Texas AI Transparency Act (2025) | Disclosure of AI interactions in government |
+### 3.2 State and Local Rules
 
-The **Colorado AI Act** is particularly notable as the first comprehensive state AI law in the US. It requires developers and deployers of high-risk AI systems to implement risk management policies, conduct impact assessments, and disclose algorithmic discrimination risks to consumers. It serves as a potential template for other states and the federal government.
+| Jurisdiction | Selected enacted requirements |
+|--------------|-------------------------------|
+| **Colorado** | [SB 26-189](https://leg.colorado.gov/bills/SB26-189) replaces SB 24-205 with duties for covered ADMT developers and deployers from **1 January 2027**. [HB 26-1263](https://leg.colorado.gov/bills/HB26-1263) applies to covered conversational AI from the same date. |
+| **California** | [SB 53](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53) covers frontier developer transparency and safety, unlike vetoed SB 1047. Separate [privacy ADMT duties](https://cppa.ca.gov/announcements/2025/20250923.html) for covered significant decisions begin **1 January 2027**, and [SB 947](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB947) workplace duties are operative **1 July 2027**. |
+| **New York State / New York City** | State [RAISE Act as amended](https://www.nysenate.gov/legislation/bills/2025/S8828) applies to covered frontier developers from **1 January 2027**. City [Local Law 144](https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page) already requires audits, publication and notice for covered employment tools. |
+| **Texas** | [HB 149](https://capitol.texas.gov/billlookup/BillSummary.aspx?Bill=HB149&LegSess=89R), effective **1 January 2026**, adds defined prohibitions and certain government and health care disclosures. |
+| **Illinois** | [Public Act 103-0804](https://www.ilga.gov/legislation/PublicActs/View/103-0804) amended the Human Rights Act from **1 January 2026** for specified employment uses. Check distinct video interview notice and consent requirements where applicable. |
 
-### 3.4 Federal Agency Actions
-| Agency | Action | Focus |
-|--------|--------|-------|
-| **FTC** | Enforcement actions under Section 5 | Deceptive AI claims, algorithmic bias |
-| **EEOC** | Technical assistance on AI hiring | Disparate impact enforcement |
-| **DOJ** | Civil rights guidance | AI in housing, credit, criminal justice |
-| **CISA** | AI security guidelines | Critical infrastructure AI risks |
-| **FHFA** | Proposed rule on AI in lending | Fair lending compliance |
+### 3.3 Agency Enforcement
+
+Existing consumer protection, civil rights, financial, health and product safety rules can apply independently. The [US landscape](../21-AI-Regulation-Antitrust/03-US-AI-Regulation-Landscape.md) describes selected regulators, obligations and evidence.
 
 ---
 
 ## 4. China AI Regulation
-### 4.1 Key Regulations
-| Regulation | Effective | Requirements |
-|------------|:---------:|--------------|
-| Deep Synthesis Provisions | 2023 | Label AI-generated content, user consent, security assessment |
-| Algorithmic Recommendation Provisions | 2022 | Transparency, non-discrimination, user control |
-| Generative AI Measures | 2023 | Content safety, data protection, algorithm registration, training data compliance |
-| GAI Implementation Rules | 2025 | Expanded obligations, risk classification |
+### 4.1 Binding Service Rules
 
-### 4.2 Regulatory Philosophy & Enforcement
-China's approach centers on **state control over AI content and alignment with socialist core values**. Key enforcement mechanisms include:
-- **Algorithm registration:** All recommendation and generative AI algorithms must be registered with the Cyberspace Administration of China (CAC); non-compliance can result in service suspension.
-- **Content safety reviews:** Training datasets and model outputs are subject to mandatory security assessments.
-- **Cross-border data restrictions:** AI models that process personal data must comply with China's Personal Information Protection Law (PIPL) and Data Security Law (DSL), including data localization requirements.
-- **Licensing regime:** Generative AI services must obtain a license; foreign models (e.g., ChatGPT) remain blocked behind the Great Firewall.
+| Instrument | In force | Scope or role to check |
+|------------|----------|------------------------|
+| [Algorithmic Recommendation Provisions](https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm) | **1 March 2022** | Covered internet information services; notices and user controls; filing/security assessment for public opinion attributes or social mobilisation capacity. |
+| [Deep Synthesis Provisions](https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm) | **10 January 2023** | Duties vary for service providers, technical supporters and app-distribution platforms. |
+| [Generative AI Interim Measures](https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm) | **15 August 2023** | Provision to the public in mainland China, including covered API services; Article 17 assessment and filing apply when its trigger is met. |
+| [AI-Generated and Synthetic Content Labelling Measures](https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm) | **1 September 2025** | Applicable explicit labels and implicit file metadata; separate duties for content distribution and app-distribution platforms. |
+| [Interim Measures on Human-Like AI Interactive Services](https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html) | **15 July 2026** | Public services involving sustained emotional interaction; includes AI notices, minors' protections, assessment and filing. Ordinary assistants without sustained emotional interaction do not trigger these particular measures. |
 
-### 4.3 Emerging Developments (2025–2026)
-- **AI Liability Rules:** Draft regulations clarifying civil liability for AI-caused harms, including strict liability for certain high-risk applications.
-- **Synthetic Data Governance:** New CAC guidelines on using synthetically generated training data, requiring transparency and quality controls.
-- **Compute Governance:** Proposed rules requiring approval for large-scale AI training clusters (>100 PFLOPS), mirroring export-control concerns.
+### 4.2 Filing, Data Transfers and Policy
+
+The CAC [opened a unified filing portal on 9 November 2026](https://www.cac.gov.cn/2026-11/09/c_1795978604463007.htm). Its [20 November notice](https://www.cac.gov.cn/2026-11/20/c_1796918603542950.htm) distinguishes service filing from local registration of applications directly using already-filed models. Filing, security assessment and licensing are not interchangeable, and data protection laws do not mandate localisation in every case. The [China chapter](../21-AI-Regulation-Antitrust/04-China-AI-Governance.md) explains the roles, transfer routes and current proposals. Do not treat discussions of comprehensive AI legislation as an enacted law or a compliance deadline.
 
 ---
 
@@ -146,7 +118,7 @@ Japan's AI governance approach emphasizes harnessing AI for economic revitalizat
 |---------|---------|
 | **Primary framework** | AI Strategy Council guidelines (2023, updated 2025) |
 | **Regulatory style** | Non-binding guidelines + industry co-regulation |
-| **Key legislation** | AI Act pending (Diet, 2026–2027) — likely EU-harmonized for high-risk, flexible for innovation |
+| **Key legislation** | [AI promotion law](https://www8.cao.go.jp/cstp/ai/ai_act/ai_act.html), fully in force from 1 September 2025; establishes a promotion and strategy framework, not the EU assessment regime |
 | **AI Safety Institute** | AI Safety Institute of Japan (AISI Japan) — established 2024, part of International AISI Network |
 | **Focus areas** | Generative AI content labeling, IP/copyright for training data, labor market adaptation |
 | **Notable stance** | Pro-innovation copyright: training on copyrighted works permitted unless "unreasonably prejudicial" |
@@ -160,15 +132,15 @@ South Korea is pursuing one of the world's most ambitious national AI strategies
 
 | Element | Details |
 |---------|---------|
-| **Primary framework** | Digital Bill of Rights (2023) + AI Act framework (under development) |
-| **Regulatory style** | Proactive, comprehensive — similar to EU but with national security overlay |
-| **Key legislation** | AI Act proposal (National Assembly, 2025) — risk-based classification, mandatory impact assessments for high-risk AI |
+| **Primary framework** | Digital Bill of Rights (2023) and AI Basic Act |
+| **Regulatory style** | Industry promotion and obligations for covered providers, including qualifying high-impact or generative uses |
+| **Key legislation** | [AI Basic Act](https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&mId=4&mPid=2&nttSeqNo=1214&sCode=eng), in force 22 January 2026; verify the ministry's announced grace period and implementation rules separately |
 | **AI Safety Institute** | AI Safety Institute Korea (AISIK) — launched 2024 |
 | **Infrastructure investments** | $7B+ in AI semiconductor cluster (Yongin), 10,000+ GPU national AI computing center |
 | **Focus areas** | AI chips (memory + logic), AI-powered public services, digital rights |
 | **Enforcement** | Personal Information Protection Commission (PIPC) — active enforcement against AI data privacy violations |
 
-South Korea's approach is notable for its **dual-track strategy**: heavy investment in AI hardware and infrastructure, combined with proactive regulatory frameworks that anticipate harms rather than react to them. The country's AI Act proposal explicitly requires **pre-market conformity assessments** for high-risk AI systems, with potential fines of up to 3% of annual revenue.
+South Korea combines AI industry promotion with transparency and safety provisions. Use the statute and implementing rules for applicable provider roles and duties rather than importing EU conformity requirements.
 
 ### 4a.3 Singapore: Sectoral, Pro-Business, International Bridge
 
@@ -219,11 +191,7 @@ India's position in international AI governance debates is distinctive: it has a
 |-----------|:-----:|:----------:|:---------:|:-----:|:-----:|
 | **Regulatory density** | Low | Medium-High | Low-Medium | Low | High |
 | **Enforcement rigor** | Low-Medium | Medium-High | Medium | Low-Medium | High |
-| **Copyright stance on training data** | Permissive | Similar to EU | Fair use analysis | Ambiguous | State-controlled |
-| **Data localization** | None | Sectoral | None | Strong (DPDPA) | Comprehensive |
-| **AI safety evaluation** | Voluntary AISI | Mandatory for high-risk | Voluntary (AI Verify) | No formal framework | Mandatory (CAC) |
-| **Open-weight model stance** | Permissive | Permissive | Permissive | Permissive | Restricted |
-| **Preference for international alignment** | Strong (G7) | Strong (G7 + OECD) | Very Strong (ASEAN + OECD) | Selective (Global South) | Weak (BRI + BRICS) |
+| **Legal comparison** | Check the AI promotion law and sectoral rules | Check the AI Basic Act and implementing rules | Distinguish binding data law and voluntary guidance | Check data law and sector-specific requirements | Check service-specific measures and data export rules |
 
 **Implication for global governance:** The Asia-Pacific regulatory landscape is far from unified. This diversity creates both challenges (compliance complexity for global AI companies) and opportunities (regulatory sandbox arbitrage, multi-jurisdictional learning). The region's weight in global AI production (South Korea: chips, Taiwan: semiconductors, Japan: robotics, Singapore: AI services, India: AI talent) means its regulatory choices will significantly influence global AI governance norms.
 
@@ -232,14 +200,14 @@ India's position in international AI governance debates is distinctive: it has a
 ## 5. International Frameworks
 | Initiative | Scope | Key Output |
 |------------|-------|------------|
-| **Bletchley Declaration** (Nov 2023) | 29 countries → 60+ signatories (2025) | International cooperation on frontier AI testing |
+| **Bletchley Declaration** (Nov 2023) | Political declaration by summit participants | International cooperation on frontier AI safety |
 | **Hiroshima AI Process** (G7, 2023–2025) | G7 nations + outreach | Guiding principles + Code of Conduct for advanced AI |
 | **OECD AI Principles** | 38+ countries | Interoperable policy standards |
 | **UNESCO AI Ethics** | 193 member states | Global ethics framework |
-| **Council of Europe AI Treaty** | 46 countries | Legally binding AI treaty (opened for signature Sep 2025) |
+| [Council of Europe AI Framework Convention](https://rm.coe.int/1680afae3c) | Parties subject to entry-into-force rules | Treaty opened for signature 5 September 2024; signature does not itself place obligations in force |
 
 ### 5.1 Bletchley Declaration – Follow-Through
-The Bletchley Declaration, originally signed by 29 countries at the UK AI Safety Summit (Nov 2023), has expanded to **over 60 signatories** including China, the US, the EU, and the UAE. Key follow-through actions:
+The [Bletchley Declaration](https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023) is a November 2023 political statement by summit participants including China, the EU and the United States. Participation in follow-on summits does not itself add signatories to the original declaration.
 
 - **AI Safety Institutes (AISIs):** The UK, US, Japan, Singapore, and Canada have established dedicated AISIs. The **International Network of AI Safety Institutes** (coordinated from Seoul, May 2024) facilitates joint testing and information sharing.
 - **Seoul Summit (May 2024):** Produced the **Seoul Declaration** — commitments to publish safety frameworks, establish red-teaming protocols, and define capability thresholds for frontier models.
@@ -248,7 +216,7 @@ The Bletchley Declaration, originally signed by 29 countries at the UK AI Safety
   - **Biological capability assessments** (AI-enabled biosecurity risks)
   - **Cyber offense/defense evaluation** (AI in cybersecurity)
   - **Sovereign AI oversight** (national approaches to regulating frontier models)
-- **Next Summit:** France to host the 2025 AI Action Summit in Paris, expected to advance actionable governance commitments.
+- **Paris AI Action Summit (February 2025):** Shifted the discussion toward action, inclusion and sustainability; summit declarations are not binding statutes.
 
 ### 5.2 Hiroshima AI Process – Follow-Through
 Launched under Japan's G7 presidency (2023) and continued through Italy's presidency (2024), the Hiroshima AI Process has produced:
@@ -322,9 +290,9 @@ Organizations developing or deploying AI should maintain a **governance artifact
 
 | Document | Purpose | Applicable Regulation |
 |----------|---------|-----------------------|
-| **AI Risk & Impact Assessment** | Identify and evaluate risks of each AI system | EU AI Act, Colorado AI Act |
-| **Algorithmic Impact Assessment** | Document discrimination and fairness testing | NYC Law 144, Algorithmic Accountability Act |
-| **Model Card** | Technical documentation of model capabilities, limitations, and testing | GPAI transparency, NIST AI RMF |
+| **Risk and impact assessments** | Record risk triage, legal triggers and decisions | EU AI Act Articles 9 and 27 have different actors and triggers; data protection assessments are separate |
+| **Fairness or audit evidence** | Record evaluation methods, outcomes and corrective actions | NYC Local Law 144 has a covered bias audit requirement; other jurisdictions impose different duties |
+| **Model documentation** | Provide capabilities, limitations and testing details to the right audience | GPAI Article 53 has distinct regulator, downstream and public artifacts; NIST AI RMF is voluntary |
 | **System Card** | End-to-end system description including training data, architecture, deployment context | EU AI Act Annex IV |
 | **Incident Response Plan** | Procedures for reporting and mitigating AI safety incidents | GPAI systemic risk requirements |
 | **Data Governance Statement** | Training data provenance, consent, and copyright compliance | EU AI Act, GDPR, copyright directives |
@@ -333,422 +301,23 @@ Organizations developing or deploying AI should maintain a **governance artifact
 
 ## 8. Compliance Implementation
 
-### 8.1 AI Compliance Risk Classifier (Python)
+### 8.1 Compliance Triage: Separate the Legal Questions
 
-The following Python implementation demonstrates a practical compliance tool that classifies AI systems under the EU AI Act risk framework. It parses system attributes, applies the regulatory rules, and outputs risk levels with corresponding obligations.
+For each release, record both the **model** and the **system** that uses it. For example, a company offering an AI recruitment service can be a system provider, its employer customer a deployer, and both distinct from the foundation model provider. Start with the employer's use and location; a model's systemic-risk status does not classify a recruitment system, and a recruitment system's high-risk status does not decide whether Article 50 applies.
 
-```python
-#!/usr/bin/env python3
-"""
-AI Compliance Checker — EU AI Act Risk Classification
-------------------------------------------------------
-Classifies an AI system's risk level per the EU AI Act 
-tiers: Unacceptable, High-risk, Limited, Minimal.
+### 8.2 Evidence Checklist
 
-Usage:
-    python ai_compliance_checker.py [--input INPUT_FILE] [--output OUTPUT_FILE]
-    Or import the AiComplianceChecker class in your own code.
+| Gate | Questions to resolve | Evidence to retain |
+|------|----------------------|--------------------|
+| **Inventory** | What version, intended use, market, affected people and operator roles are involved? | Inventory entry, data-flow map, vendor documentation, agreements and original EU market or deployment dates where relevant. |
+| **Legal screening** | Which enactments, rules and jurisdiction-specific definitions apply? Any prohibition, exception, transition or other law? | Dated source and article, decision with rationale, applicability date, compliance owner and reviewer. Escalate unresolved prohibited-practice or classification issues before release. |
+| **EU system controls** | Which Annex I/III route and which Article 50 paragraphs apply? Who owns conformity, notices, marking and post-market duties? | Risk file, conformity/registration evidence where required, oversight instructions and test results; notice and disclosure samples, detection/export tests, editorial record and a separate incident playbook. |
+| **EU model controls** | Does Chapter V apply? Is the model systemic-risk or covered by a limited open-source exception? | Licence, design and compute evidence, Annex XI/XII records as applicable, copyright policy, public training summary, and any notification, evaluation or mitigation records. |
+| **US rules** | Is this a covered frontier developer, employer, platform, sector participant or federal contractor? | Jurisdiction and statutory role, notices or audit materials, request handling records, applicable contract clauses, incident clocks and regulator contacts. |
+| **China service rules** | Is the service offered to the mainland public? Which recommendation, synthesis, generative or human-like interaction instruments apply? | Filing/registration or assessment decision and evidence, required identifiers, overt and implicit label checks, complaint process and a documented data transfer route. |
+| **Approval and change control** | Who signed off? What changes trigger another assessment? | Approval and evidence links; recheck on market, model, purpose, operator or legal changes. Preserve training records and an escalation route. |
 
-Dependencies: Python 3.9+ (no external packages required)
-"""
-
-import json
-import csv
-import argparse
-import sys
-from dataclasses import dataclass, field
-from typing import Optional
-
-# ---------------------------------------------------------------------------
-# Data Structures
-# ---------------------------------------------------------------------------
-
-@dataclass
-class AiSystem:
-    """Represents an AI system subject to compliance assessment."""
-    name: str
-    description: str
-    use_case_category: str               # e.g., "cv_screening", "chatbot", "biometric_surveillance"
-    sector: str                          # e.g., "employment", "healthcare", "finance"
-    is_general_purpose: bool = False     # GPAI flag
-    is_biometric_categorization: bool = False
-    uses_real_time_biometric: bool = False
-    involves_social_scoring: bool = False
-    involves_manipulation: bool = False
-    involves_vulnerable_populations: bool = False
-    training_compute_flops: Optional[float] = None  # 10²⁵ FLOPs threshold
-
-    # Additional metadata for GPAI obligations
-    training_data_size: Optional[int] = None  # number of tokens / samples
-    is_open_weight: bool = False
-
-
-@dataclass
-class ComplianceResult:
-    """Classification result with obligations."""
-    risk_level: str                       # "Unacceptable" | "High-risk" | "Limited" | "Minimal"
-    requirements: list                    # list of obligation strings
-    estimated_fine_pct: float             # % of global turnover
-    applies_gpai: bool = False
-    gpai_obligations: list = field(default_factory=list)
-
-
-# ---------------------------------------------------------------------------
-# Classification Rules Engine
-# ---------------------------------------------------------------------------
-
-class EuAiActClassifier:
-    """
-    Implements the EU AI Act risk classification rules.
-    Reference: Regulation (EU) 2024/1689, Titles II–IV.
-    """
-
-    # High-risk categories defined in Annex III
-    ANNEX_III_CATEGORIES = {
-        "cv_screening": "employment",
-        "credit_scoring": "finance",
-        "medical_device": "healthcare",
-        "critical_infrastructure": "critical_infrastructure",
-        "emotion_recognition": "justice_or_democracy",
-        "biometric_categorization": "law_enforcement",
-        "educational_access": "education",
-        "benefit_eligibility": "social_services",
-    }
-
-    # GPAI systemic-risk threshold: 10²⁵ FLOPs
-    GPAI_SYSTEMIC_THRESHOLD = 1e25
-
-    RISK_LEVELS = ["Minimal", "Limited", "High-risk", "Unacceptable"]
-    PROHIBITED_PRACTICES = [
-        "social_scoring",
-        "real_time_biometric",
-        "manipulative_ai",
-        "exploiting_vulnerabilities",
-    ]
-
-    def classify(self, system: AiSystem) -> ComplianceResult:
-        """Determine the risk level for a given AI system."""
-        risk_level = self._determine_risk_level(system)
-        requirements = self._get_requirements(risk_level)
-        fine_pct = self._get_fine_pct(risk_level)
-
-        result = ComplianceResult(
-            risk_level=risk_level,
-            requirements=requirements,
-            estimated_fine_pct=fine_pct,
-        )
-
-        # GPAI obligations
-        if system.is_general_purpose:
-            result.applies_gpai = True
-            result.gpai_obligations = self._get_gpai_obligations(system)
-
-        return result
-
-    def _determine_risk_level(self, system: AiSystem) -> str:
-        # Step 1: Unacceptable risk (PROHIBITED)
-        if system.involves_social_scoring:
-            return "Unacceptable"
-        if system.uses_real_time_biometric:
-            return "Unacceptable"
-        if system.involves_manipulation:
-            return "Unacceptable"
-        if system.involves_vulnerable_populations and system.is_biometric_categorization:
-            return "Unacceptable"
-
-        # Step 2: High-risk — check Annex III categories
-        if system.use_case_category in self.ANNEX_III_CATEGORIES:
-            # Exception: if the AI system performs narrow procedural tasks
-            # (Art. 6(3) derogation), it may be downgraded. For this
-            # implementation we assume full classification.
-            return "High-risk"
-
-        # Step 3: Limited risk — transparency obligation
-        if system.use_case_category in ("chatbot", "emotion_recognition", "deepfake"):
-            if not system.is_biometric_categorization:
-                return "Limited"
-
-        # Step 4: GPAI with systemic risk  — mapped to High-risk for obligations
-        if system.is_general_purpose:
-            if system.training_compute_flops and system.training_compute_flops >= self.GPAI_SYSTEMIC_THRESHOLD:
-                return "High-risk"
-
-        # Step 5: Default — Minimal risk
-        return "Minimal"
-
-    def _get_requirements(self, level: str) -> list:
-        reqs = {
-            "Unacceptable": ["Prohibited — system may not be placed on the market or deployed"],
-            "High-risk": [
-                "Risk management system (Art. 9)",
-                "Data governance and training data quality (Art. 10)",
-                "Technical documentation (Art. 11)",
-                "Record-keeping & logging (Art. 12)",
-                "Transparency & provision of information (Art. 13)",
-                "Human oversight (Art. 14)",
-                "Accuracy, robustness, cybersecurity (Art. 15)",
-            ],
-            "Limited": ["Transparency obligation — users must be informed they are interacting with AI"],
-            "Minimal": ["No specific obligations under the AI Act"],
-        }
-        return reqs.get(level, ["Unknown risk level"])
-
-    def _get_fine_pct(self, level: str) -> float:
-        fines = {
-            "Unacceptable": 7.0,  # higher of €35M or 7% of annual global turnover
-            "High-risk": 3.0,     # higher of €15M or 3%
-            "Limited": 0.0,       # transparency — direct fine not specified
-            "Minimal": 0.0,
-        }
-        return fines.get(level, 0.0)
-
-    def _get_gpai_obligations(self, system: AiSystem) -> list:
-        obligations = [
-            "Transparency — document training data, model capabilities, limitations",
-            "Copyright compliance — policy respecting EU copyright law",
-            "Training data documentation — sufficiently detailed summaries of sources",
-        ]
-        if system.training_compute_flops and system.training_compute_flops >= self.GPAI_SYSTEMIC_THRESHOLD:
-            obligations.extend([
-                "Systemic risk evaluation (Art. 55) — standardized model evaluations",
-                "Adversarial testing — red-teaming by independent evaluators",
-                "Incident reporting — report serious incidents to AI Office within 15 days",
-                "Cybersecurity — adequate protection against adversarial attacks",
-            ])
-        return obligations
-
-
-# ---------------------------------------------------------------------------
-# Scenario Library — pre-built test cases
-# ---------------------------------------------------------------------------
-
-SCENARIOS = [
-    AiSystem(
-        name="TuringCV",
-        description="AI-powered CV screening tool for enterprise hiring",
-        use_case_category="cv_screening",
-        sector="employment",
-    ),
-    AiSystem(
-        name="CareBot",
-        description="Customer service chatbot for healthcare inquiries",
-        use_case_category="chatbot",
-        sector="healthcare",
-    ),
-    AiSystem(
-        name="SocialScoreX",
-        description="Social credit scoring system for government benefits",
-        use_case_category="benefit_eligibility",
-        sector="social_services",
-        involves_social_scoring=True,
-    ),
-    AiSystem(
-        name="FrontierLM v3",
-        description="Large language model trained on 3e25 FLOPs",
-        use_case_category="general_purpose_llm",
-        sector="technology",
-        is_general_purpose=True,
-        training_compute_flops=3e25,
-    ),
-    AiSystem(
-        name="SmartFilter",
-        description="AI spam filter for email classification",
-        use_case_category="spam_filter",
-        sector="technology",
-    ),
-    AiSystem(
-        name="EmoWare",
-        description="Classroom emotion recognition for student engagement tracking",
-        use_case_category="emotion_recognition",
-        sector="education",
-        is_general_purpose=False,
-    ),
-    AiSystem(
-        name="VisionGuard Pro",
-        description="Real-time biometric surveillance deployed in public transit",
-        use_case_category="biometric_surveillance",
-        sector="law_enforcement",
-        uses_real_time_biometric=True,
-    ),
-    AiSystem(
-        name="AlphaMed",
-        description="AI-assisted diagnostic medical device — Class IIa",
-        use_case_category="medical_device",
-        sector="healthcare",
-    ),
-]
-
-
-# ---------------------------------------------------------------------------
-# Reporting
-# ---------------------------------------------------------------------------
-
-def generate_report(system: AiSystem, result: ComplianceResult, format: str = "text"):
-    """Format the compliance result for output."""
-    if format == "json":
-        return json.dumps({
-            "system": system.name,
-            "description": system.description,
-            "risk_level": result.risk_level,
-            "requirements": result.requirements,
-            "gpai_applies": result.applies_gpai,
-            "gpai_obligations": result.gpai_obligations,
-            "estimated_max_fine_pct": result.estimated_fine_pct,
-        }, indent=2)
-    elif format == "csv":
-        return f'{system.name},{result.risk_level},"{"; ".join(result.requirements)}"'
-    else:
-        lines = [
-            f"\n{'='*60}",
-            f"  System:        {system.name}",
-            f"  Description:   {system.description}",
-            f"  Sector:        {system.sector}",
-            f"  Category:      {system.use_case_category}",
-            f"{'='*60}",
-            f"  Risk Level:    {result.risk_level}",
-            f"  Max Fine:      {result.estimated_fine_pct}% of global turnover",
-            f"{'─'*60}",
-        ]
-        if result.requirements:
-            lines.append("  Obligations:")
-            for req in result.requirements:
-                lines.append(f"    • {req}")
-        if result.applies_gpai:
-            lines.extend([
-                f"{'─'*60}",
-                "  GPAI Obligations:",
-            ])
-            for ob in result.gpai_obligations:
-                lines.append(f"    • {ob}")
-        lines.append(f"{'='*60}")
-        return "\n".join(lines)
-
-
-def process_scenarios(scenarios=None, output_format="text", output_file=None):
-    """Run classification against a set of scenarios."""
-    classifier = EuAiActClassifier()
-    if scenarios is None:
-        scenarios = SCENARIOS
-
-    outputs = []
-    for system in scenarios:
-        result = classifier.classify(system)
-        outputs.append(generate_report(system, result, format=output_format))
-
-    report = "\n".join(outputs)
-    if output_file:
-        with open(output_file, "w") as f:
-            f.write(report)
-        print(f"Report written to {output_file}")
-    else:
-        print(report)
-
-    return outputs
-
-
-# ---------------------------------------------------------------------------
-# CLI Entry Point
-# ---------------------------------------------------------------------------
-
-def parse_args(argv=None):
-    parser = argparse.ArgumentParser(
-        description="EU AI Act Compliance Risk Classifier",
-    )
-    parser.add_argument(
-        "--input", "-i",
-        type=str,
-        help="JSON input file with AiSystem definitions",
-    )
-    parser.add_argument(
-        "--output", "-o",
-        type=str,
-        help="Output file path (default: stdout)",
-    )
-    parser.add_argument(
-        "--format", "-f",
-        choices=["text", "json", "csv"],
-        default="text",
-        help="Output format (default: text)",
-    )
-    return parser.parse_args(argv)
-
-
-def main():
-    args = parse_args()
-
-    if args.input:
-        with open(args.input) as f:
-            data = json.load(f)
-        scenarios = [AiSystem(**item) for item in data]
-    else:
-        scenarios = SCENARIOS
-
-    process_scenarios(scenarios, output_format=args.format, output_file=args.output)
-
-
-if __name__ == "__main__":
-    main()
-```
-
-**Example Output** (running `python ai_compliance_checker.py` on included scenarios):
-
-```
-============================================================
-  System:        FrontierLM v3
-  Description:   Large language model trained on 3e25 FLOPs
-  Sector:        technology
-  Category:      general_purpose_llm
-============================================================
-  Risk Level:    High-risk
-  Max Fine:      3.0% of global turnover
-────────────────────────────────────────────────────────────
-  Obligations:
-    • Risk management system (Art. 9)
-    • Data governance and training data quality (Art. 10)
-    • Technical documentation (Art. 11)
-    • Record-keeping & logging (Art. 12)
-    • Transparency & provision of information (Art. 13)
-    • Human oversight (Art. 14)
-    • Accuracy, robustness, cybersecurity (Art. 15)
-────────────────────────────────────────────────────────────
-  GPAI Obligations:
-    • Transparency — document training data, model capabilities, limitations
-    • Copyright compliance — policy respecting EU copyright law
-    • Training data documentation — sufficiently detailed summaries of sources
-    • Systemic risk evaluation (Art. 55) — standardized model evaluations
-    • Adversarial testing — red-teaming by independent evaluators
-    • Incident reporting — report serious incidents to AI Office within 15 days
-    • Cybersecurity — adequate protection against adversarial attacks
-============================================================
-```
-
-### 8.2 Integration into Compliance Workflows
-
-The classifier above can be integrated into a broader **AI compliance pipeline**:
-
-1. **System Registry** — Maintain an inventory of all AI systems in production (model registry).
-2. **Automated Classification** — Run the classifier on each system to determine risk tier.
-3. **Gap Analysis** — Compare current practices against obligations for the system's risk tier.
-4. **Remediation Tracking** — Assign action items (risk assessment, documentation, human oversight procedures) with deadlines.
-5. **Audit Trail** — Log all classification decisions, including override reasons and review dates.
-6. **Continuous Monitoring** — Re-classify when system behavior or regulatory guidance changes.
-
-### 8.3 EU AI Act Compliance Checklist
-
-| # | Requirement | High-Risk | GPAI Systemic | Status |
-|---|-------------|:---------:|:-------------:|:------:|
-| 1 | Risk management system established | ✅ | ✅ | — |
-| 2 | Training data quality & governance | ✅ | ✅ | — |
-| 3 | Technical documentation prepared | ✅ | ✅ | — |
-| 4 | Automatic logging enabled | ✅ | — | — |
-| 5 | Transparency & user disclosure | ✅ | ✅ | — |
-| 6 | Human oversight measures in place | ✅ | — | — |
-| 7 | Accuracy, robustness, cybersecurity testing | ✅ | ✅ | — |
-| 8 | Conformity assessment (CE marking) | ✅ | — | — |
-| 9 | Registration in EU database | ✅ | — | — |
-| 10 | Model evaluation & adversarial testing | — | ✅ | — |
-| 11 | Serious incident reporting mechanism | — | ✅ | — |
-| 12 | EU representative appointed (non-EU providers) | ✅ | ✅ | — |
+Guidance, voluntary codes and standards can help produce evidence; a template, compliance tool or automated classification result does not determine legal status. Use the [EU](../21-AI-Regulation-Antitrust/02-EU-AI-Act-Deep-Dive.md), [US](../21-AI-Regulation-Antitrust/03-US-AI-Regulation-Landscape.md), and [China](../21-AI-Regulation-Antitrust/04-China-AI-Governance.md) chapters for jurisdiction-specific checklists.
 
 ---
 
@@ -771,11 +340,9 @@ The classifier above can be integrated into a broader **AI compliance pipeline**
 
 | Registry | Scope | Content | Status |
 |----------|-------|---------|--------|
-| **EU AI Act GPAI Registry** | All general-purpose AI models placed on EU market | Model cards, training data summaries, copyright policy, evaluation results | Operational Aug 2025 |
-| **Hugging Face Model Card Registry** | Voluntary, community-driven | Model cards, dataset cards, usage guidelines | Active (100k+ models) |
-| **US AI Safety Institute Model Registry** | Frontier models (US-developed or deployed) | Safety evaluations, red-teaming results, capability assessments | Pilot (2025) |
-| **China CAC Algorithm Registry** | Recommendation and generative AI algorithms | Algorithm name, type, purpose, data used | Operational as of 2023 |
-| **Global AI Model Registry (proposed)** | UN-backed universal model catalog | Standardized governance metadata across jurisdictions | Proposal stage (2025) |
+| **EU AI Act database** | Systems covered by Article 49 | Registration information; visibility and route depend on statutory category | Not a blanket register of all GPAI models |
+| **Hugging Face model repository** | Voluntary, community-driven | Model cards and related metadata | Voluntary |
+| **China CAC unified filing system** | Covered generative AI, algorithm, deep synthesis and blockchain filings; see instrument-specific triggers | Filing information and identifiers | [New system since November 2026](https://www.cac.gov.cn/2026-11/09/c_1795978604463007.htm) |
 
 ### 9.3 Emerging Technical Standards
 | Standard | Focus | Body | Status |
@@ -783,7 +350,7 @@ The classifier above can be integrated into a broader **AI compliance pipeline**
 | **ISO/IEC 42001** | AI Management System | ISO/IEC JTC 1/SC 42 | Published Dec 2023 |
 | **ISO/IEC 23894** | AI Risk Management Guidance | ISO/IEC JTC 1/SC 42 | Published Feb 2024 |
 | **ISO/IEC 42005** | AI Impact Assessment | ISO/IEC JTC 1/SC 42 | Draft (2025) |
-| **NIST AI 600-1** | AI Risk Management Framework Playbook | NIST | Updated Apr 2025 |
+| **NIST AI 600-1** | Generative AI Profile for the AI RMF | NIST | [Published July 2024](https://doi.org/10.6028/NIST.AI.600-1) |
 | **IEEE 7000 Series** | Ethically Aligned Design Standards | IEEE | Multiple published |
 | **CEN/CENELEC AI Standards** | Harmonized EU standards for AI Act compliance | CEN/CENELEC JTC 21 | In progress (2024–2026) |
 | **C2PA (Content Credentials)** | Provenance and authenticity for AI-generated content | C2PA Coalition | v2.1 (2025) |
@@ -803,39 +370,17 @@ Enterprise governance platforms that operationalize AI compliance at scale:
 
 ## 10. Enforcement Actions Across Jurisdictions
 
-### 10.1 Notable Enforcement Cases
-| Date | Jurisdiction | Entity | Case / Action | Basis | Penalty |
-|:----:|:------------:|--------|---------------|:-----:|:-------:|
-| Jul 2023 | Italy (EU) | OpenAI / ChatGPT | Temporary suspension; alleged GDPR + AI Act violations over data scraping and lack of age verification | GDPR Art. 5, 6, 9 | Suspension lifted after compliance changes |
-| Jan 2024 | EU (EDPB) | Meta / Facebook & Instagram | Ban on behavioral advertising using inferred sensitive data | GDPR Art. 9, 22 | Order to cease processing |
-| Feb 2024 | South Korea | Google / Lotte | Fine for improper AI collection of personal data without consent | Personal Information Protection Act | KRW 3.5B (~$2.6M) |
-| Apr 2024 | US (FTC) | Rite Aid | AI facial recognition misidentification — false shoplifting accusations | FTC Act Sec. 5 | 5-year ban on AI surveillance, settlement |
-| Sep 2024 | US (FTC) | Amazon | Amazon use of AI hiring tool — gender discrimination claims | Title VII, FTC Act | Pending litigation |
-| Nov 2024 | China (CAC) | Baidu | Inadequate content moderation on Ernie Bot generative AI outputs | GAI Measures | Public reprimand, temporary service suspension |
-| Jan 2025 | EU (CNIL, France) | Clearview AI | Fines for biometric data scraping without consent | GDPR | €20M (cumulative across EU fines) |
-| Mar 2025 | US (EEOC) | Workday | Algorithmic hiring discrimination lawsuit — disparate impact on protected groups | Title VII | Settlement pending (2026) |
-| May 2025 | UK (ICO) | Snapchat | My AI chatbot — children's privacy risks over data processing | UK GDPR, PECR | Preliminary enforcement notice |
-| Jul 2025 | Canada (OPC) | OpenAI | Investigation into ChatGPT data collection, use and disclosure | PIPEDA | Compliance agreement reached |
+### 10.1 Selected Published Actions and Their Legal Basis
 
-### 10.2 Enforcement Comparison by Jurisdiction
+| Jurisdiction | Example | Why distinguish it? |
+|--------------|---------|---------------------|
+| **France** | [CNIL's Clearview AI decision](https://www.cnil.fr/en/facial-recognition-20-million-euros-penalty-clearview-ai) (2022) | A GDPR enforcement action, not an AI Act penalty. |
+| **United States** | [FTC action against Rite Aid](https://www.ftc.gov/news-events/news/press-releases/2023/12/rite-aid-banned-using-ai-facial-recognition-after-ftc-says-retailer-deployed-technology-without) (2023) | Facial recognition safeguards addressed under existing consumer protection authority, not a federal high-risk AI law. |
+| **China** | [CAC content labelling notice](https://www.cac.gov.cn/2026-04/28/c_1779119736411711.htm) (April 2026) | A published labelling enforcement action; it does not establish a universal penalty or adjudicate all generative services. |
 
-| Dimension | European Union | United States | China | United Kingdom |
-|-----------|:--------------:|:-------------:|:-----:|:--------------:|
-| **Primary regulator** | AI Office + national authorities | FTC, EEOC, DOJ (sectoral) | CAC (Cyberspace Administration) | ICO + DSIT |
-| **Legal basis** | EU AI Act + GDPR | FTC Act Sec. 5, Civil Rights Acts | GAI Measures, DSL, PIPL | UK GDPR, pending AI Bill |
-| **Enforcement style** | Proactive — codes of practice, pre-market conformity | Reactive — enforcement actions after harm | Proactive — algorithm registration, ex-ante approval | Hybrid — ICO investigatory powers |
-| **Penalty ceiling** | Up to 7% of global turnover | Consumer redress, bans, disgorgement | Service suspension, license revocation, criminal liability | Up to £17.5M or 4% of turnover (GDPR) |
-| **Criminal penalties?** | No (administrative fines) | Yes (fraud, civil rights violations) | Yes (content crimes, data breaches) | Limited |
-| **Extraterritorial scope** | Yes — applies to any provider targeting EU market | Limited — jurisdiction over US-based harms | Yes — applies to algorithms affecting Chinese users | Yes — UK GDPR scope |
-| **Notable gaps** | Enforcement capacity, speed of procedures | Fragmented, no comprehensive federal law | Transparency limited, state-controlled litigation | AI Bill still in legislative process |
-| **First major enforcement** | Italian ChatGPT suspension (2023) | Rite Aid facial recognition ban (2024) | Baidu Ernie Bot suspension (2024) | Snapchat enforcement notice (2025) |
+### 10.2 Monitoring Enforcement
 
-### 10.3 Enforcement Trends & Predictions (2026–2028)
-1. **First EU AI Act fines** expected in H2 2026 for GPAI transparency violations, setting precedent for fine levels.
-2. **US federal AI law** (if enacted in 2026–2027) would create a dedicated agency or empower FTC with AI-specific rulemaking.
-3. **Cross-jurisdictional cooperation** increasing — the Global AI Enforcement Network (GAEN) proposed at the 2025 Paris Summit would enable information sharing between regulators.
-4. **Private right of action** emerging — courts in the US and EU are increasingly allowing AI-related class actions (bias, discrimination, privacy harms).
-5. **Algorithmic audit mandates** becoming standard — NYC Law 144, Colorado AI Act, and likely future federal law require independent third-party audits.
+Track whether a source records a complaint, investigation, settlement, guidance, judgment or statutory commencement. Record the basis, regulator, date and remedy rather than presuming that all AI-related enforcement is under AI-specific law. Check which parties and provisions any court order actually reaches.
 
 ---
 
@@ -847,7 +392,7 @@ Enterprise governance platforms that operationalize AI compliance at scale:
 - **AI whistleblowing:** Legal protection for AI safety disclosures (e.g., EU Whistleblower Directive, proposed US AI Whistleblower Act)
 - **Compute allocation:** Equitable access to AI compute globally; sovereignty concerns over chip supply chains
 - **Right to opt-out:** Individual rights to reject automated decision-making (expanding GDPR Art. 22)
-- **AI liability:** Civil liability for AI-caused harms — EU AI Liability Directive, US product liability for software
+- **AI liability:** Distinguish the [revised EU Product Liability Directive](https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng) and national implementation from the [withdrawn AI Liability Directive proposal](https://www.europarl.europa.eu/legislative-train/theme-a-europe-fit-for-the-digital-age/file-ai-liability-directive).
 - **Labor displacement:** Regulatory frameworks for AI-driven job automation, universal basic income pilots, reskilling mandates
 - **Sovereign AI:** Nations building independent AI capacity to reduce dependency on US/Chinese infrastructure; implications for governance interoperability
 ## 11a. AI Governance for Startups and SMBs
@@ -860,10 +405,10 @@ Not every AI startup needs a full compliance department. The minimum viable gove
 
 | Risk Level | Examples | Minimum Viable Governance | Estimated Cost (annual) |
 |:-----------|:---------|:------------------------|:-----------------------:|
-| **Low** | Spam filter, product recommender, content summarizer | Basic documentation (model card + data provenance), acceptable use policy, opt-out mechanism | $1,000–$5,000 |
-| **Medium** | Customer support chatbot, code completion tool, HR screener | Above + bias testing, output guardrails, incident response plan, third-party AI audit | $5,000–$25,000 |
-| **High** | Medical diagnosis support, credit scoring, hiring platform | Above + full EU AI Act compliance (risk management system, human oversight, logging), independent auditor, legal counsel | $25,000–$100,000+ |
-| **Critical** | Autonomous driving, biometric surveillance, critical infrastructure | Above + formal verification, regulatory pre-approval, insurance, dedicated safety team | $100,000+ |
+| **Low** | Spam filter, product recommender, content summariser | Basic documentation, privacy and acceptable-use review | Scope-dependent |
+| **Medium** | Customer support chatbot, code completion tool | Add relevant transparency, output suitability, evaluation and response procedures | Scope-dependent |
+| **High** | Medical diagnosis support, credit scoring, hiring platform | Classify precise product and intended purpose; plan risk, oversight, evaluation and applicable assessment | Scope-dependent |
+| **Critical** | Certain autonomous or biometric systems | Escalate for legal, safety and sectoral review before release; check prohibitions first | Scope-dependent |
 
 ### 11a.2 Cost-Effective Compliance Strategy
 
@@ -906,9 +451,9 @@ Instead of building compliance documentation from scratch, startups can use exis
 | Trigger Point | Recommended Action | Estimated Cost |
 |:--------------|:-------------------|:--------------:|
 | **You raise your first institutional round (Series A)** | Hire part-time AI ethics consultant; complete model cards for all systems | $10K–$30K one-time |
-| **You process EU user data** | GDPR compliance audit; EU representative appointment; data protection impact assessment | $15K–$50K |
-| **Your AI is used in a regulated sector** (healthcare, finance, hiring) | Full risk assessment; third-party audit; legal counsel with AI expertise | $50K–$200K |
-| **You deploy a frontier model** (>10²⁵ FLOPs training compute) | GPAI compliance program; systemic risk evaluation; incident reporting mechanism | $100K–$500K |
+| **You process EU personal data** | Assess GDPR roles and processing; check DPIA and representative duties where triggered rather than assuming they apply | Scope-dependent |
+| **Your AI is used in a regulated sector** (healthcare, finance, hiring) | Check the exact role, use and assessment requirements with appropriate expertise | Scope-dependent |
+| **You provide a GPAI model placed on the EU market** | Check Chapter V and systemic-risk triggers; using another provider's model does not automatically make you its provider | Scope-dependent |
 | **You receive a regulatory inquiry** | Legal response; documentation review; external counsel | $20K–$100K per inquiry |
 | **Your AI causes harm** (or is alleged to) | Incident response; PR + legal + technical fixes; regulatory engagement | $100K–$1M+ |
 
@@ -935,24 +480,22 @@ Instead of building compliance documentation from scratch, startups can use exis
 5. **Invest proportionally to your funding stage and risk profile.** A bootstrapped startup making a spam filter does not need the same governance as a venture-backed company deploying AI in healthcare.
 6. **Plan for the next stage, don't over-engineer for it.** Document what you know today. When you raise funding, enter a new market, or hit a risk trigger, invest at that point. Premature governance is wasted effort.
 
-**See also:** [05-Enterprise/01-Enterprise-AI-Deployment.md] for enterprise-grade compliance implementation; [07-Emerging/02-AI-Safety.md] for safety testing; [08-Reference/01-Glossary.md] for governance terminology.
+**See also:** [Enterprise AI deployment](../05-Enterprise/01-Enterprise-AI-Deployment.md), [AI safety](02-AI-Safety.md) and the [glossary](../08-Reference/01-Glossary.md).
 
 ---
 
 ## 12. Cross-References
 | Reference | Description |
 |-----------|-------------|
-| [07-Emerging/02-AI-Safety.md] | Safety frameworks, RSPs, red teaming |
-| [05-Enterprise/01-Enterprise-AI-Deployment.md] | Enterprise compliance implementation |
-| [08-Reference/02-AI-Roadmap.md] | Future regulatory landscape |
-| [08-Reference/01-Glossary.md] | Governance terminology |
-| [07-Emerging/01-AI-Ethics.md] | Ethical frameworks and principles |
-| [08-Reference/03-Regulatory-Timeline.md] | Key regulatory dates by jurisdiction |
-|---
-*Document version: 3.0 — June 2026 | Expanded with compliance tooling, enforcement actions, governance technology, §4a Asia-Pacific AI Governance, and §11a AI Governance for Startups and SMBs*
+| [AI safety](02-AI-Safety.md) | Safety frameworks and evaluations |
+| [Enterprise AI deployment](../05-Enterprise/01-Enterprise-AI-Deployment.md) | Enterprise compliance implementation |
+| [AI roadmap](../08-Reference/02-AI-Roadmap.md) | Future trends |
+| [Glossary](../08-Reference/01-Glossary.md) | Governance terminology |
+| [AI ethics](../55-AI-Ethics-and-Responsible-AI/01-Overview.md) | Ethical frameworks and principles |
+| [Regulation and antitrust overview](../21-AI-Regulation-Antitrust/01-Overview.md) | Jurisdictional scope, key dates and detailed guides |
 
 ---
 **See also:**
-- [04 — China AI Governance: State Control, Content Regulation, and Technological Sovereignty](21-AI-Regulation-Antitrust/04-China-AI-Governance.md)
-- [AI Agent Financial Governance and Cost Control: The Complete Guide](41-AI-Cost-Optimization-and-Enterprise-ROI/59-AI-Agent-Financial-Governance-and-Cost-Control/01-Overview.md)
-- [06 — AI Code Governance, Trust, and Quality Assurance](33-AI-Native-Software-Development/06-AI-Code-Governance-Trust-and-Quality.md)
+- [China AI governance](../21-AI-Regulation-Antitrust/04-China-AI-Governance.md)
+- [AI Agent Financial Governance and Cost Control](../41-AI-Cost-Optimization-and-Enterprise-ROI/59-AI-Agent-Financial-Governance-and-Cost-Control/01-Overview.md)
+- [AI Code Governance, Trust, and Quality Assurance](../33-AI-Native-Software-Development/06-AI-Code-Governance-Trust-and-Quality.md)
