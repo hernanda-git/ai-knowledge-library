@@ -39,12 +39,12 @@ def title(path):
 
 def generate(root):
     categories = []
-    for wing in sorted(root.iterdir()):
+    for wing in sorted(root.iterdir(), key=lambda path: path.name):
         if not wing.is_dir() or not CATEGORY.match(wing.name):
             continue
         groups = defaultdict(list)
-        for path in sorted(wing.rglob("*.md")):
-            if path.is_file():
+        for path in sorted(wing.rglob("*"), key=lambda path: path.as_posix()):
+            if path.suffix.lower() == ".md" and path.is_file():
                 groups[path.parent].append(path)
         if groups:
             categories.append((wing, groups))
@@ -62,7 +62,7 @@ def generate(root):
     ]
     for wing, groups in categories:
         lines.extend(("", f"## {wing.name}"))
-        for folder, docs in sorted(groups.items()):
+        for folder, docs in sorted(groups.items(), key=lambda entry: entry[0].as_posix()):
             if folder != wing:
                 lines.extend(("", f"### {folder.relative_to(wing).as_posix()}"))
             lines.append("")

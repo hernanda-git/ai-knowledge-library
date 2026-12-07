@@ -423,8 +423,8 @@ Includes every Markdown file under the numbered topic directories. For the histo
 - [Wallets, Custody, and Identity for A2A Payments](28-AI-Agent-Commerce-and-A2A-Payments/03-Wallets-and-Identity.md)
 - [Marketplaces and Use Cases for A2A Payments](28-AI-Agent-Commerce-and-A2A-Payments/04-Marketplaces-and-Use-Cases.md)
 - [Future Outlook — Agent Commerce and A2A Payments (2026-2030)](28-AI-Agent-Commerce-and-A2A-Payments/05-Future-Outlook.md)
-- [Gitlawb: Agent Bounties & Decentralized Agent Commerce](28-AI-Agent-Commerce-and-A2A-Payments/gitlawb-agent-bounties.md)
 - [28 — AI Agent Commerce and A2A Payments](28-AI-Agent-Commerce-and-A2A-Payments/README.md)
+- [Gitlawb: Agent Bounties & Decentralized Agent Commerce](28-AI-Agent-Commerce-and-A2A-Payments/gitlawb-agent-bounties.md)
 
 ## 29-Reasoning-and-Inference-Scaling
 
